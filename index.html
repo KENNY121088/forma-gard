@@ -3013,7 +3013,7 @@ if(button)button.addEventListener('click',function(){isPaused=!isPaused;button.t
 
 function resizeCanvas(){const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);drawFrame(phase);}
 function animate(now){if(isPaused)return;if(document.hidden){lastTime=now;requestAnimationFrame(animate);return;}if(!lastTime)lastTime=now;const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;phase+=dt*2.15;drawFrame(phase);requestAnimationFrame(animate);}
-function init(){renderTextTexture(texFwd.getContext('2d'),texFwd,false);renderTextTexture(texRev.getContext('2d'),texRev,true);resizeCanvas();if(!isPaused){lastTime=performance.now();requestAnimationFrame(animate);}}
+function init(){renderTextTexture(texFwd.getContext('2d'),texFwd,false);renderTextTexture(texRev.getContext('2d'),texRev,true);resizeCanvas();var fgDir=null;setInterval(function(){var r=isReturning();if(r!==fgDir){fgDir=r;if(isPaused)drawFrame(phase);}},250);if(!isPaused){lastTime=performance.now();requestAnimationFrame(animate);}}
 addEventListener('resize',resizeCanvas);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(init);else addEventListener('load',init);
 })();</script>
