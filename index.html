@@ -3278,5 +3278,26 @@ html body #fg-tarifs .fg-col-body p{font-size:15px!important;line-height:1.5!imp
 }
 </style>
 <style id="FG-CTA-FIX">.fg-club-cta{white-space:normal!important;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;text-align:center;line-height:1.25}@media(max-width:820px){.fg-club-cta{font-size:15px!important;padding:14px 16px!important;letter-spacing:.02em!important;width:100%}}</style>
+<style id="FG-COURT">
+html.fg-lite .fgx-sec{padding:44px 0!important}
+html.fg-lite .fgx-head,html.fg-lite .fgx-metier-intro{margin-bottom:22px!important}
+html.fg-lite .fg-flist li{font-size:15px!important;margin-bottom:7px!important}
+html.fg-lite .fgx-mod{padding:14px 0!important}
+html.fg-lite .fgx-ligne{padding:14px 0!important}
+html.fg-lite .fg-more-hidden{display:none!important}
+.fg-more-btn{display:block;margin:14px auto 0;padding:11px 22px;border-radius:999px;border:1px solid rgba(154,128,96,.7);background:transparent;color:inherit;font:600 14px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:.02em;cursor:pointer}
+</style>
+<script id="FG-COURT-JS">(function(){
+if(!document.documentElement.classList.contains('fg-lite'))return;
+function go(){
+[['.fgx-mods',4,'Voir les 12 modules'],['.fg-flist',5,'Voir tout ce qui est inclus'],['.no-grid',6,'Voir tout le calendrier'],['.fgx-faq',4,'Voir toutes les questions'],['.fg-loge-band-grid',3,'Voir tous les outils'],['.fg-mpe-grid',3,'Voir tout ce qui est inclus'],['.fgx-fiche',3,'Voir la fiche complète']].forEach(function(c){
+document.querySelectorAll(c[0]).forEach(function(el){
+var k=[].slice.call(el.children);if(k.length<=c[1]+1||el.dataset.fgc)return;el.dataset.fgc=1;
+k.slice(c[1]).forEach(function(x){x.classList.add('fg-more-hidden')});
+var b=document.createElement('button');b.type='button';b.className='fg-more-btn';b.textContent=c[2]+' ▾';
+b.onclick=function(){var h=b.dataset.o!=='1';k.slice(c[1]).forEach(function(x){x.classList.toggle('fg-more-hidden',!h)});b.dataset.o=h?'1':'0';b.textContent=h?'Voir moins ▴':c[2]+' ▾'};
+el.parentNode.insertBefore(b,el.nextSibling)})})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();</script>
 </body>
 </html>
