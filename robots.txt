@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /archives/
+Disallow: /accueil-0pzt549izz.html
+Disallow: /saisons/
+Disallow: /signer.html
