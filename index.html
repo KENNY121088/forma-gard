@@ -1498,7 +1498,7 @@
     <div class="fg-header">
       <div class="fg-eyebrow"><span></span>La formation &amp; le paiement<span></span></div>
       <h1 class="fg-title">FORMA-GARD — <em class="fg-c-golddark">Deux formules, tout inclus</em></h1>
-      <p class="fg-subtitle">Jusqu'au 31 décembre, la formation à 150 € au lieu de 1 500 €, ou 240 € avec un stage en entreprise en Île-de-France. Par mois ou en 4 fois, sans frais.</p>
+      <p class="fg-subtitle">Jusqu'au 31 décembre, la formation à 150 € au lieu de 1 500 €, ou 240 € avec un stage en entreprise en Île-de-France. En abonnement ou en 4 fois, sans frais.</p>
       <div class="fg-top-actions">
         <a href="#fg-paiement" class="fg-btn-pill fg-btn-quiz" style="text-decoration:none">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>
@@ -1513,7 +1513,7 @@
 
     <div class="fg-billing">
       <div class="fg-billing-track" role="group" aria-label="Choisir la formule">
-        <button data-cycle="monthly" onclick="fgSetBilling('monthly')" class="fg-active" aria-pressed="true">Par mois</button>
+        <button data-cycle="monthly" onclick="fgSetBilling('monthly')" class="fg-active" aria-pressed="true">Abonnement</button>
         <button data-cycle="plusieurs" onclick="fgSetBilling('plusieurs')" aria-pressed="false">En 4 fois</button>
       </div>
       <span class="fg-billing-note"><span class="fg-pulse-dot"></span><span id="fg-billing-note-txt">Sans frais &middot; 12,50 € par mois</span></span>
@@ -1523,7 +1523,7 @@
       <style>.fgx-c{display:none}#fg-tarifs .fgx3 .fg-col-body>div,#fg-tarifs .fgx2 .fg-col-body>div{display:block!important}#fg-tarifs .fg-grid.fgx3{display:grid!important;grid-template-columns:repeat(3,1fr);overflow:visible}#fg-tarifs .fg-grid.fgx2{display:grid!important;grid-template-columns:1fr 1fr;overflow:visible}@media(max-width:900px){#fg-tarifs .fg-grid.fgx3,#fg-tarifs .fg-grid.fgx2{grid-template-columns:1fr}}</style><div id="fg-grid-container" class="fg-grid fgx2"><!-- LA FORMATION (cle interne : kenny) -->
         <div id="fg-col-kenny" class="fg-pricing-col fg-col">
           <div class="fg-col-head">
-            <div class="fg-col-num" id="fg-col-tag">Offre de Noël &middot; par mois</div>
+            <div class="fg-col-num" id="fg-col-tag">Offre de Noël &middot; abonnement</div>
             <h3 class="fg-col-name">Gardien d'immeuble</h3>
             <div class="fg-price"><span id="fg-price-kenny" class="fg-price-int">12</span><span id="fg-cents-kenny" class="fg-cents">,50</span><span class="fg-cur">€</span></div>
             <p class="fg-price-cap" id="fg-price-note">par mois pendant 12 mois, soit 150 € au lieu de 1 500 €<br><strong class="fg-c-gold">Jusqu'au 31 décembre inclus</strong></p>
@@ -1786,7 +1786,7 @@
   var fgPricing={
     kenny:{
       monthly:{i:'12',c:',50',note:'par mois pendant 12 mois, soit 150 &euro; au lieu de 1 500 &euro;<br><strong class="fg-c-gold">Jusqu&rsquo;au 31 d&eacute;cembre inclus</strong>',
-        tag:'Offre de No&euml;l &middot; par mois',loge:'<strong>offerte en d&eacute;cembre</strong>, avec Mon Partenaire Emploi, puis 15,90 &euro; par mois pour les deux',cta:'Je profite de l\'offre de No&euml;l',bn:'Sans frais &middot; 12,50 &euro; par mois'},
+        tag:'Offre de No&euml;l &middot; abonnement',loge:'<strong>offerte en d&eacute;cembre</strong>, avec Mon Partenaire Emploi, puis 15,90 &euro; par mois pour les deux',cta:'Je profite de l\'offre de No&euml;l',bn:'Sans frais &middot; 12,50 &euro; par mois'},
       plusieurs:{i:'150',c:'',note:'<s style="opacity:.6">1 500 &euro;</s> en 4 fois sans frais : 4 &times; 37,50 &euro;<br><strong class="fg-c-gold">Jusqu&rsquo;au 31 d&eacute;cembre inclus</strong>',
         tag:'Offre de No&euml;l &middot; en 4 fois',loge:'<strong>offerte en d&eacute;cembre</strong>, avec Mon Partenaire Emploi, puis 15,90 &euro; par mois pour les deux',cta:'Je profite de l\'offre de No&euml;l',bn:'Sans frais &middot; 150 &euro; en 4 fois'}
     }
