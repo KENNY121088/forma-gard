@@ -3255,5 +3255,27 @@ window.addEventListener('scroll',maj,{passive:true});maj();
 b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})});})();
 </script>
 <script>(function(){function m(){var u=document.querySelector('.fg-billing-track button[data-cycle="plusieurs"]');var une=u&&u.getAttribute('aria-pressed')==='true';document.querySelectorAll('.fgx-c').forEach(function(e){e.style.display=une?'inline':'none'});document.querySelectorAll('.fgx-u').forEach(function(e){e.style.display=une?'none':'inline'})}
-document.querySelectorAll('.fg-billing-track button').forEach(function(b){b.addEventListener('click',function(){setTimeout(m,0)})});m()})();</script></body>
+document.querySelectorAll('.fg-billing-track button').forEach(function(b){b.addEventListener('click',function(){setTimeout(m,0)})});m()})();</script><!-- FG-RESPONSIVE (téléphone) : en-tête sur une ligne, programme et tarifs plus compacts -->
+<style>
+html body #fgx-page{overflow-x:clip}
+@media(max-width:600px){
+html body #fgx-page .fgx-bar .fgx-wrap{gap:8px;height:62px}
+html body #fgx-page .fgx-logo{gap:8px;flex:0 1 auto;min-width:0}
+html body #fgx-page .fgx-logo-img{width:26px;height:auto}
+html body #fgx-page .fgx-logo-txt{font-size:.9rem;white-space:nowrap;letter-spacing:0}
+html body #fgx-page .fgx-logo-sub{display:none}
+html body #fgx-page .fgx-nav{gap:6px;margin-left:auto;flex:0 0 auto}
+html body #fgx-page .fgx-nav .fgx-btn-sm{padding:9px 11px;font-size:.6rem;letter-spacing:.06em;white-space:nowrap}
+html body #fgx-page .fgx-mod{grid-template-columns:auto 1fr!important;column-gap:14px;row-gap:8px;padding:22px 0!important;align-items:baseline}
+html body #fgx-page .fgx-mod-num{font-size:1.6rem!important;line-height:1}
+html body #fgx-page .fgx-mod>div:nth-child(2){grid-column:2}
+html body #fgx-page .fgx-mod .fgx-chip{grid-column:2;justify-self:start}
+html body #fg-tarifs .fg-flist{font-size:16px!important;line-height:1.45!important;gap:10px!important}
+html body #fg-tarifs .fg-flist li{font-size:16px!important;line-height:1.45!important;margin-bottom:10px!important}
+html body #fg-tarifs .fg-flist .fg-chk{font-size:1.1rem!important}
+html body #fg-tarifs .fg-col-body{padding:22px 18px!important}
+html body #fg-tarifs .fg-col-body p{font-size:15px!important;line-height:1.5!important}
+}
+</style>
+</body>
 </html>
