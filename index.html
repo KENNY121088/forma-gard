@@ -774,6 +774,10 @@ html.fg-lite #fgx-page .fgx-win.fgx-on .fgx-gens.fgx-respire,html.fg-lite #fgx-p
 #fgx-page .fgno-running-deer>span{background-image:url(/images/accueil/48e388794625-m.webp)}
 </style>
 <style>.fg-rs{display:inline-flex;gap:10px;align-items:center}.fg-rs a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;transition:background .2s,color .2s,transform .2s}.fg-rs a:hover,.fg-rs a:focus-visible{background:#c4b99a;color:#0e2442;transform:translateY(-2px)}.fg-rs svg{width:18px;height:18px;fill:currentColor}</style>
+<script>
+/* Téléphone : la barre d'adresse qui se cache en défilant envoie des événements « resize » (seule la hauteur change). On les ignore : ils relançaient le recalage de l'immeuble et le redessin du canvas, d'où les saccades. */
+(function(){var w=innerWidth;addEventListener('resize',function(e){var m=innerWidth===w;w=innerWidth;if(m&&e.isTrusted&&matchMedia('(pointer:coarse)').matches)e.stopImmediatePropagation();},true);})();
+</script>
 </head>
 
 <body style="margin:0">
