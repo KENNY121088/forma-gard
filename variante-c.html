@@ -3374,6 +3374,8 @@ window.FGVfaq=function(q,node){var box=$('.fgx-faq',S.faq);var d=el('details');d
 window.FGVtw=function(n){var w=el('div','fgv-tw');w.id='fg-tarifs';var i=el('div','fg-wrap');w.appendChild(i);i.appendChild(n);return w};
 window.FGVlegalEnBas=function(){if(S.legal&&S.pied)S.pied.parentNode.insertBefore(FGVtw(S.legal),S.pied)};
 // tout afficher (animations d'apparition) dans les blocs déplacés
+window.FGVhaut=function(){var h=document.querySelector('header.fgx-bar');if(!h)return 0;var r=h.getBoundingClientRect();var p=getComputedStyle(h).position;return (p==='fixed'||p==='sticky')&&r.top<=1?Math.max(0,r.bottom):0};
+window.FGVmenuHaut=function(nav){function f(){var h=document.querySelector('header.fgx-bar');var v=0;if(h){var p=getComputedStyle(h).position;if(p==='fixed'||p==='sticky')v=h.offsetHeight+Math.max(0,parseFloat(getComputedStyle(h).top)||0)}nav.style.setProperty('--fgv-top',v+'px')}f();addEventListener('resize',f);addEventListener('scroll',f,{passive:true})};
 document.documentElement.classList.add('fgv');
 if(V&&V.run)V.run(S);
 // lien d'ancre vers un bloc replié : l'ouvrir
