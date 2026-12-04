@@ -3671,7 +3671,7 @@ html.fgv #fgx-page .fgno-team{animation:none!important;transform:none!important}
 @media (max-width:820px){html.fgv #fg-tarifs .fgv-choisi{font:600 14px/1.4 'DM Sans',sans-serif!important;color:#0E2442!important;text-align:center!important;margin:0 0 8px!important}}
 </style><script>window.FGV={nom:'M2',run:function(S){var el=FGVel;
  S.manif.classList.add('fgv-cache');S.avent.classList.add('fgv-cache');S.avent.setAttribute('data-fgv-retire','1');
- var stageW=FGVtw(S.stage);var mpeW=S.mpeD?FGVtw(S.mpeD):null;if(mpeW)S.loge.after(mpeW);S.formule.before(stageW);S.formule.classList.add('fgv-mob-cache');
+ var stageW=FGVtw(S.stage);var mpeW=S.mpeD?FGVtw(S.mpeD):null;if(mpeW){S.loge.after(mpeW);var pc=S.mpeD.querySelector('.fg-mpe-pricecap');if(pc)pc.innerHTML='par mois <strong>pour les deux</strong> :<br>Mon Partenaire Emploi + La Loge Virtuelle<br>le premier mois est offert';}S.formule.before(stageW);S.formule.classList.add('fgv-mob-cache');
  var groupes=[['Accueil',[S.metier]],['Programme',[S.prog,S.deroule]],['La Loge Virtuelle',[S.loge]]].concat(mpeW?[['Mon Partenaire Emploi',[mpeW]]]:[]).concat([['Pour qui',[S.fiche]],['Stage et tarifs',[stageW,S.formule,S.tarifsOut]],['Questions',[S.faq]]]);
  var nav=el('nav','fgv-menu');nav.setAttribute('aria-label','Rubriques');var inn=el('div','fgv-menu-in');inn.setAttribute('role','tablist');nav.appendChild(inn);
  S.stats.after(nav);var repere=el('div','fgv-repere');nav.before(repere);
