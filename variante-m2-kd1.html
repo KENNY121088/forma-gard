@@ -3543,7 +3543,7 @@ html.fgv #fgx-page #fgx-mpe .fgx-loge-plus,html.fgv #fgx-page #fgx-mpe .fgx-loge
  html.fgv #fgx-page section.fgx-stats{position:relative;overflow:visible!important}
  html.fgv #fgx-page section.fgx-stats .fgno-winter-ground{z-index:2}
  html.fgv #fgx-page #fgx-top{padding-bottom:150px!important}
- .fgv-mini.fgv-mini-3{bottom:calc(100% + 4.2vw - 24px);z-index:1}
+ .fgv-mini.fgv-mini-3{bottom:calc(100% + 4.2vw - 29px);z-index:1}
  .fgv-mini-3 .fgv-toit{position:relative}
  .fgv-mini-3 .fgv-chem3{position:absolute;right:26px;bottom:6px;width:8px;height:13px;background:#8a3b2e;box-shadow:inset 0 3px 0 #f4f7fb;border-radius:1px}
  /* fenêtres plus chaleureuses */
@@ -3562,6 +3562,15 @@ html.fgv #fgx-page #fgx-mpe .fgx-loge-plus,html.fgv #fgx-page #fgx-mpe .fgx-loge
  .fgv-mini .fgv-door .fgv-vitre{position:absolute;left:4px;right:4px;top:4px;height:11px;background:linear-gradient(180deg,#ffd58a,#f0a650);border-radius:2px}
  .fgv-mini .fgv-door .fgv-poignee{position:absolute;right:4px;top:21px;width:3px;height:3px;border-radius:50%;background:#f1d48f}
  .fgv-mini .fgv-door .fgv-auvent{position:absolute;left:-6px;right:-6px;top:-7px;height:5px;background:#efe3c8;border-radius:2px 2px 0 0;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+}
+
+@media (max-width:820px){
+ html.fgv.fgv #fgx-page .fgv-mini .fgx-avec-gens canvas{transform-origin:50% 100%;animation:fgvVit 3.6s ease-in-out infinite!important}
+ html.fgv.fgv #fgx-page .fgv-mini .fgv-rang:nth-child(2) .fgx-avec-gens canvas{animation:fgvVit2 4.4s ease-in-out -1.3s infinite!important}
+ html.fgv.fgv #fgx-page .fgv-mini .fgv-rang:nth-child(3) .fgx-avec-gens canvas{animation:fgvVit 3.1s ease-in-out -2.1s infinite!important}
+ html.fgv.fgv #fgx-page .fgv-mini .fgv-rang:nth-child(1) .fgx-avec-gens:nth-child(4) canvas{animation:fgvVit2 3.9s ease-in-out -.7s infinite!important}
+ @keyframes fgvVit{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4%) rotate(-3deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-2%) rotate(3deg)}}
+ @keyframes fgvVit2{0%,100%{transform:translateX(0) translateY(0)}30%{transform:translateX(-6%) translateY(-3%)}60%{transform:translateX(5%) translateY(0)}}
 }
 .fgv-stage{display:none!important}
 @media (max-width:820px){
@@ -3862,13 +3871,14 @@ function ouvrir(){var id=location.hash.slice(1);if(!id)return;var t=document.get
 window.addEventListener('hashchange',ouvrir);document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a)setTimeout(ouvrir,0)});
 })();
 </script><script>window.FGV_RES=3;(function(){
-var MODELE=window.FGV_RES||1;
+var MODELE=window.FGV_RES||1;var MOB=matchMedia('(max-width:820px)').matches;
 function pret(f){var n=0;(function t(){var w=document.getElementById('fgxWindows');if(w&&w.querySelector('.fgx-avec-gens'))f(w);else if(n++<60)setTimeout(t,150)})()}
 pret(function(src){
  var hero=document.getElementById('fgx-top');if(!hero)return;
  var gens=[].slice.call(src.querySelectorAll('.fgx-win.fgx-avec-gens'));
  function fen(avecGens,extra){var w;
-  if(avecGens){w=gens.shift().cloneNode(true);[].forEach.call(w.querySelectorAll('canvas'),function(c){c.remove()});w.classList.remove('fgx-animated-resident','fgx-parlante');w.removeAttribute('tabindex');w.removeAttribute('role');w.removeAttribute('aria-label');w.classList.add('fgx-on')}
+  if(avecGens&&MOB){w=gens.shift();w.removeAttribute('tabindex');w.removeAttribute('role')}
+  else if(avecGens){w=gens.shift().cloneNode(true);[].forEach.call(w.querySelectorAll('canvas'),function(c){c.remove()});w.classList.remove('fgx-animated-resident','fgx-parlante');w.removeAttribute('tabindex');w.removeAttribute('role');w.removeAttribute('aria-label');w.classList.add('fgx-on')}
   else{w=document.createElement('div');w.className='fgx-win '+(extra||'')}
   w.setAttribute('aria-hidden','true');return w}
  var b=document.createElement('div');b.className='fgv-mini fgv-mini-'+MODELE;b.setAttribute('aria-hidden','true');
@@ -3880,7 +3890,7 @@ pret(function(src){
    else if(c==='D'){var d=document.createElement('div');d.className='fgv-door';d.innerHTML='<i class="fgv-auvent"></i><i class="fgv-vitre"></i><i class="fgv-poignee"></i>';r.appendChild(d)}});return r}
  if(MODELE==1){b.innerHTML='<div class="fgv-toit"></div>';var m=document.createElement('div');m.className='fgv-murs';m.appendChild(rang('G.oG'));m.appendChild(rang('cP.G'));b.appendChild(m)}
  if(MODELE==2){b.innerHTML='<div class="fgv-pignon"><i class="fgv-chem"></i></div>';var m2=document.createElement('div');m2.className='fgv-murs';m2.appendChild(rang('GoG'));m2.appendChild(rang('cP.'));b.appendChild(m2)}
- if(MODELE==3){b.innerHTML='<div class="fgv-toit"><i class="fgv-chem3"></i></div>';var m3=document.createElement('div');m3.className='fgv-murs';m3.appendChild(rang('bo.bcG'));m3.appendChild(rang('cG.o.c'));m3.appendChild(rang('o.LDcG'));b.appendChild(m3)}
+ if(MODELE==3){b.innerHTML='<div class="fgv-toit"><i class="fgv-chem3"></i></div>';var m3=document.createElement('div');m3.className='fgv-murs';m3.appendChild(rang('bG.GcG'));m3.appendChild(rang('cG.oGc'));m3.appendChild(rang('G.LDcG'));b.appendChild(m3)}
  var st=document.querySelector('section.fgx-stats');if(MODELE==3&&st){st.insertBefore(b,st.firstChild)}else hero.appendChild(b);
 });
 })();
