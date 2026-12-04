@@ -3615,6 +3615,60 @@ html.fgv #fgx-page .fgno-team{animation:none!important;transform:none!important}
 }
 
 @media (max-width:820px){html.fgv .fgso-a .fgv-stage-3 p,html.fgv .fgso-a .fgv-stage-3 b{color:#F7F5F0!important}html.fgv .fgso-a .fgv-stage-3 .s3-lieu{color:rgba(247,245,240,.75)!important}html.fgv .fgso-a .fgv-stage-3 .s3-desc{color:rgba(247,245,240,.85)!important}html.fgv .fgso-a .fgv-stage-3 .s-note{color:rgba(247,245,240,.6)!important}html.fgv .fgso-a .fgv-stage-3 a.s3-btn{background:#C4B99A!important;color:#0E2442!important}}
+@media (max-width:820px){
+ /* commun aux trois : une formule sous l'autre */
+ html.fgv.fgv-f1 #fg-tarifs #fg-grid-container,html.fgv.fgv-f2 #fg-tarifs #fg-grid-container,html.fgv.fgv-f3 #fg-tarifs #fg-grid-container{grid-template-columns:1fr!important;gap:10px!important}
+ html.fgv.fgv-f1 #fg-tarifs .fg-col-name,html.fgv.fgv-f2 #fg-tarifs .fg-col-name,html.fgv.fgv-f3 #fg-tarifs .fg-col-name{min-height:0!important}
+
+ /* F1 : cartes empilées, prix à droite */
+ html.fgv-f1 #fg-tarifs #fg-grid-container .fg-pricing-col{padding:16px!important}
+ html.fgv-f1 #fg-tarifs #fg-grid-container .fg-col-head{display:grid!important;grid-template-columns:1fr auto;column-gap:12px;align-items:end}
+ html.fgv-f1 #fg-tarifs #fg-grid-container .fg-col-num{grid-column:1/-1;font-size:10.5px!important}
+ html.fgv-f1 #fg-tarifs #fg-grid-container .fg-col-name{grid-column:1;font-size:19px!important;margin:0!important}
+ html.fgv-f1 #fg-tarifs #fg-grid-container .fg-price{grid-column:2;grid-row:2;text-align:right}
+ html.fgv-f1 #fg-tarifs #fg-grid-container .fg-price .fg-price-int{font-size:32px!important}
+ html.fgv-f1 #fg-tarifs #fg-grid-container .fg-price-cap{grid-column:1/-1;font-size:12px!important;margin:8px 0 0!important}
+ html.fgv-f1 #fg-tarifs #fg-grid-container .fg-col-body .fg-feat{display:block!important;font-size:13px!important;line-height:1.45!important;margin:10px 0 0!important}
+ html.fgv-f1 #fg-tarifs #fg-grid-container .fgv-tog{display:inline-block!important}
+ html.fgv-f1 #fg-tarifs #fg-grid-container .fg-cta{font-size:14px!important;padding:14px!important}
+
+ /* F2 : liste façon appli, une ligne par formule */
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fg-pricing-col{padding:12px 14px!important;border-radius:16px!important}
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fg-col-head{display:grid!important;grid-template-columns:1fr auto;column-gap:10px;align-items:center}
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fg-col-num{grid-column:1;grid-row:1;font-size:10px!important;margin:0!important}
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fg-col-name{grid-column:1;grid-row:2;font-size:16px!important;margin:2px 0 0!important}
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fg-price{grid-column:2;grid-row:1/3;text-align:right}
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fg-price .fg-price-int{font-size:28px!important}
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fg-price-cap{display:none!important}
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fg-pricing-col.fgv-ouvert .fg-price-cap{display:block!important;grid-column:1/-1;font-size:12px!important;margin:6px 0 0!important}
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fg-col-body{flex-direction:row!important;align-items:center;gap:8px;margin:10px 0 0!important;flex-wrap:wrap}
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fg-col-body>div:first-child{order:3;flex-basis:100%}
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fgv-tog{margin:0!important;flex:0 0 auto;font-size:12px!important}
+ html.fgv-f2 #fg-tarifs #fg-grid-container .fg-cta{flex:1 1 auto;margin:0!important;font-size:12px!important;padding:10px 12px!important}
+
+ /* F3 : on choisit sa formule, un seul bouton en dessous */
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-pricing-col{position:relative;padding:14px 14px 14px 50px!important;cursor:pointer;outline:2px solid transparent;transition:outline-color .2s}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-pricing-col:before{content:"";position:absolute;left:16px;top:18px;width:20px;height:20px;border-radius:50%;border:2px solid #C4B99A;background:transparent}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-pricing-col.fgv-sel{outline-color:#C4B99A}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-pricing-col.fgv-sel:before{background:radial-gradient(circle,#C4B99A 0 5px,transparent 6px)}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-pricing-col:focus-visible{outline-color:#9A8060}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-col-head{display:grid!important;grid-template-columns:1fr auto;column-gap:10px;align-items:center}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-col-num{grid-column:1;font-size:10px!important;margin:0!important}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-col-name{grid-column:1;font-size:16px!important;margin:2px 0 0!important}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-price{grid-column:2;grid-row:1/3;text-align:right}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-price .fg-price-int{font-size:28px!important}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-price-cap{grid-column:1/-1;font-size:12px!important;margin:6px 0 0!important}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fg-cta{display:none!important}
+ html.fgv-f3 #fg-tarifs #fg-grid-container .fgv-tog{display:inline-block!important}
+ html.fgv #fg-tarifs .fgv-choix{margin:14px 0 0!important;font-family:'DM Sans',sans-serif!important}
+ html.fgv #fg-tarifs .fgv-go{display:block!important;text-align:center!important;background:linear-gradient(135deg,#1B3A63,#071427)!important;color:#F7F5F0!important;font-weight:700!important;font-size:15px!important;padding:16px 14px!important;border-radius:14px!important;text-decoration:none!important;box-shadow:0 10px 24px -14px rgba(14,36,66,.8)!important}
+ .fgv-go:focus-visible{outline:2px solid #9A8060;outline-offset:3px}
+ html.fgv #fg-tarifs .fgv-choix-note{text-align:center!important;font-size:12px!important;color:#6b6457!important;margin:8px 0 0!important}
+}
+.fgv-choix{display:none}
+@media (max-width:820px){html.fgv-f3 .fgv-choix{display:block}}
+
+@media (max-width:820px){html.fgv #fg-tarifs .fgv-choisi{font:600 14px/1.4 'DM Sans',sans-serif!important;color:#0E2442!important;text-align:center!important;margin:0 0 8px!important}}
 </style><script>window.FGV={nom:'M2',run:function(S){var el=FGVel;
  S.manif.classList.add('fgv-cache');S.avent.classList.add('fgv-cache');S.avent.setAttribute('data-fgv-retire','1');
  var stageW=FGVtw(S.stage);S.formule.before(stageW);S.formule.classList.add('fgv-mob-cache');
@@ -3738,6 +3792,20 @@ if(V==3){ // carte bleu nuit, déroulé en 3 temps
  +'<a class="s-btn s3-btn" href="'+esc(href)+'">'+esc(btxt)+'</a><p class="s-note s3-note">'+esc(note)+'</p>';
 }
 var box=document.createElement('article');box.className='fgv-stage fgv-stage-'+V;box.innerHTML=h;ad.after(box);sec.classList.add('fgv-stage-on');
+})();
+</script><script>window.FGV_F=3;(function(){
+var F=window.FGV_F||1;document.documentElement.classList.add('fgv-f'+F);
+if(F!==3)return;
+var grid=document.getElementById('fg-grid-container');if(!grid)return;
+var cols=[].slice.call(grid.querySelectorAll(':scope > .fg-pricing-col'));if(!cols.length)return;
+var bar=document.createElement('div');bar.className='fgv-choix';
+var choisi=document.createElement('p');choisi.className='fgv-choisi';bar.appendChild(choisi);var go=document.createElement('a');go.className='fgv-go';go.textContent="Je m'inscris";bar.appendChild(go);
+var note=document.createElement('p');note.className='fgv-choix-note';note.textContent='Vous verrez le récapitulatif avant de payer.';bar.appendChild(note);
+grid.after(bar);
+function sel(i){cols.forEach(function(c,k){c.classList.toggle('fgv-sel',k===i);c.setAttribute('aria-checked',k===i)});var cta=cols[i].querySelector('.fg-cta');go.href=cta?cta.getAttribute('href'):'#';var pr=cols[i].querySelector('.fg-price');choisi.textContent='Formule choisie : '+cols[i].querySelector('.fg-col-name').textContent.trim()+(pr&&pr.innerText.trim()?' — '+pr.innerText.replace(/\s+/g,'').replace('€',' €')+' par mois':'')}
+cols.forEach(function(c,i){c.setAttribute('role','radio');c.tabIndex=0;c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;sel(i)});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(i)}})});
+grid.setAttribute('role','radiogroup');grid.setAttribute('aria-label','Choisissez votre formule');
+sel(0);document.querySelectorAll('.fg-billing button, .fg-billing [role=tab], .fg-billing label').forEach(function(x){x.addEventListener('click',function(){setTimeout(function(){var k=cols.findIndex(function(c){return c.classList.contains('fgv-sel')});sel(k<0?0:k)},60)})});
 })();
 </script>
 </body>

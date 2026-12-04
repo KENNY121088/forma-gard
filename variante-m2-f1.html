@@ -3667,6 +3667,8 @@ html.fgv #fgx-page .fgno-team{animation:none!important;transform:none!important}
 }
 .fgv-choix{display:none}
 @media (max-width:820px){html.fgv-f3 .fgv-choix{display:block}}
+
+@media (max-width:820px){html.fgv #fg-tarifs .fgv-choisi{font:600 14px/1.4 'DM Sans',sans-serif!important;color:#0E2442!important;text-align:center!important;margin:0 0 8px!important}}
 </style><script>window.FGV={nom:'M2',run:function(S){var el=FGVel;
  S.manif.classList.add('fgv-cache');S.avent.classList.add('fgv-cache');S.avent.setAttribute('data-fgv-retire','1');
  var stageW=FGVtw(S.stage);S.formule.before(stageW);S.formule.classList.add('fgv-mob-cache');
@@ -3797,13 +3799,13 @@ if(F!==3)return;
 var grid=document.getElementById('fg-grid-container');if(!grid)return;
 var cols=[].slice.call(grid.querySelectorAll(':scope > .fg-pricing-col'));if(!cols.length)return;
 var bar=document.createElement('div');bar.className='fgv-choix';
-var go=document.createElement('a');go.className='fgv-go';bar.appendChild(go);
-var note=document.createElement('p');note.className='fgv-choix-note';note.textContent='Vous pourrez relire le contrat avant de payer.';bar.appendChild(note);
+var choisi=document.createElement('p');choisi.className='fgv-choisi';bar.appendChild(choisi);var go=document.createElement('a');go.className='fgv-go';go.textContent="Je m'inscris";bar.appendChild(go);
+var note=document.createElement('p');note.className='fgv-choix-note';note.textContent='Vous verrez le récapitulatif avant de payer.';bar.appendChild(note);
 grid.after(bar);
-function sel(i){cols.forEach(function(c,k){c.classList.toggle('fgv-sel',k===i);c.setAttribute('aria-checked',k===i)});var cta=cols[i].querySelector('.fg-cta');go.href=cta?cta.getAttribute('href'):'#';go.textContent='Continuer : '+cols[i].querySelector('.fg-col-name').textContent.trim()}
+function sel(i){cols.forEach(function(c,k){c.classList.toggle('fgv-sel',k===i);c.setAttribute('aria-checked',k===i)});var cta=cols[i].querySelector('.fg-cta');go.href=cta?cta.getAttribute('href'):'#';var pr=cols[i].querySelector('.fg-price');choisi.textContent='Formule choisie : '+cols[i].querySelector('.fg-col-name').textContent.trim()+(pr&&pr.innerText.trim()?' — '+pr.innerText.replace(/\s+/g,'').replace('€',' €')+' par mois':'')}
 cols.forEach(function(c,i){c.setAttribute('role','radio');c.tabIndex=0;c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;sel(i)});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(i)}})});
 grid.setAttribute('role','radiogroup');grid.setAttribute('aria-label','Choisissez votre formule');
-sel(0);
+sel(0);document.querySelectorAll('.fg-billing button, .fg-billing [role=tab], .fg-billing label').forEach(function(x){x.addEventListener('click',function(){setTimeout(function(){var k=cols.findIndex(function(c){return c.classList.contains('fgv-sel')});sel(k<0?0:k)},60)})});
 })();
 </script>
 </body>
