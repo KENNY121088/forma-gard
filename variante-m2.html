@@ -3505,7 +3505,7 @@ html.fgv #fgx-page .fgno-team{animation:none!important;transform:none!important}
 }
 @media (max-width:820px){html.fgv #fgx-page #fgx-top .fgx-facade{display:none!important}html.fgv #fgx-page #fgx-top{padding-bottom:110px}}
 
-@media (max-width:820px){html.fgv #fgx-page section.fgx-stats{padding-top:44px!important}}
+@media (max-width:820px){html.fgv #fgx-page section.fgx-stats{padding-top:16px!important;padding-bottom:6px!important}html.fgv #fgx-page .fgx-stat{padding-bottom:4px!important}html.fgv,html.fgv body{overflow-x:clip!important}}
 .fgv-mini{display:none}
 @media (max-width:820px){
  html.fgv #fgx-page #fgx-top{padding-bottom:190px!important}
@@ -3537,7 +3537,7 @@ html.fgv #fgx-page .fgno-team{animation:none!important;transform:none!important}
  html.fgv #fgx-page section.fgx-stats{position:relative;overflow:visible!important}
  html.fgv #fgx-page section.fgx-stats .fgno-winter-ground{z-index:2}
  html.fgv #fgx-page #fgx-top{padding-bottom:150px!important}
- .fgv-mini.fgv-mini-3{bottom:calc(100% + 4.2vw - 8px);z-index:1}
+ .fgv-mini.fgv-mini-3{bottom:calc(100% + 4.2vw - 15px);z-index:1}
  .fgv-mini-3 .fgv-toit{position:relative}
  .fgv-mini-3 .fgv-chem3{position:absolute;right:26px;bottom:6px;width:8px;height:13px;background:#8a3b2e;box-shadow:inset 0 3px 0 #f4f7fb;border-radius:1px}
  /* fenêtres plus chaleureuses */
@@ -3582,6 +3582,7 @@ html.fgv #fgx-page .fgno-team{animation:none!important;transform:none!important}
  [S.logeD,S.mpeD].forEach(function(s){if(!s)return;s.classList.add('fgv-plie');var b=bouton('En savoir plus ▾','fgv-mob');var inn=s.firstElementChild;var head=inn.firstElementChild;head.after(b);bascule(b,s,'En savoir plus ▾','Masquer ▴')});
  var mis=S.stage.querySelector('.mis');if(mis){var b2=bouton('Voir plus','fgv-mob fgv-lien');mis.after(b2);bascule(b2,S.stage,'Voir plus','Voir moins')}
  var outils=S.loge.querySelector('.fgx-outils');if(outils)outils.classList.add('fgv-carrousel');
+ /* fgv-traineau : le traîneau reste dans le haut de page (coupé aux bords) */ var tr=document.querySelector('.fgno-sleigh-flight'),hero=document.getElementById('fgx-top');if(tr&&hero&&tr.parentNode!==hero)hero.appendChild(tr);
  montre(0,false);
  // liens internes de la page (#fgx-programme, #fgx-faq…) : ouvrir la bonne rubrique
  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||nav.contains(a))return;var c=document.getElementById(a.getAttribute('href').slice(1));if(!c)return;groupes.forEach(function(g,i){g[1].forEach(function(s){if(s===c||s.contains(c))montre(i,false)})})},true);
