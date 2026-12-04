@@ -3716,6 +3716,14 @@ html.fgv #fgx-page .fgno-team{animation:none!important;transform:none!important}
  html.fgv #fg-choix .fgv-dl-d3 .fgv-mc{zoom:.4}
  html.fgv #fg-choix .fgv-dl-d3 .fgv-dtx,html.fgv #fg-choix .fgv-dl-d3 .fgv-dpx{text-align:center;align-items:center}
  html.fgv #fg-choix .fgv-dl-d3 .fgv-drow.on .fgk-lid{transform:translate3d(6px,-26px,18px) rotateX(22deg) rotateZ(-12deg)}
+ /* E : fenêtre au milieu de l'écran */
+ html.fgv.fgv-ve #fg-choix{align-items:center!important;justify-content:center!important;padding:16px!important}
+ html.fgv.fgv-ve #fg-choix .bx{margin:auto!important;width:100%!important;max-width:420px!important;border-radius:22px!important;padding:16px 14px 18px!important;max-height:90vh}
+ html.fgv.fgv-ve #fg-choix .gr{display:none!important}
+ html.fgv #fg-choix .fgv-dl-e1 .fgv-mcw{width:118px}
+ html.fgv #fg-choix .fgv-dl-e1 .fgv-mc{zoom:.48}
+ html.fgv #fg-choix .fgv-dl-e1 .fgv-drow{padding:14px 8px 12px}
+ html.fgv #fg-choix .fgv-dl-e1 .fgv-dpx b{font-size:20px}
  @media (prefers-reduced-motion:reduce){html.fgv #fg-choix .fgk-lid{transition:none!important}}
 }
 </style><script>window.FGV={nom:'M2',run:function(S){var el=FGVel;
@@ -3875,8 +3883,8 @@ function mini(src){var g=src.cloneNode(true);g.removeAttribute('href');g.setAttr
  var w=document.createElement('span');w.className='fgv-mcw';w.appendChild(g);return w}
 var O=[{g:rouge,tag:'Abonnement',prix:'12,50 €',unite:'par mois',ligne:'12 mois, soit 150 € au total',btn:'Je paie 12,50 € par mois'},
        {g:blue,tag:'En 4 fois',prix:'150 €',unite:'4 × 37,50 €',ligne:'au lieu de 1 500 €, sans frais',btn:'Je paie en 4 fois'}];
-var p2=document.createElement('div');p2.className='fgv-poignee';bx.insertBefore(p2,bx.firstChild);
-var liste=document.createElement('div');liste.className='fgv-dl fgv-dl-'+V;liste.setAttribute('role','radiogroup');liste.setAttribute('aria-label','Façon de payer');
+if(V.charAt(0)==='d'){var p2=document.createElement('div');p2.className='fgv-poignee';bx.insertBefore(p2,bx.firstChild)}
+var liste=document.createElement('div');liste.className='fgv-dl fgv-dl-'+V+({e1:' fgv-dl-d3',e3:' fgv-dl-d2'}[V]||'');liste.setAttribute('role','radiogroup');liste.setAttribute('aria-label','Façon de payer');
 var go=document.createElement('a');go.className='fgv-dgo';
 O.forEach(function(o,i){var r=document.createElement('button');r.type='button';r.className='fgv-drow';r.setAttribute('role','radio');
  r.appendChild(mini(o.g));
