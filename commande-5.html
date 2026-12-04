@@ -308,9 +308,9 @@ addEventListener('load',function(){setTimeout(run,600);setTimeout(run,2000)});ne
 #fgl .fz{font-family:'DM Sans',Arial,sans-serif;color:#0E2442}
 #fgl .fz-t{font-weight:700;font-size:18px;margin:0 0 10px}
 #fgl .fz-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:relative}
-#fgl .fz-l li{background:#f7f5f0;border-radius:12px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:2px;position:relative}
-#fgl .fz-l li+li:before{content:"";position:absolute;left:-6px;top:50%;width:6px;height:2px;background:#c4b99a}
-#fgl .fz-l b{font-size:19px;line-height:1.1}
+#fgl .fz-l li{background:#f7f5f0;border-radius:12px;padding:10px 6px;text-align:center;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start;gap:3px!important;position:relative;font-size:inherit!important}#fgl .fz-l li::before{display:none!important}
+#fgl .fz-l li+li::after{content:"";position:absolute;left:-6px;top:50%;width:6px;height:2px;background:#c4b99a}
+#fgl .fz-l b{font-size:19px;line-height:1.1;font-weight:700}
 #fgl .fz-l span{font-size:11.5px;color:#5f6673;line-height:1.3}
 #fgl .fz-n{font-size:12.5px;color:#9a8060;margin:8px 0 0;text-align:center}
 #fgl .fz-c{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
