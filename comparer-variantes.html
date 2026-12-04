@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparer les variantes — page d'accueil FORMA-GARD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:'DM Sans',sans-serif;background:#e9e5dc;color:#0E2442}
+.barre{background:linear-gradient(135deg,#1B3A63,#071427);color:#F7F5F0;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.barre h1{font-size:17px;margin:0;font-weight:700;color:#C4B99A}
+.choix{display:flex;flex-wrap:wrap;gap:6px}
+.choix button,.ecran button{font:600 14px 'DM Sans',sans-serif;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;background:rgba(247,245,240,.12);color:#F7F5F0}
+.choix button.on,.ecran button.on{background:#C4B99A;color:#0E2442}
+.choix button:focus-visible,.ecran button:focus-visible{outline:2px solid #F7F5F0;outline-offset:2px}
+.ecran{display:flex;gap:6px;margin-left:auto}
+.explic{background:#F7F5F0;padding:10px 16px;font-size:15px;line-height:1.45}
+.explic b{color:#0E2442}
+.scene{display:flex;justify-content:center;align-items:flex-start;padding:16px;height:calc(100% - 140px);min-height:480px}
+.cadre{background:#fff;border-radius:22px;box-shadow:0 20px 50px -25px rgba(14,36,66,.6);overflow:hidden;height:100%;transition:width .25s}
+.cadre.tel{width:390px;border:10px solid #0E2442;border-radius:36px}
+.cadre.ordi{width:100%;max-width:1440px}
+iframe{border:0;width:100%;height:100%;display:block;background:#fff}
+@media (max-width:700px){.ecran{display:none}.scene{padding:0;height:calc(100% - 170px)}.cadre.tel,.cadre.ordi{width:100%;border:0;border-radius:0}}
+</style>
+</head>
+<body>
+<div class="barre">
+  <h1>Page d'accueil — variantes</h1>
+  <div class="choix" id="choix"></div>
+  <div class="ecran" id="ecran">
+    <button type="button" data-e="tel" class="on">Téléphone</button>
+    <button type="button" data-e="ordi">Ordinateur</button>
+  </div>
+</div>
+<div class="explic" id="explic"></div>
+<div class="scene"><div class="cadre tel" id="cadre"><iframe id="vue" title="Aperçu de la variante"></iframe></div></div>
+<script>
+{
+const V=[
+ ['variante-0-actuelle','Actuelle',"La page telle qu'elle est aujourd'hui, pour comparer."],
+ ['variante-m1','M1 · menu qui suit',"Comme 1901 Formation : toute la page reste, un menu sous les chiffres reste collé en haut et vous emmène à chaque partie."],
+ ['variante-m2','M2 · menu par rubriques',"Plus proche de Hela Formation : chaque bouton du menu affiche seulement sa partie. Essayez « Tarifs et stage » ou « Questions »."],
+ ['variante-a','A · allégée',"Même ordre qu'aujourd'hui, mais les détails se replient derrière un « + »."],
+ ['variante-b','B · express',"La plus courte : l'essentiel, puis « Tout savoir avant de vous inscrire » avec des rubriques à ouvrir."],
+ ['variante-c','C · onglets',"Deux rangées d'onglets : « La formation en détail » et « Les options et le paiement »."]
+];
+const choix=document.getElementById('choix'),explic=document.getElementById('explic'),vue=document.getElementById('vue'),cadre=document.getElementById('cadre');
+let cur=0;
+V.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v[1];b.onclick=()=>montre(i);choix.appendChild(b)});
+function montre(i){cur=i;[...choix.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+ explic.innerHTML='';const t=document.createElement('b');t.textContent=V[i][1]+' — ';explic.appendChild(t);explic.appendChild(document.createTextNode(V[i][2]));
+ vue.src=V[i][0]+'.html';try{location.hash=V[i][0]}catch(e){}}
+document.getElementById('ecran').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));cadre.className='cadre '+b.dataset.e});
+const h=location.hash.slice(1);const k=V.findIndex(v=>v[0]===h);montre(k>=0?k:1);
+}
+</script>
+</body>
+</html>
