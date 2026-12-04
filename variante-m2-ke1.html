@@ -3565,7 +3565,17 @@ html.fgv #fgx-page #fgx-mpe .fgx-loge-plus,html.fgv #fgx-page #fgx-mpe .fgx-loge
 }
 
 
-html.fgv #fgx-page .fgv-mini .fgx-win.fgx-avec-gens:before{display:none!important}
+/* vitres des fenêtres habitées */
+html.fgv #fgx-page .fgv-mini .fgx-win.fgx-avec-gens{position:relative;overflow:hidden}
+html.fgv #fgx-page .fgv-mini .fgx-win.fgx-avec-gens .fgx-decor{position:relative;z-index:0}
+html.fgv #fgx-page .fgv-mini .fgx-win.fgx-avec-gens canvas{z-index:2}
+/* 1 : croix fine et transparente devant + reflet */
+html.fgv-vitre-1 #fgx-page .fgv-mini .fgx-win.fgx-avec-gens:before{display:block!important;z-index:3;opacity:.45}
+html.fgv-vitre-1 #fgx-page .fgv-mini .fgx-win.fgx-avec-gens:after,html.fgv-vitre-2 #fgx-page .fgv-mini .fgx-win.fgx-avec-gens:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.38) 0 14%,transparent 15% 46%,rgba(255,255,255,.18) 47% 53%,transparent 54%);height:auto;border:0;opacity:1}
+/* 2 : sans croix, reflet de vitre seulement */
+html.fgv-vitre-2 #fgx-page .fgv-mini .fgx-win.fgx-avec-gens:before{display:none!important}
+/* 3 : croix derrière la personne */
+html.fgv-vitre-3 #fgx-page .fgv-mini .fgx-win.fgx-avec-gens:before{display:block!important;z-index:1}
 .fgv-stage{display:none!important}
 @media (max-width:820px){
  html.fgv .fgso-a.fgv-stage-on .ad{display:none!important}
@@ -3865,7 +3875,7 @@ function ouvrir(){var id=location.hash.slice(1);if(!id)return;var t=document.get
 window.addEventListener('hashchange',ouvrir);document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a)setTimeout(ouvrir,0)});
 })();
 </script><script>window.FGV_RES=3;(function(){
-var MODELE=window.FGV_RES||1;var MOB=matchMedia('(max-width:820px)').matches;
+var MODELE=window.FGV_RES||1;document.documentElement.classList.add('fgv-vitre-'+(window.FGV_VITRE||1));var MOB=matchMedia('(max-width:820px)').matches;
 function pret(f){var n=0;(function t(){var w=document.getElementById('fgxWindows');if(w&&w.querySelector('.fgx-avec-gens'))f(w);else if(n++<60)setTimeout(t,150)})()}
 pret(function(src){
  var hero=document.getElementById('fgx-top');if(!hero)return;
