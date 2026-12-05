@@ -4180,7 +4180,7 @@ function go(){
  bt.onclick=function(){if(window.fgToggleClub)fgToggleClub('club-emploi');etat()};
  function ligne(p,cls){var r=el('div',cls,'<span class="fgv-o-ic">'+IC[p.k]+'</span><span class="fgv-o-txt"><strong>'+p.t+'</strong><span>'+p.d+'</span></span>');
   var a=el('button','fgv-o-voir','Voir en détail');a.type='button';a.onclick=function(){onglet(p.o)};r.querySelector('.fgv-o-txt').appendChild(a);return r}
- var noel=new Date()<new Date(2027,0,1)&&!/janvier/.test(location.search),G=window.FGV_CAD||0;
+ var noel=true,G=window.FGV_CAD||0;
  if(noel&&G){box.className='fgv-opts fgv-cad fgv-cad-'+G;box.innerHTML='';
   var cad='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20M12 9v12M12 9c-2-4-6-5-6-2s4 2 6 2c2 0 6 1 6-2s-4-2-6 2"/></svg>';
   var phr='<p class="fgv-c-cond">Offerts pendant tout le mois de décembre, sans engagement.</p>';
