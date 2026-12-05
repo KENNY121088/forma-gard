@@ -3885,6 +3885,8 @@ html body .fgv-c2v-24 .fgv-c2-carte{flex-direction:column!important;align-items:
 html body .fgv-c2v-24 .fgv-c2-carte .fgv-o-txt{padding-right:0!important;align-items:center!important}
 html body .fgv-c2v-24 .fgv-c2-pastille{top:10px!important;right:50%!important;transform:translateX(50%)!important}
 html body .fgv-c2v-24 .fgv-o-voir{align-self:center!important}
+html body .fgv-bn-stage{display:block!important;text-align:center!important;font:600 13px 'DM Sans',sans-serif!important;color:#853843!important;margin-top:4px!important}
+html body .fgv-c2-tag svg{width:16px!important;height:16px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;flex:0 0 auto!important}html body .fgv-c2-tag{width:auto!important;max-width:100%!important}
 </style><script>window.FGVmpe=function(){
  var IMG='https://res.cloudinary.com/ipez0uln/image/upload/f_auto,q_auto/mpe6-';
  var K=['accueil','camp1','camp2','camp3','camp4','camp5','camp6','camp7','camp8','entr1','entr2'];
@@ -4196,7 +4198,7 @@ function go(){
    box.appendChild(t);var l4=el('div','fgv-o-liste');PROD.forEach(function(p){l4.appendChild(ligne(p,'fgv-o-ligne'))});box.appendChild(l4);box.insertAdjacentHTML('beforeend',phr)}
   else if(G===5){box.appendChild(el('div','fgv-o-tete','<h3>Deux cadeaux sous le sapin</h3><p>Pour toute inscription en décembre, à 150&nbsp;€ ou à 240&nbsp;€.</p>'));
    var g5=el('div','fgv-c5');PROD.forEach(function(p){var c=el('div','fgv-c5-boite','<div class="fgv-c5-paquet">'+cad+'<span class="fgv-c5-ruban">Offert</span></div><strong>'+p.t+'</strong><span>'+p.d+'</span>');var a=el('button','fgv-o-voir','Voir en détail');a.type='button';a.onclick=function(){onglet(p.o)};c.appendChild(a);g5.appendChild(c)});box.appendChild(g5);box.insertAdjacentHTML('beforeend',phr)}
-  else if(G===6){var c6=el('div','fgv-c6');c6.innerHTML='<span class="fgv-c6-sur">Votre inscription de décembre comprend</span><ul><li><b>✓</b><span><strong>Toute la formation</strong> · 150 € ou 240 € avec le stage</span></li><li><b>✓</b><span><strong>La Loge Virtuelle</strong> · offerte</span></li><li><b>✓</b><span><strong>Mon Partenaire Emploi</strong> · offert</span></li></ul>';
+  else if(G===6){var c6=el('div','fgv-c6');c6.innerHTML='<span class="fgv-c6-sur">Votre inscription de décembre comprend</span><ul><li><b>✓</b><span><strong>La formation</strong> · 150 €</span></li><li><b>✓</b><span><strong>Ou la formation avec le stage</strong> · 240 €</span></li><li><b>✓</b><span><strong>La Loge Virtuelle</strong> · offerte</span></li><li><b>✓</b><span><strong>Mon Partenaire Emploi</strong> · offert</span></li></ul>';
    var v6=el('div','fgv-c6-liens');PROD.forEach(function(p){var a=el('button','fgv-o-voir','Voir '+p.t);a.type='button';a.onclick=function(){onglet(p.o)};v6.appendChild(a)});c6.appendChild(v6);c6.insertAdjacentHTML('beforeend',phr);box.appendChild(c6)}
   else{var c3=el('div','fgv-c3');c3.innerHTML='<div class="fgv-c3-boite">'+cad+'</div><div class="fgv-c3-txt"><span class="fgv-c3-sur">Cadeau de Noël · 150 € ou 240 €</span><strong>La Loge Virtuelle + Mon Partenaire Emploi offerts</strong></div>';
    box.appendChild(c3);var l3=el('div','fgv-o-liste');PROD.forEach(function(p){l3.appendChild(ligne(p,'fgv-o-ligne'))});box.appendChild(l3);box.insertAdjacentHTML('beforeend',phr)}
@@ -4219,10 +4221,11 @@ function go(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
-/* ligne « avec le stage » sous les prix de la formation */
-(function(){var n=0;function go(){var ps=[].filter.call(document.querySelectorAll('p,div,span'),function(e){var t=e.textContent.trim();return e.children.length<3&&(/^Offre de Noël, jusqu'au 31 décembre : toute la formation à 150/.test(t)||/^Inscription en ligne : toute la formation à 150/.test(t))});
- if(!ps.length){if(n++<50)setTimeout(go,100);return}
- ps.forEach(function(p){if(p.querySelector('.fgv-stage-l'))return;p.insertAdjacentHTML('beforeend','<br><span class="fgv-stage-l">Avec le stage en entreprise : 240 €, en 4 fois (60 €) ou en 12 fois (20 €).</span>')})}
+/* tarifs : ligne du prix avec le stage sous le sélecteur */
+(function(){var n=0;function go(){var e=document.getElementById('fg-billing-note-txt');if(!e){if(n++<50)setTimeout(go,100);return}
+ var bus=false;function maj(){if(bus)return;bus=true;var t=e.textContent;var plus=/4 fois/.test(t)?'Avec le stage : 240\u00a0€ en 4 fois (4 × 60\u00a0€)':'Avec le stage : 20\u00a0€ par mois';
+  var l=e.parentElement.parentElement.querySelector('.fgv-bn-stage');if(!l){l=document.createElement('span');l.className='fgv-bn-stage';e.parentElement.after(l)}l.textContent=plus;bus=false}
+ maj();new MutationObserver(maj).observe(e,{childList:true,characterData:true,subtree:true})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 </script>
 </body>
