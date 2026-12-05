@@ -3887,6 +3887,7 @@ html body .fgv-c2v-24 .fgv-c2-pastille{top:10px!important;right:50%!important;tr
 html body .fgv-c2v-24 .fgv-o-voir{align-self:center!important}
 html body .fgv-bn-stage{display:block!important;text-align:center!important;font:600 13px 'DM Sans',sans-serif!important;color:#853843!important;margin-top:4px!important}
 html body .fgv-c2-tag svg{width:16px!important;height:16px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;flex:0 0 auto!important}html body .fgv-c2-tag{width:auto!important;max-width:100%!important}
+html body .fgv-c2-tag.fgv-c2-tag-sombre{background:rgba(196,185,154,.16)!important;color:#C4B99A!important}
 </style><script>window.FGVmpe=function(){
  var IMG='https://res.cloudinary.com/ipez0uln/image/upload/f_auto,q_auto/mpe6-';
  var K=['accueil','camp1','camp2','camp3','camp4','camp5','camp6','camp7','camp8','entr1','entr2'];
@@ -4193,7 +4194,7 @@ function go(){
     else c.insertAdjacentHTML('afterbegin','<span class="fgv-c2-pastille">Offert</span>');
     if(G===24){var d=c.querySelector('.fgv-o-txt>span');if(d)d.textContent=p.k==='loge'?'Le bureau du gardien, pour vous entraîner.':'Pour décrocher le poste.'}
     g2.appendChild(c)});box.appendChild(g2);box.insertAdjacentHTML('beforeend',phr);
-   [].forEach.call(document.querySelectorAll('#fg-grid-container > .fg-pricing-col'),function(col){var h=col.querySelector('h3');if(h&&!col.querySelector('.fgv-c2-tag'))h.insertAdjacentHTML('afterend','<span class="fgv-c2-tag">'+cad+' + Loge Virtuelle et Mon Partenaire Emploi offerts</span>')})}
+   [].forEach.call(document.querySelectorAll('#fg-grid-container > .fg-pricing-col'),function(col){var h=col.querySelector('h3');if(h&&!col.querySelector('.fgv-c2-tag')){h.insertAdjacentHTML('afterend','<span class="fgv-c2-tag">'+cad+' + Loge Virtuelle et Mon Partenaire Emploi offerts</span>');var m=(getComputedStyle(h).color.match(/\d+/g)||[0,0,0]).map(Number);if(m[0]+m[1]+m[2]>500)col.querySelector('.fgv-c2-tag').classList.add('fgv-c2-tag-sombre')}})}
   else if(G===4){var t=el('div','fgv-c4');t.innerHTML='<div class="fgv-c4-talon"><span>Bon cadeau</span></div><div class="fgv-c4-corps"><span class="fgv-c4-sur">Offert avec votre inscription de décembre</span><strong>La Loge Virtuelle<br>+ Mon Partenaire Emploi</strong><span class="fgv-c4-val">Valeur 15,90 € / mois · formule 150 € ou 240 €</span></div>';
    box.appendChild(t);var l4=el('div','fgv-o-liste');PROD.forEach(function(p){l4.appendChild(ligne(p,'fgv-o-ligne'))});box.appendChild(l4);box.insertAdjacentHTML('beforeend',phr)}
   else if(G===5){box.appendChild(el('div','fgv-o-tete','<h3>Deux cadeaux sous le sapin</h3><p>Pour toute inscription en décembre, à 150&nbsp;€ ou à 240&nbsp;€.</p>'));
