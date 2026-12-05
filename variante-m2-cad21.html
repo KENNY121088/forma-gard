@@ -4241,6 +4241,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var l=e.parentElement.parentElement.querySelector('.fgv-bn-stage');if(!l){l=document.createElement('span');l.className='fgv-bn-stage';e.parentElement.after(l)}l.textContent=plus;bus=false}
  maj();new MutationObserver(maj).observe(e,{childList:true,characterData:true,subtree:true})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+/* #tarifs : ouvrir directement l'onglet Stage et tarifs */
+(function(){if(location.hash!=='#tarifs')return;var n=0;(function go(){var a=[].find.call(document.querySelectorAll('.fgv-menu a'),function(x){return x.textContent.trim()==='Stage et tarifs'});if(!a){if(n++<60)setTimeout(go,100);return}setTimeout(function(){a.click()},300)})()})();
 </script>
 </body>
 </html>
