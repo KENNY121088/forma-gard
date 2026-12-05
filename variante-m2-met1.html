@@ -4044,6 +4044,12 @@ gr.after(liste);liste.after(bonus);bonus.after(go);sel(0);
      ['II.','Chiffres et mesures','Chiffrer une remise en état, évaluer des mètres cubes, suivre un budget d’entretien.'],
      ['III.','Informatique','Messagerie professionnelle, traitement de texte, tableaux, bons de commande : comme sur le terrain.'],
      ['IV.','Technique et relation','Repérer une panne et la signaler correctement, gérer une réclamation ou un conflit entre voisins.']]},
+
+ 5:{eb:'Le métier',h:'Un métier plus exigeant qu’on ne le croit.',p:'Le gardien d’immeuble ne fait pas que l’entretien : états des lieux, chiffrage des travaux, suivi des entreprises, loyers. Sur le site, c’est lui qui représente le bailleur. Cette formation vous apprend tout ça.',
+  c:[['8 h','La tournée du site','Parties communes, ascenseurs, sécurité incendie : vous repérez, vous signalez, vous sécurisez avant que les locataires ne s’en plaignent.'],
+     ['10 h','Un état des lieux de sortie','Vous relevez chaque pièce, chiffrez la remise en état et expliquez ce qui reste à la charge du locataire.'],
+     ['14 h','Commander et contrôler','Vous passez le bon de commande, suivez l’entreprise et réceptionnez les travaux une fois terminés.'],
+     ['16 h','Un loyer impayé, une réclamation','Vous prenez contact avec le locataire, saisissez la demande et la suivez jusqu’au bout.']]},
  4:{eb:'Le métier',h:'La personne sur qui tout le site compte.',p:'Un métier qui recrute, qui offre un logement, et qui demande plus qu’on ne le croit. Aucun diplôme n’est exigé, mais une formation et de l’expérience : FORMA-GARD vous apporte les deux.',
   c:[['8 h','Le terrain','Tournée du site, entretien, petites pannes : vous savez quoi faire et qui appeler.'],
      ['10 h','Les locataires','Accueil, réclamations, conflits : la juste distance, au quotidien.'],
@@ -4056,7 +4062,7 @@ gr.after(liste);liste.after(bonus);bonus.after(go);sel(0);
  intro.querySelector('p').textContent=V.p;
  var L=m.querySelectorAll('.fgx-ledge');
  V.c.forEach(function(c,i){var e=L[i];if(!e)return;var em=e.querySelector('em');if(c[0].charAt(0)==='@')em.innerHTML=IC[c[0].slice(1)];else em.textContent=c[0];e.querySelector('h3').textContent=c[1];e.querySelector('p').textContent=c[2]});
- m.classList.add('fgv-met-'+N);var sec=m.closest('.fgx-sec');if(sec)sec.classList.add('fgv-metsec-'+N);
+ m.classList.add('fgv-met-'+(N===5?1:N));var sec=m.closest('.fgx-sec');if(sec)sec.classList.add('fgv-metsec-'+N);
  if(N===2||N===4){var f=document.createElement('div');f.className='fgv-faits';f.innerHTML='<div><b>Aucun diplôme</b><span>exigé pour commencer</span></div><div><b>Un logement</b><span>offert avec le poste</span></div><div><b>Un métier</b><span>qui recrute partout</span></div>';intro.appendChild(f)}
  if(N===3){var ch=document.createElement('div');ch.className='fgv-chips';ch.innerHTML=['États des lieux','Bail HLM','Loyers et charges','Mètres cubes','Bons de commande','Messagerie pro','Réclamations','Conflits'].map(function(x){return '<span>'+x+'</span>'}).join('');intro.appendChild(ch)}
 })();
