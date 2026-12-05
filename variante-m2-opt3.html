@@ -3823,6 +3823,30 @@ html body /* options après la formation */
 @media (prefers-reduced-motion:reduce){html body .fgv-o-btn,html body .fgv-o-pay-b span{transition:none!important}}
 html body .fgv-o-cache{display:none!important}
 html body #fg-tarifs .fgv-o-cache,html body #fg-tarifs .fgx-solbox.fgv-o-cache,html body #fg-inclus .fgv-o-cache{display:none!important}
+html body .fgv-c-cond{font-size:12.5px!important;line-height:1.5!important;color:#5b6474!important;text-align:center!important;margin:12px auto 0!important;max-width:520px!important}
+html body .fgv-c1{position:relative!important;background:linear-gradient(160deg,#1B3A63,#071427)!important;color:#F7F5F0!important;border-radius:20px!important;padding:44px 18px 18px!important;box-shadow:0 16px 40px rgba(14,36,66,.22)!important;margin-top:18px!important}
+html body .fgv-c1-ruban{position:absolute!important;top:-16px!important;left:50%!important;transform:translateX(-50%)!important;background:#853843!important;color:#fff!important;border-radius:999px!important;padding:9px 18px!important;font:700 14px 'DM Sans',sans-serif!important;white-space:nowrap!important;box-shadow:0 6px 16px rgba(133,56,67,.35)!important}
+html body .fgv-c1-ruban span{display:flex!important;align-items:center!important;gap:8px!important}
+html body .fgv-cad svg{width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;flex:0 0 auto!important}
+html body .fgv-c-intro{font-size:14px!important;line-height:1.45!important;text-align:center!important;margin:0 0 6px!important;opacity:.9!important}
+html body .fgv-c1 .fgv-o-ligne{display:flex!important;gap:13px!important;padding:14px 0!important;border-top:1px solid rgba(255,255,255,.08)!important}
+html body .fgv-c1 .fgv-o-ic{background:rgba(196,185,154,.14)!important}html body .fgv-c1 .fgv-o-ic svg{stroke:#C4B99A!important;width:21px!important;height:21px!important}
+html body .fgv-c1 .fgv-o-voir{color:#C4B99A!important}
+html body .fgv-c1-prix{text-align:center!important;padding-top:14px!important;border-top:1px solid rgba(196,185,154,.25)!important;font-size:15px!important}
+html body .fgv-c1-prix s{opacity:.6!important;margin-right:8px!important}html body .fgv-c1-prix b{color:#C4B99A!important;font-size:22px!important}
+html body .fgv-c1 .fgv-c-cond{color:rgba(247,245,240,.75)!important}
+html body .fgv-c2{display:grid!important;gap:12px!important}
+html body .fgv-c2-carte{position:relative!important;display:flex!important;gap:13px!important;background:#fff!important;border-radius:16px!important;padding:16px!important;box-shadow:0 8px 26px rgba(14,36,66,.08)!important}
+html body .fgv-c2-pastille{position:absolute!important;top:14px!important;right:14px!important;background:#234F40!important;color:#fff!important;border-radius:999px!important;padding:4px 10px!important;font:700 11.5px 'DM Sans',sans-serif!important}
+html body .fgv-c2-carte .fgv-o-txt{padding-right:58px!important}
+html body .fgv-c2-tag{display:flex!important;align-items:center!important;gap:7px!important;margin:6px 0 2px!important;padding:6px 10px!important;border-radius:10px!important;background:rgba(133,56,67,.1)!important;color:#853843!important;font:700 12px/1.3 'DM Sans',sans-serif!important}
+html body .fg-pricing-col[style*="background"] .fgv-c2-tag{background:rgba(255,255,255,.12)!important;color:#F7F5F0!important}
+html body .fgv-c3{display:flex!important;align-items:center!important;gap:14px!important;background:#F7F5F0!important;border-radius:18px!important;padding:16px!important;box-shadow:0 8px 26px rgba(14,36,66,.08)!important}
+html body .fgv-c3-boite{flex:0 0 54px!important;height:54px!important;border-radius:14px!important;background:#853843!important;color:#fff!important;display:grid!important;place-items:center!important}
+html body .fgv-c3-boite svg{width:28px!important;height:28px!important}
+html body .fgv-c3-sur{display:block!important;font:700 11.5px 'DM Sans',sans-serif!important;color:#234F40!important;margin-bottom:3px!important}
+html body .fgv-c3-txt strong{font-size:16px!important;line-height:1.3!important}
+@media (min-width:821px){html body .fgv-c1{padding:46px 30px 24px!important}html body .fgv-c1 .fgv-o-ligne{display:inline-flex!important;width:50%!important;vertical-align:top!important;padding:16px 14px 10px!important}html body .fgv-c2{grid-template-columns:1fr 1fr!important}}
 </style><script>window.FGVmpe=function(){
  var IMG='https://res.cloudinary.com/ipez0uln/image/upload/f_auto,q_auto/mpe6-';
  var K=['accueil','camp1','camp2','camp3','camp4','camp5','camp6','camp7','camp8','entr1','entr2'];
@@ -4115,7 +4139,20 @@ function go(){
  bt.onclick=function(){if(window.fgToggleClub)fgToggleClub('club-emploi');etat()};
  function ligne(p,cls){var r=el('div',cls,'<span class="fgv-o-ic">'+IC[p.k]+'</span><span class="fgv-o-txt"><strong>'+p.t+'</strong><span>'+p.d+'</span></span>');
   var a=el('button','fgv-o-voir','Voir en détail');a.type='button';a.onclick=function(){onglet(p.o)};r.querySelector('.fgv-o-txt').appendChild(a);return r}
- if(V===1){var c=el('div','fgv-o-carte');c.appendChild(el('div','fgv-o-haut',prix));PROD.forEach(function(p){c.appendChild(ligne(p,'fgv-o-ligne'))});c.appendChild(bt);box.appendChild(c)}
+ var noel=new Date()<new Date(2027,0,1)&&!/janvier/.test(location.search),G=window.FGV_CAD||0;
+ if(noel&&G){box.className='fgv-opts fgv-cad fgv-cad-'+G;box.innerHTML='';
+  var cad='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20M12 9v12M12 9c-2-4-6-5-6-2s4 2 6 2c2 0 6 1 6-2s-4-2-6 2"/></svg>';
+  var phr='<p class="fgv-c-cond">Offerts pendant tout le mois de décembre, sans engagement.</p>';
+  if(G===1){var c1=el('div','fgv-c1');c1.appendChild(el('div','fgv-c1-ruban','<span>'+cad+' Votre cadeau de Noël</span>'));
+   c1.appendChild(el('p','fgv-c-intro','Avec la formation à 150 € comme avec la formule Formation + stage à 240 €, vous recevez :'));
+   PROD.forEach(function(p){c1.appendChild(ligne(p,'fgv-o-ligne'))});c1.insertAdjacentHTML('beforeend','<div class="fgv-c1-prix"><s>15,90 € / mois</s> <b>Offert</b></div>'+phr);box.appendChild(c1)}
+  else if(G===2){box.appendChild(el('div','fgv-o-tete','<h3>Inclus dans votre inscription de décembre</h3><p>Quelle que soit votre formule, ces deux outils vous sont offerts.</p>'));
+   var g2=el('div','fgv-c2');PROD.forEach(function(p){var c=ligne(p,'fgv-c2-carte');c.insertAdjacentHTML('afterbegin','<span class="fgv-c2-pastille">Offert</span>');g2.appendChild(c)});box.appendChild(g2);box.insertAdjacentHTML('beforeend',phr);
+   [].forEach.call(document.querySelectorAll('#fg-grid-container > .fg-pricing-col'),function(col){var h=col.querySelector('h3');if(h&&!col.querySelector('.fgv-c2-tag'))h.insertAdjacentHTML('afterend','<span class="fgv-c2-tag">'+cad+' + Loge Virtuelle et Mon Partenaire Emploi offerts</span>')})}
+  else{var c3=el('div','fgv-c3');c3.innerHTML='<div class="fgv-c3-boite">'+cad+'</div><div class="fgv-c3-txt"><span class="fgv-c3-sur">Cadeau de Noël · 150 € ou 240 €</span><strong>La Loge Virtuelle + Mon Partenaire Emploi offerts</strong></div>';
+   box.appendChild(c3);var l3=el('div','fgv-o-liste');PROD.forEach(function(p){l3.appendChild(ligne(p,'fgv-o-ligne'))});box.appendChild(l3);box.insertAdjacentHTML('beforeend',phr)}
+ }
+ else if(V===1){var c=el('div','fgv-o-carte');c.appendChild(el('div','fgv-o-haut',prix));PROD.forEach(function(p){c.appendChild(ligne(p,'fgv-o-ligne'))});c.appendChild(bt);box.appendChild(c)}
  else if(V===2){box.appendChild(el('div','fgv-o-bandeau',prix));var g=el('div','fgv-o-duo');PROD.forEach(function(p){g.appendChild(ligne(p,'fgv-o-mini'))});box.appendChild(g);box.appendChild(bt)}
  else{var r=el('div','fgv-o-coche');var gch=el('div','fgv-o-g');gch.appendChild(el('div','fgv-o-titre','<strong>La Loge Virtuelle + Mon Partenaire Emploi</strong>'+prix));r.appendChild(gch);r.appendChild(bt);box.appendChild(r);
   var lst=el('div','fgv-o-liste');PROD.forEach(function(p){lst.appendChild(ligne(p,'fgv-o-ligne'))});box.appendChild(lst)}
