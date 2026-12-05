@@ -3913,8 +3913,8 @@ html body .fgx-sol .fgv-t2-coin{top:10px!important}
    ['La lettre de motivation','Adaptée à chaque employeur et à votre parcours, avec l’e-mail qui accompagne votre candidature.'],
    ['L’entretien avec Kenny','Entraînez-vous avec votre coach virtuelle, autant de fois que nécessaire, et suivez toutes vos candidatures.']]
   .map(function(o,i){return '<div class="fgx-outil"><span class="fgx-outil-num">0'+(i+1)+'</span><h3>'+o[0]+'</h3><p>'+o[1]+'</p></div>'}).join('')
- +'</div><p class="fgx-loge-plus">15,90 € par mois pour les deux.</p><p class="fgx-loge-pied">Mon Partenaire Emploi et La Loge Virtuelle ensemble, le premier mois offert. Sans engagement.</p>'
- +'<div class="fgv-mpe-btns"><button type="button" class="fgv-mpe-b1" onclick="if(window.fgToggleClub)fgToggleClub(\'club-emploi\')">J’ajoute Mon Partenaire Emploi</button><a class="fgv-mpe-b2" href="https://mpe-formagard.com/" target="_blank" rel="noopener">Je me connecte</a></div></div>';
+ +'</div><p class="fgx-loge-plus">Offerts en décembre avec la formation.</p><p class="fgx-loge-pied">Mon Partenaire Emploi et La Loge Virtuelle ensemble, sans engagement.</p>'
+ +'<div class="fgv-mpe-btns"><button type="button" class="fgv-mpe-b1" onclick="var a=[].find.call(document.querySelectorAll(\'.fgv-menu a\'),function(x){return x.textContent.trim()===\'Stage et tarifs\'});if(a)a.click()">Voir les formules</button><a class="fgv-mpe-b2" href="https://mpe-formagard.com/" target="_blank" rel="noopener">Je me connecte</a></div></div>';
  var scr=s.querySelector('.fgv-mpe-scr'),st=s.querySelector('.fgv-mpe-st'),ov=st.querySelector('.fgv-mpe-ov'),cur=st.querySelector('.fgv-mpe-cur'),rip=st.querySelector('.fgv-mpe-rip'),cap=st.querySelector('.fgv-mpe-cap');
  var L={};[].forEach.call(st.querySelectorAll('.fgv-mpe-l'),function(i){L[i.getAttribute('data-k')]=i});
  function fit(){st.style.transform='scale('+(scr.clientWidth/800)+')'}
@@ -4193,7 +4193,7 @@ function go(){
   var cad='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20M12 9v12M12 9c-2-4-6-5-6-2s4 2 6 2c2 0 6 1 6-2s-4-2-6 2"/></svg>';
   var phr='<p class="fgv-c-cond">Offerts pendant tout le mois de décembre, sans engagement.</p>';
   if(G===7){box.style.display='none';
-   [].forEach.call(document.querySelectorAll('#fg-grid-container > .fg-pricing-col, .fgx-solbox > .fg-pricing-col'),function(col){var h=col.querySelector('h3');if(h&&!col.querySelector('.fgv-c2-tag')){var T=window.FGV_TAG||1;
+   [].forEach.call(document.querySelectorAll('#fg-grid-container > .fg-pricing-col, .fgx-solbox > .fg-pricing-col'),function(col){var h=col.querySelector('h3');if(h&&!col.querySelector('.fgv-c2-tag')){var T=window.FGV_TAG||3;
     if(T===1)h.insertAdjacentHTML('afterend','<span class="fgv-c2-tag">'+cad+' + La Loge Virtuelle et Mon Partenaire Emploi offerts en décembre</span>');
     else if(T===2){col.style.position='relative';col.insertAdjacentHTML('afterbegin','<span class="fgv-t2-coin">'+cad+' Offert</span>');h.insertAdjacentHTML('afterend','<span class="fgv-c2-tag fgv-t2">La Loge Virtuelle + Mon Partenaire Emploi inclus en décembre</span>')}
     else h.insertAdjacentHTML('afterend','<span class="fgv-c2-tag fgv-t3"><span><b>✓</b> La Loge Virtuelle offerte</span><span><b>✓</b> Mon Partenaire Emploi offert</span></span>');var m=(getComputedStyle(h).color.match(/\d+/g)||[0,0,0]).map(Number);if(m[0]+m[1]+m[2]>500)col.querySelector('.fgv-c2-tag').classList.add('fgv-c2-tag-sombre')}})}
@@ -4243,6 +4243,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 /* #tarifs : ouvrir directement l'onglet Stage et tarifs */
 (function(){if(location.hash!=='#tarifs')return;var n=0;(function go(){var a=[].find.call(document.querySelectorAll('.fgv-menu a'),function(x){return x.textContent.trim()==='Stage et tarifs'});if(!a){if(n++<60)setTimeout(go,100);return}setTimeout(function(){a.click();setTimeout(function(){var r=document.querySelector('.fgv-repere');if(r)scrollTo(0,r.getBoundingClientRect().top+scrollY)},200)},300)})()})();
+/* décembre : La Loge Virtuelle + MPE offerts en décembre (plus de « premier mois », plus de 15,90 €) */
+(function(){
+ var R=[[/La Loge Virtuelle et Mon Partenaire Emploi sont en option\s*: le premier mois est offert, puis 15,90\s*€ par mois pour les deux, sans engagement\./g,'La Loge Virtuelle et Mon Partenaire Emploi sont offerts en décembre, sans engagement.'],
+  [/La Loge Virtuelle et Mon Partenaire Emploi sont proposés ensemble en option\s*: le premier mois est offert, puis 15,90\s*€ par mois pour les deux, sans engagement\./g,'La Loge Virtuelle et Mon Partenaire Emploi sont offerts en décembre, sans engagement.'],
+  [/offerts le premier mois/g,'offerts en décembre']];
+ function txt(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.data,o=t;R.forEach(function(r){t=t.replace(r[0],r[1])});if(t!==o)n.data=t}}
+ function loge(){[].forEach.call(document.querySelectorAll('#fg-loge-line'),function(e){if(/premier mois/.test(e.textContent))e.innerHTML='<strong>offerte en décembre</strong>, avec Mon Partenaire Emploi'})}
+ function mpe(){[].forEach.call(document.querySelectorAll('.fg-mpe-pricebox'),function(b){var p=b.querySelector('.fg-mpe-price'),c=b.querySelector('.fg-mpe-pricecap');if(p&&!/Offert/.test(p.textContent))p.textContent='Offert';if(c)c.innerHTML='en décembre, avec la formation :<br>Mon Partenaire Emploi + La Loge Virtuelle'})}
+ function tout(){txt(document.body);loge();mpe()}
+ var n=0;(function go(){if(!document.body||!document.querySelector('.fgv-menu a')){if(n++<60)return setTimeout(go,100)}tout();
+  [].forEach.call(document.querySelectorAll('#fg-loge-line'),function(e){new MutationObserver(loge).observe(e,{childList:true,characterData:true,subtree:true})});setTimeout(tout,1500);new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(x){if(x.nodeType===1)txt(x)})})}).observe(document.body,{childList:true,subtree:true})})();
+})();
 </script>
 </body>
 </html>

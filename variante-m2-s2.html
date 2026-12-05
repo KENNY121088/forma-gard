@@ -3771,8 +3771,8 @@ html.fgv-vitre-3 #fgx-page .fgv-mini .fgx-win.fgx-avec-gens:before{display:block
    ['La lettre de motivation','Adaptée à chaque employeur et à votre parcours, avec l’e-mail qui accompagne votre candidature.'],
    ['L’entretien avec Kenny','Entraînez-vous avec votre coach virtuelle, autant de fois que nécessaire, et suivez toutes vos candidatures.']]
   .map(function(o,i){return '<div class="fgx-outil"><span class="fgx-outil-num">0'+(i+1)+'</span><h3>'+o[0]+'</h3><p>'+o[1]+'</p></div>'}).join('')
- +'</div><p class="fgx-loge-plus">15,90 € par mois pour les deux.</p><p class="fgx-loge-pied">Mon Partenaire Emploi et La Loge Virtuelle ensemble, le premier mois offert. Sans engagement.</p>'
- +'<div class="fgv-mpe-btns"><button type="button" class="fgv-mpe-b1" onclick="if(window.fgToggleClub)fgToggleClub(\'club-emploi\')">J’ajoute Mon Partenaire Emploi</button><a class="fgv-mpe-b2" href="https://mpe-formagard.com/" target="_blank" rel="noopener">Je me connecte</a></div></div>';
+ +'</div><p class="fgx-loge-plus">Offerts en décembre avec la formation.</p><p class="fgx-loge-pied">Mon Partenaire Emploi et La Loge Virtuelle ensemble, sans engagement.</p>'
+ +'<div class="fgv-mpe-btns"><button type="button" class="fgv-mpe-b1" onclick="var a=[].find.call(document.querySelectorAll(\'.fgv-menu a\'),function(x){return x.textContent.trim()===\'Stage et tarifs\'});if(a)a.click()">Voir les formules</button><a class="fgv-mpe-b2" href="https://mpe-formagard.com/" target="_blank" rel="noopener">Je me connecte</a></div></div>';
  var scr=s.querySelector('.fgv-mpe-scr'),st=s.querySelector('.fgv-mpe-st'),ov=st.querySelector('.fgv-mpe-ov'),cur=st.querySelector('.fgv-mpe-cur'),rip=st.querySelector('.fgv-mpe-rip'),cap=st.querySelector('.fgv-mpe-cap');
  var L={};[].forEach.call(st.querySelectorAll('.fgv-mpe-l'),function(i){L[i.getAttribute('data-k')]=i});
  function fit(){st.style.transform='scale('+(scr.clientWidth/800)+')'}
