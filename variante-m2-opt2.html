@@ -4219,6 +4219,11 @@ function go(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
+/* ligne « avec le stage » sous les prix de la formation */
+(function(){var n=0;function go(){var ps=[].filter.call(document.querySelectorAll('p,div,span'),function(e){var t=e.textContent.trim();return e.children.length<3&&(/^Offre de Noël, jusqu'au 31 décembre : toute la formation à 150/.test(t)||/^Inscription en ligne : toute la formation à 150/.test(t))});
+ if(!ps.length){if(n++<50)setTimeout(go,100);return}
+ ps.forEach(function(p){if(p.querySelector('.fgv-stage-l'))return;p.insertAdjacentHTML('beforeend','<br><span class="fgv-stage-l">Avec le stage en entreprise : 240 €, en 4 fois (60 €) ou en 12 fois (20 €).</span>')})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 </script>
 </body>
 </html>
