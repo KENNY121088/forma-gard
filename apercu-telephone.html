@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aperçu téléphone – FORMA-GARD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 50% 30%,#1B3A63,#071427);color:#F7F5F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.barre{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.barre button{font:600 14px 'DM Sans',sans-serif;border:1px solid #C4B99A;background:transparent;color:#F7F5F0;border-radius:999px;padding:8px 16px;cursor:pointer}
+.barre button.on,.barre button:hover{background:#C4B99A;color:#0E2442}
+.barre input{font:400 14px 'DM Sans',sans-serif;width:320px;max-width:60vw;padding:8px 12px;border-radius:999px;border:1px solid #9A8060;background:#0E2442;color:#F7F5F0}
+.tel{position:relative;width:414px;height:min(890px,calc(100vh - 90px));background:#05070b;border-radius:52px;padding:12px;box-shadow:0 0 0 2px #2b3442,0 30px 80px rgba(0,0,0,.55)}
+.tel iframe{width:390px;height:100%;border:0;border-radius:40px;background:#fff;display:block}
+.aide{font-size:13px;color:#C4B99A}
+</style>
+</head>
+<body>
+<div class="barre">
+  <button data-u="variante-m2-met5.html" class="on">Page d'accueil</button>
+  <button id="recharger">↻ Recharger</button>
+  <input id="adr" placeholder="Ou collez l'adresse d'une autre page, puis Entrée">
+</div>
+<div class="tel"><iframe id="ecran" title="Aperçu téléphone"></iframe></div>
+<div class="aide">Format iPhone (390 px), comme sur votre téléphone. Faites défiler avec la molette.</div>
+<script>
+var f=document.getElementById('ecran'),adr=document.getElementById('adr');
+var q=new URLSearchParams(location.search).get('p');
+function ouvre(u){f.src=u;adr.value=/^https?:/.test(u)?u:'';}
+document.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-u]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');ouvre(b.dataset.u)}});
+document.getElementById('recharger').onclick=function(){f.src=f.src};
+adr.onkeydown=function(e){if(e.key==='Enter'&&adr.value.trim()){document.querySelectorAll('[data-u]').forEach(function(x){x.classList.remove('on')});ouvre(adr.value.trim())}};
+ouvre(q||'variante-m2-met5.html');
+</script>
+</body>
+</html>
