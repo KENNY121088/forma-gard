@@ -1,0 +1,92 @@
+<!-- FGCMD-MOB-DEBUT --><style>@media(max-width:760px){#fgl{padding:8px 0 0!important}#fgl .fgv-d{background:#f7f5f0;border-radius:14px;margin:0 0 10px;padding:0 14px}
+#fgl .fgv-d summary{list-style:none;cursor:pointer;padding:14px 26px 14px 0;position:relative;display:flex;flex-direction:column;gap:2px}
+#fgl .fgv-d summary::-webkit-details-marker{display:none}
+#fgl .fgv-d summary:after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;color:#9a8060}
+#fgl .fgv-d[open] summary:after{content:"\2212"}
+#fgl .fgv-d summary b{font:700 16px 'DM Sans',Arial,sans-serif;color:#0E2442}
+#fgl .fgv-d summary small{font-size:12.5px;color:#5f6673;line-height:1.35}
+#fgl .fgv-d .st{padding:12px 0!important}#fgl .fgv-d .am{font-size:22px!important}#fgl .fgv-d .in{margin:0 0 12px!important}#fgl .fgv-d ul{margin:0!important;gap:8px!important}#fgl .fgv-d li{font-size:14px!important}}</style><script>(function(){function run(){var g=document.getElementById('fgl');if(!g||g.querySelector('.fgv-d')||!matchMedia('(max-width:760px)').matches)return;
+var h=g.querySelector('h2'),sb=g.querySelector('.sb'),inn=g.querySelector('.in');
+var det1=document.createElement('details');det1.className='fgv-d';var s1=document.createElement('summary');s1.innerHTML='<b>Comment ça se passe</b><small>0 € aujourd\'hui · 12,50 € par mois dès le 14e jour · 150 € au total</small>';det1.appendChild(s1);
+[].slice.call(g.children).forEach(function(c){if(c!==inn&&c!==h)det1.appendChild(c)});if(h)h.remove();
+var det2=document.createElement('details');det2.className='fgv-d';var s2=document.createElement('summary');s2.innerHTML='<b>Ce que vous suivez</b><small>12 modules, mises en situation, options</small>';det2.appendChild(s2);
+if(inn){var h2=inn.querySelector('h2');if(h2)h2.remove();det2.appendChild(inn)}
+g.appendChild(det1);g.appendChild(det2);}
+addEventListener('load',function(){setTimeout(run,600);setTimeout(run,2000)});new MutationObserver(function(){setTimeout(run,50)}).observe(document.documentElement,{childList:true,subtree:true});})();</script><script>
+/* FORMA-GARD — saisie d'adresse guidée (OpenStreetMap / Photon), remplit Adresse, Code postal, Ville et Pays */
+(function(){
+function q(n){return document.querySelector('input[name="'+n+'"]')}
+function poser(el,v){if(!el)return;var p=el.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(p,'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
+function demarrer(){var ad=q('street_address');if(!ad||ad.dataset.fgAdr)return;ad.dataset.fgAdr='1';ad.setAttribute('autocomplete','off');
+ var box=document.createElement('div');box.className='fgadr';box.setAttribute('role','listbox');box.hidden=true;ad.parentNode.style.position='relative';ad.parentNode.appendChild(box);
+ var aide=document.createElement('div');aide.className='fgadr-aide';aide.textContent='Tapez votre adresse puis choisissez-la dans la liste : le code postal, la ville et le pays se remplissent seuls.';ad.parentNode.appendChild(aide);
+ var t=null,res=[],cur=-1;
+ function lib(p){var rue=[p.housenumber,p.street||p.name].filter(Boolean).join(' ');return {rue:rue,ligne2:[p.postcode,p.city||p.town||p.village||p.name,p.country].filter(Boolean).join(' · ')}}
+ function montre(){box.innerHTML='';if(!res.length){box.hidden=true;return}
+  res.forEach(function(f,i){var p=f.properties,l=lib(p);var b=document.createElement('button');b.type='button';b.className='fgadr-op'+(i===cur?' on':'');b.setAttribute('role','option');
+   var s1=document.createElement('b');s1.textContent=l.rue||p.name||'';var s2=document.createElement('small');s2.textContent=l.ligne2;b.appendChild(s1);b.appendChild(s2);
+   b.addEventListener('mousedown',function(e){e.preventDefault();choisir(i)});box.appendChild(b)});box.hidden=false}
+ function choisir(i){var p=res[i].properties,l=lib(p);poser(ad,l.rue||p.name||'');poser(q('postcode'),p.postcode||'');poser(q('city'),p.city||p.town||p.village||'');
+  var pays=document.querySelector('select[id^="form-input-"]');if(pays&&p.countrycode){var c=p.countrycode.toUpperCase();if([].some.call(pays.options,function(o){return o.value===c}))poser(pays,c)}
+  res=[];box.hidden=true}
+ ad.addEventListener('input',function(e){if(!e.isTrusted)return;clearTimeout(t);var v=ad.value.trim();if(v.length<4){res=[];montre();return}
+  t=setTimeout(function(){fetch('https://photon.komoot.io/api/?lang=fr&limit=5&q='+encodeURIComponent(v)).then(function(r){return r.json()}).then(function(d){res=(d.features||[]).filter(function(f){var p=f.properties;return p.postcode&&(p.street||p.housenumber||p.name)});cur=-1;montre()}).catch(function(){res=[];montre()})},350)});
+ ad.addEventListener('keydown',function(e){if(box.hidden)return;if(e.key==='ArrowDown'){cur=Math.min(res.length-1,cur+1);montre();e.preventDefault()}else if(e.key==='ArrowUp'){cur=Math.max(0,cur-1);montre();e.preventDefault()}else if(e.key==='Enter'&&cur>=0){choisir(cur);e.preventDefault()}else if(e.key==='Escape'){box.hidden=true}});
+ ad.addEventListener('blur',function(){setTimeout(function(){box.hidden=true},150)});
+}
+var st=document.createElement('style');st.textContent=".fgadr{position:absolute;left:0;right:0;top:100%;z-index:50;background:#fff;border-radius:12px;box-shadow:0 14px 30px -12px rgba(14,36,66,.45);overflow:hidden;margin-top:4px}.fgadr-op{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 14px;font:14px/1.35 'DM Sans',Arial,sans-serif;color:#0E2442;cursor:pointer;border-top:1px solid #f0ece4}.fgadr-op:first-child{border-top:0}.fgadr-op.on,.fgadr-op:hover{background:#f7f5f0}.fgadr-op b{display:block;font-weight:600}.fgadr-op small{display:block;color:#5f6673;font-size:12.5px}.fgadr-aide{font:12px/1.35 'DM Sans',Arial,sans-serif;color:#9a8060;margin:4px 2px 0}";document.head.appendChild(st);
+setInterval(demarrer,800);
+})();
+</script>
+<script>
+/* FORMA-GARD — bon de commande en 3 étapes sur téléphone (façon Typology) */
+(function(){
+var COL=null;
+function tag(){if(!COL)return;var kids=[].slice.call(COL.children).filter(function(k){return !k.classList.contains('fgv-eh')&&!k.classList.contains('fgv-suiv')&&!k.classList.contains('fgv-err')});
+ var seen3=false;kids.forEach(function(k,i){var e;
+  if(k.querySelector('input[name=first_name],input[name=surname],input[name=email],input[name=company_name],input[name=customer-type],input[type=tel]'))e=1;
+  else if(k.querySelector('input[name=street_address],input[name=postcode],input[name=city],select'))e=2;
+  else if(k.querySelector('[id^=order-bump],#fgrecap,iframe,input[type=checkbox],button[type=submit]')||seen3)e=3;
+  else if(i===0)e=0;else e=k.offsetHeight===0?1:3;
+  if(e===3)seen3=true;
+  var o=e===0?0:e*10+(k.querySelector('input[type=tel]')?5:(k.querySelector('select')?6:2));
+  if(k.dataset.fgvE!==String(e))k.dataset.fgvE=e;if(k.style.order!==String(o))k.style.order=o})}
+function run(){if(!matchMedia('(max-width:760px)').matches)return;var fn=document.querySelector('input[name=first_name]');if(!fn)return;var col=fn.closest('[size="6"]');if(!col)return;if(col.dataset.fgvEt){tag();return}col.dataset.fgvEt='1';COL=col;
+ col.classList.add('fgv-et');tag();
+ var T=['','Vos coordonnées','Votre adresse','Paiement'];var heads=[],nexts=[],resumes=[];
+ for(var s=1;s<=3;s++){(function(s){var h=document.createElement('div');h.className='fgv-eh';h.style.order=s*10;h.innerHTML='<span class="n">'+s+'</span><span class="t">'+T[s]+'</span><span class="r"></span><button type="button" class="m">Modifier</button>';
+  h.querySelector('.m').addEventListener('click',function(){aller(s)});col.appendChild(h);heads[s]=h;resumes[s]=h.querySelector('.r');
+  if(s<3){var b=document.createElement('button');b.type='button';b.className='fgv-suiv';b.dataset.fgvE=s;b.style.order=s*10+8;b.textContent='Suivant';var err=document.createElement('p');err.className='fgv-err';err.dataset.fgvE=s;err.style.order=s*10+7;col.appendChild(err);
+   b.addEventListener('click',function(){var m=verif(s);err.textContent=m||'';if(!m){aller(s+1)}});col.appendChild(b);nexts[s]=b}})(s)}
+ function v(n){var e=col.querySelector('input[name='+n+']');return e?e.value.trim():''}
+ function verif(s){if(s===1){if(!v('first_name'))return'Indiquez votre prénom.';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return'Vérifiez votre adresse e-mail.';var t=col.querySelector('input[type=tel]');if(!t||t.value.replace(/\D/g,'').length<6)return'Indiquez votre numéro de téléphone.';return''}
+  if(s===2){if(!v('street_address'))return'Indiquez votre adresse.';if(!v('postcode'))return'Indiquez votre code postal.';if(!v('city'))return'Indiquez votre ville.';var p=col.querySelector('select');if(p&&!p.value)return'Choisissez votre pays.';return''}return''}
+ function resume(s){if(s===1)return [v('first_name'),v('surname')].filter(Boolean).join(' ')+' · '+v('email');if(s===2){var p=col.querySelector('select');var pt=p&&p.selectedIndex>0?p.options[p.selectedIndex].text:'';return [v('street_address'),v('postcode')+' '+v('city'),pt].filter(function(x){return x.trim()}).join(', ')}return''}
+ var cur=1;function aller(s){cur=s;col.dataset.fgvCur=s;for(var k=1;k<=3;k++){heads[k].classList.toggle('on',k===s);heads[k].classList.toggle('fait',k<s);resumes[k].textContent=k<s?resume(k):''}
+  var y=heads[s].getBoundingClientRect().top+scrollY-12;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})}
+ aller(1);
+}
+addEventListener('load',function(){setTimeout(run,700);setTimeout(run,2200)});new MutationObserver(function(){setTimeout(run,60)}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<style>@media(max-width:760px){
+.fgv-et{display:flex!important;flex-direction:column!important}
+.fgv-et>[data-fgv-e]{display:none!important}
+.fgv-et>[data-fgv-e="0"]{display:block!important}
+.fgv-et[data-fgv-cur="1"]>[data-fgv-e="1"],.fgv-et[data-fgv-cur="2"]>[data-fgv-e="2"],.fgv-et[data-fgv-cur="3"]>[data-fgv-e="3"]{display:block!important}
+.fgv-et[data-fgv-cur="1"]>.gsuuiG[data-fgv-e="1"]{display:flex!important}
+.fgv-et>.fgv-err:empty{display:none!important}
+.fgv-eh{display:flex;align-items:center;gap:10px;padding:14px 2px;border-top:1px solid #ece6d8;font-family:'DM Sans',Arial,sans-serif;color:#0E2442;flex-wrap:wrap}
+.fgv-eh .n{flex:0 0 24px;height:24px;border-radius:50%;background:#ece6d8;color:#0E2442;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.fgv-eh.on .n{background:#0E2442;color:#fff}.fgv-eh.fait .n{background:#c4b99a;color:#0E2442}
+.fgv-eh .t{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;flex:1}
+.fgv-eh .r{order:5;flex-basis:100%;padding-left:34px;font-size:12.5px;color:#5f6673;line-height:1.4}
+.fgv-eh .r:empty{display:none}
+.fgv-eh .m{display:none;background:none;border:0;font:600 12px 'DM Sans',Arial,sans-serif;color:#9a8060;text-decoration:underline;cursor:pointer;padding:4px}
+.fgv-eh.fait .m{display:block}
+.fgv-et>.fgv-suiv{display:none!important;margin:6px 0 10px;border:0;border-radius:12px;padding:14px;background:#0E2442;color:#fff;font:700 14px 'DM Sans',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;width:100%}
+.fgv-et[data-fgv-cur="1"]>.fgv-suiv[data-fgv-e="1"],.fgv-et[data-fgv-cur="2"]>.fgv-suiv[data-fgv-e="2"]{display:block!important}
+.fgv-et>.fgv-err{margin:2px 0 4px;font:13px 'DM Sans',Arial,sans-serif;color:#b3261e}
+.fgv-et input,.fgv-et select{font-size:15px!important}
+}</style>
+<!-- FGCMD-MOB-FIN -->
