@@ -4184,7 +4184,9 @@ function go(){
  if(noel&&G){box.className='fgv-opts fgv-cad fgv-cad-'+G;box.innerHTML='';
   var cad='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20M12 9v12M12 9c-2-4-6-5-6-2s4 2 6 2c2 0 6 1 6-2s-4-2-6 2"/></svg>';
   var phr='<p class="fgv-c-cond">Offerts pendant tout le mois de décembre, sans engagement.</p>';
-  if(G===1){var c1=el('div','fgv-c1');c1.appendChild(el('div','fgv-c1-ruban','<span>'+cad+' Votre cadeau de Noël</span>'));
+  if(G===7){box.style.display='none';
+   [].forEach.call(document.querySelectorAll('#fg-grid-container > .fg-pricing-col, .fgx-solbox > .fg-pricing-col'),function(col){var h=col.querySelector('h3');if(h&&!col.querySelector('.fgv-c2-tag')){h.insertAdjacentHTML('afterend','<span class="fgv-c2-tag">'+cad+' + La Loge Virtuelle et Mon Partenaire Emploi offerts en décembre</span>');var m=(getComputedStyle(h).color.match(/\d+/g)||[0,0,0]).map(Number);if(m[0]+m[1]+m[2]>500)col.querySelector('.fgv-c2-tag').classList.add('fgv-c2-tag-sombre')}})}
+  else if(G===1){var c1=el('div','fgv-c1');c1.appendChild(el('div','fgv-c1-ruban','<span>'+cad+' Votre cadeau de Noël</span>'));
    c1.appendChild(el('p','fgv-c-intro','Avec la formation à 150 € comme avec la formule Formation + stage à 240 €, vous recevez :'));
    PROD.forEach(function(p){c1.appendChild(ligne(p,'fgv-o-ligne'))});c1.insertAdjacentHTML('beforeend','<div class="fgv-c1-prix"><s>15,90 € / mois</s> <b>Offert</b></div>'+phr);box.appendChild(c1)}
   else if(G===2||G>20){if(G>20)box.classList.add('fgv-cad-2','fgv-c2v-'+G);box.appendChild(el('div','fgv-o-tete','<h3>Inclus dans votre inscription de décembre</h3><p>Quelle que soit votre formule, ces deux outils vous sont offerts.</p>'));
@@ -4211,10 +4213,10 @@ function go(){
  etat();if(orig)new MutationObserver(etat).observe(orig,{attributes:true,attributeFilter:['class']});
  L.before(box);L.classList.add('fgv-o-cache');M.classList.add('fgv-o-cache');
  // --- accompagnement solidaire : une ligne discrète ---
- var sbs=[].slice.call(document.querySelectorAll('.fgx-solbox,.fgx-sol')),sb=sbs.filter(function(x){return x.offsetParent})[0]||sbs[0];
+ if(!(noel&&G===7)){var sbs=[].slice.call(document.querySelectorAll('.fgx-solbox,.fgx-sol')),sb=sbs.filter(function(x){return x.offsetParent})[0]||sbs[0];
  if(sb){var cta=sb.querySelector('a[href^="mailto"]')||sb.querySelector('a[href]');var s=el('div','fgv-o-sol','<span><strong>Votre situation est difficile ?</strong> Un accompagnement solidaire est possible, avec des conditions adaptées.</span>');
   var a=el('a','fgv-o-ecrire','Nous écrire');if(cta&&cta.getAttribute('href'))a.href=cta.getAttribute('href');else{a.href='#';a.onclick=function(e){e.preventDefault();if(cta)cta.click()}}
-  s.appendChild(a);sbs.forEach(function(x){x.classList.add('fgv-o-cache')});box.after(s);var apres=s;}
+  s.appendChild(a);sbs.forEach(function(x){x.classList.add('fgv-o-cache')});box.after(s);var apres=s;}}
  // --- paiement en plusieurs fois : replié ---
  if(P){var w=el('div','fgv-o-pay');var b=el('button','fgv-o-pay-b','Payer en plusieurs fois : comment ça se passe <span>▾</span>');b.type='button';b.setAttribute('aria-expanded','false');
   var corps=el('div','fgv-o-pay-c');corps.innerHTML=P.innerText.replace(/^\s*Comment ça se passe, si vous payez en plusieurs fois\.\s*/,'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
