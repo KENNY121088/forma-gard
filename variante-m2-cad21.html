@@ -4242,7 +4242,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  maj();new MutationObserver(maj).observe(e,{childList:true,characterData:true,subtree:true})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 /* #tarifs : ouvrir directement l'onglet Stage et tarifs */
-(function(){if(location.hash!=='#tarifs')return;var n=0;(function go(){var a=[].find.call(document.querySelectorAll('.fgv-menu a'),function(x){return x.textContent.trim()==='Stage et tarifs'});if(!a){if(n++<60)setTimeout(go,100);return}setTimeout(function(){a.click()},300)})()})();
+(function(){if(location.hash!=='#tarifs')return;var n=0;(function go(){var a=[].find.call(document.querySelectorAll('.fgv-menu a'),function(x){return x.textContent.trim()==='Stage et tarifs'});if(!a){if(n++<60)setTimeout(go,100);return}setTimeout(function(){a.click();setTimeout(function(){var r=document.querySelector('.fgv-repere');if(r)scrollTo(0,r.getBoundingClientRect().top+scrollY)},200)},300)})()})();
 </script>
 </body>
 </html>
