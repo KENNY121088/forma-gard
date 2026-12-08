@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aperçu paiement en 4 fois – FORMA-GARD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 50% 30%,#1B3A63,#071427);color:#F7F5F0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px;overflow:hidden}
+.barre{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.barre button{font:600 14px 'DM Sans',sans-serif;border:1px solid #C4B99A;background:transparent;color:#F7F5F0;border-radius:999px;padding:8px 16px;cursor:pointer}
+.barre button.on,.barre button:hover{background:#C4B99A;color:#0E2442}
+.sep{width:1px;height:26px;background:#9A8060;margin:0 6px}
+.zone{flex:1;width:100%;display:flex;justify-content:center;align-items:flex-start;min-height:0}
+.tel{width:414px;height:100%;max-height:890px;background:#05070b;border-radius:52px;padding:12px;box-shadow:0 0 0 2px #2b3442,0 30px 80px rgba(0,0,0,.55)}
+.tel iframe{width:390px;height:100%;border:0;border-radius:40px;background:#fff;display:block}
+.pc{width:100%;height:100%;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #2b3442,0 30px 80px rgba(0,0,0,.55);background:#fff}
+.pc iframe{position:absolute;top:0;left:0;width:1440px;border:0;transform-origin:0 0}
+.aide{font-size:13px;color:#C4B99A}
+</style>
+</head>
+<body>
+<div class="barre">
+  <button data-m="tel" class="on">📱 Téléphone</button>
+  <button data-m="pc">💻 Ordinateur</button>
+  <span class="sep"></span>
+  <button data-u="variante-4fois.html#inscription" class="on">Fenêtre « Je m'inscris »</button>
+  <button data-u="variante-4fois.html#tarifs">Stage et tarifs</button>
+  <button data-u="variante-4fois.html">Page d'accueil</button>
+  <button id="recharger">↻ Recharger</button>
+</div>
+<div class="zone" id="zone"></div>
+<div class="aide" id="aide"></div>
+<script>
+var mode='tel',url='variante-4fois.html#inscription',zone=document.getElementById('zone'),aide=document.getElementById('aide');
+function rendu(){
+  zone.innerHTML='';var f=document.createElement('iframe');f.title='Aperçu';f.src=url+(url.indexOf('#')<0?'':'');
+  if(mode==='tel'){var t=document.createElement('div');t.className='tel';t.appendChild(f);zone.appendChild(t);aide.textContent='Format téléphone (390 px). Faites défiler avec la molette.'}
+  else{var p=document.createElement('div');p.className='pc';p.appendChild(f);zone.appendChild(p);
+    var ajuste=function(){var k=p.clientWidth/1440;f.style.transform='scale('+k+')';f.style.height=(p.clientHeight/k)+'px'};ajuste();window.onresize=ajuste;
+    aide.textContent='Format ordinateur (1440 px), réduit pour tenir dans votre écran.'}
+}
+document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-m]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;rendu()}});
+document.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-u]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');url=b.dataset.u;rendu()}});
+document.getElementById('recharger').onclick=rendu;
+rendu();
+</script>
+</body>
+</html>
