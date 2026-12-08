@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Renoncer au contrat — FORMA-GARD</title>
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E2442;--sable:#C4B99A;--sablef:#8a7152;--creme:#F7F5F0;--gris:#5F6673;--rouge:#A33A3A;--vert:#2F7A4F;--ink:#1B2B42}
+*{box-sizing:border-box;min-width:0;font-family:'DM Sans',Arial,sans-serif}
+body{margin:0;background:var(--creme);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hd{background:linear-gradient(115deg,#071427 0%,#0E2442 60%,#1b3a63 100%);color:#fff;padding:26px max(5vw,16px) 80px}
+.lg{font-weight:700;letter-spacing:.06em;font-size:18px;color:#fff;text-decoration:none}.lg b{color:var(--sable)}
+h1{font-size:clamp(26px,3vw,40px);line-height:1.1;margin:18px 0 6px}
+.hd p{margin:0;color:#d9d3c2}
+.steps{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.st{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:30px;background:rgba(255,255,255,.08);color:#cfc7b3;font-weight:500;font-size:15px}
+.st i{font-style:normal;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-weight:800}
+.st.on{background:#fff;color:var(--navy)}.st.on i{background:var(--navy);color:#fff}
+.st.fait i{background:var(--vert);color:#fff}
+.body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding:0 max(5vw,16px) 50px;margin-top:-54px}
+.card{background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(14,36,66,.14);padding:clamp(20px,3vw,36px)}
+.card h2{margin:0 0 4px;color:var(--navy);font-size:24px;line-height:1.2}.sub{color:var(--gris);margin:0 0 6px}
+.aside{background:#fff;border-radius:22px;padding:24px;align-self:start;box-shadow:0 10px 30px rgba(14,36,66,.08)}
+.aside h3{margin:0 0 10px;color:var(--navy);font-size:18px}
+.aside p{margin:0 0 12px;font-size:15px;color:#3d4756}
+label{display:block;font-size:14px;font-weight:500;color:var(--gris);margin:12px 0 5px}
+input{width:100%;padding:13px 14px;border:1px solid #d9dde3;border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--sable);border-color:var(--sable)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.btn{display:block;width:100%;margin-top:18px;padding:16px;border:0;border-radius:40px;background:var(--navy);color:#fff;font-size:17px;font-weight:700;cursor:pointer;min-height:52px}
+.btn:hover{background:#1B3A63}.btn:focus-visible{outline:3px solid var(--sable);outline-offset:2px}.btn:disabled{opacity:.6;cursor:wait}
+.lien{background:none;border:0;color:var(--navy);text-decoration:underline;font-size:15px;padding:10px;cursor:pointer;display:block;margin:6px auto 0}
+.err{color:var(--rouge);font-size:14px;min-height:1.2em;margin-top:8px}
+.avis{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#FFF8E8;color:#7a5d1c;font-size:15px}
+.recap{background:var(--creme);border-radius:16px;padding:6px 18px;margin:14px 0 0}
+.recap div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #e6e0d0;font-size:15px}
+.recap div:last-child{border:0}.recap dt{color:var(--gris)}.recap dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.rond{width:62px;height:62px;border-radius:50%;background:var(--vert);color:#fff;font-size:32px;line-height:62px;text-align:center;margin:0 0 14px}
+.hid{display:none!important}
+@media(max-width:860px){.body{grid-template-columns:1fr;margin-top:-50px}.hd{padding:18px 16px 70px}.st{font-size:13px;padding-right:12px}.row2{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<header class="hd"><a class="lg" href="https://forma-gard.com">FORMA<b>-</b>GARD</a><h1>Renoncer au contrat</h1>
+ <p>Délai de rétractation : 14 jours après la signature de votre contrat de formation.</p>
+ <div class="steps" aria-hidden="true"><div class="st on" data-s="1"><i>1</i>Vos informations</div><div class="st" data-s="2"><i>2</i>Vérification</div><div class="st" data-s="3"><i>3</i>Confirmation</div></div></header>
+
+<main class="body">
+ <section class="card">
+  <div id="e1">
+   <h2>Vos informations</h2><p class="sub">Votre contrat s'affiche tout seul à partir de votre nom et de votre adresse mail.</p>
+   <form id="f1" novalidate>
+    <div class="row2"><div><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" required></div>
+    <div><label for="nom">Nom</label><input id="nom" autocomplete="family-name" required></div></div>
+    <label for="email">Adresse mail utilisée à l'inscription</label><input id="email" type="email" autocomplete="email" required>
+    <div class="err" id="err1" role="alert"></div>
+    <button class="btn" id="b1">Retrouver mon contrat</button>
+   </form>
+  </div>
+
+  <div id="e2" class="hid">
+   <h2 id="t2">Nous avons retrouvé votre contrat</h2>
+   <p class="sub" id="s2">Vérifiez que c'est bien le vôtre, puis confirmez. Sinon, revenez en arrière pour corriger.</p>
+   <dl class="recap" id="recap"></dl>
+   <p class="avis hid" id="avis"></p>
+   <button class="btn" id="b2">Confirmer la rétractation</button>
+   <div class="err" id="err2" role="alert"></div>
+   <button class="lien" id="retour">Corriger mes informations</button>
+  </div>
+
+  <div id="e3" class="hid">
+   <div class="rond">✓</div><h2 id="t3">Votre demande de rétractation est enregistrée</h2>
+   <p class="sub" id="s3"></p>
+  </div>
+ </section>
+
+ <aside class="aside"><h3>Bon à savoir</h3>
+  <p><b>Gratuit.</b> Vous ne payez rien et rien n'est prélevé sur votre carte.</p>
+  <p><b>Sans justification.</b> Vous n'avez pas à expliquer pourquoi.</p>
+  <p><b>Preuve envoyée.</b> Un mail confirme votre demande, avec la date et l'heure.</p>
+  <p><b>Une question ?</b> contact@forma-gard.com · 09 53 86 84 07</p></aside>
+</main>
+
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbwuzIBHK0u_UmuTTldefkP2n1fj30zR4EIU4v3GQ8WuSLXV2WDfqbSSBY0GkPjvowivog/exec';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let x={},trouve=null;
+function etape(n){['e1','e2','e3'].forEach((id,i)=>$(id).classList.toggle('hid',i+1!==n));
+ document.querySelectorAll('.st').forEach(s=>{const k=+s.dataset.s;s.classList.toggle('on',k===n);s.classList.toggle('fait',k<n)});scrollTo(0,0)}
+function appel(p){const u=new URLSearchParams(p);
+ return fetch(API+'?'+u.toString(),{credentials:'omit',redirect:'follow'}).then(r=>r.json()).then(d=>{if(!d.ok)throw new Error(d.erreur||'Une erreur est survenue.');return d})}
+$('f1').onsubmit=e=>{e.preventDefault();
+ x={prenom:$('prenom').value.trim(),nom:$('nom').value.trim(),email:$('email').value.trim()};
+ if(!x.prenom||!x.nom||!x.email){$('err1').textContent='Indiquez votre prénom, votre nom et votre adresse mail.';return}
+ if(!/^\S+@\S+\.\S+$/.test(x.email)){$('err1').textContent="L'adresse mail ne semble pas correcte.";return}
+ const b=$('b1');b.disabled=true;b.textContent='Recherche de votre contrat…';$('err1').textContent='';
+ appel(Object.assign({retro:'chercher'},x)).then(d=>{
+  trouve=d;b.disabled=false;b.textContent='Retrouver mon contrat';
+  const lignes=[];
+  if(d.trouve){lignes.push(['Numéro de contrat',d.contrat]);}
+  lignes.push(['Nom',x.prenom+' '+x.nom],['Adresse mail',x.email]);
+  if(d.trouve){if(d.formule)lignes.push(['Formule',d.formule]);if(d.signe)lignes.push(['Contrat signé le',d.signe]);if(d.fin)lignes.push(['Fin du délai de rétractation',d.fin]);}
+  $('recap').innerHTML=lignes.map(l=>`<div><dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd></div>`).join('');
+  const av=$('avis');av.classList.add('hid');
+  if(!d.trouve){$('t2').textContent='Nous n’avons pas retrouvé votre contrat';
+   $('s2').textContent='Vérifiez votre nom et l’adresse mail utilisée à l’inscription. Vous pouvez aussi envoyer votre demande telle quelle : nous la traiterons à la main.';
+   $('b2').textContent='Envoyer quand même ma demande de rétractation';}
+  else{$('t2').textContent='Nous avons retrouvé votre contrat';$('s2').textContent='Vérifiez que c’est bien le vôtre, puis confirmez. Sinon, revenez en arrière pour corriger.';$('b2').textContent='Confirmer la rétractation';
+   if(d.deja){av.textContent='Ce contrat est déjà annulé. Vous pouvez tout de même renvoyer votre demande si vous le souhaitez.';av.classList.remove('hid')}
+   else if(!d.dansDelai){av.textContent='Le délai de rétractation de ce contrat a pris fin le '+d.fin+'. Vous pouvez quand même envoyer votre demande : nous l’examinerons et vous répondrons par mail.';av.classList.remove('hid')}}
+  $('err2').textContent='';etape(2);
+ }).catch(er=>{b.disabled=false;b.textContent='Retrouver mon contrat';$('err1').textContent=er.message+' Si le problème continue, écrivez à contact@forma-gard.com.'})};
+$('retour').onclick=()=>etape(1);
+$('b2').onclick=()=>{const b=$('b2'),txt=b.textContent;b.disabled=true;b.textContent='Envoi en cours…';$('err2').textContent='';
+ appel(Object.assign({retro:'confirmer',nav:navigator.userAgent.slice(0,300)},x)).then(d=>{
+  $('t3').textContent=d.accepte?'Votre rétractation est enregistrée':'Votre demande est enregistrée';
+  $('s3').textContent='Demande reçue le '+d.quand+'. Une confirmation vient d’être envoyée à '+x.email+' (pensez à regarder dans les courriers indésirables). '+(d.accepte?'Votre inscription est annulée : vous n’avez rien à payer.':'Nous l’examinons et vous répondons par mail sous deux jours ouvrés.');
+  etape(3);
+ }).catch(er=>{b.disabled=false;b.textContent=txt;$('err2').textContent=er.message+' Si le problème continue, écrivez à contact@forma-gard.com.'})};
+}
+</script>
+</body>
+</html>
