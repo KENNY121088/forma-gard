@@ -3642,7 +3642,7 @@ var h0=location.hash;if(h0&&h0.length>1)setTimeout(function(){go(h0)},600);})();
 /* FG-CONFETTIS : deux cadeaux (bleu 4 fois, rouge 12 fois), confettis à l'ouverture */
 (function(){var m=document.getElementById('fg-choix');if(!m)return;var a12=m.querySelector('a.fgk'),a150=m.querySelector('a.op.v150');
 if(a12&&a150&&!m.querySelector('.fgk.fgv-bleu')&&!matchMedia('(max-width:820px)').matches){var b=a12.cloneNode(true);b.classList.add('fgv-bleu','fgk-bleu-pc');b.setAttribute('href',a150.getAttribute('href'));
- var put=function(q,v){var e=b.querySelector(q);if(e)e.innerHTML=v};put('.fgk-badge','Offre de Noël · en 4 fois');put('.fgk-price','150&nbsp;€');put('.fgk-desc','En 4 fois sans frais : 4 × 37,50&nbsp;€. Trois modules s\'ouvrent à chaque paiement.');
+ var put=function(q,v){var e=b.querySelector(q);if(e)e.innerHTML=v};put('.fgk-badge','En 4 fois');put('.fgk-price','150&nbsp;€');put('.fgk-desc','En 4 fois sans frais : 4 × 37,50&nbsp;€. Trois modules s\'ouvrent à chaque paiement.');
  a150.style.display='none';a150.parentNode.insertBefore(b,a150);
  var st=document.createElement('style');st.textContent="#fg-choix .fgk.fgk-bleu-pc .fgk-box{background:radial-gradient(circle at 22% 18%,rgba(255,235,194,.12) 0%,transparent 40%),linear-gradient(160deg,#1b3a63,#0e2442 60%,#071427)!important}#fg-choix .fgk.fgk-bleu-pc .fgk-bar{background:linear-gradient(90deg,#071427 0%,#16325c 24%,#1b3a63 50%,#16325c 76%,#071427 100%)!important}";document.head.appendChild(st);}
 if(!document.body.animate)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
