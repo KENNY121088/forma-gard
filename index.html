@@ -4032,6 +4032,7 @@ var rows=[].slice.call(liste.children);
 function sel(i){rows.forEach(function(r,k){r.classList.toggle('on',k===i);r.setAttribute('aria-checked',k===i)});go.href=O[i].g.getAttribute('href');go.textContent=O[i].btn}
 var bonus=document.createElement('p');bonus.className='fgv-dbonus';bonus.textContent='La Loge Virtuelle et Mon Partenaire Emploi offerts le premier mois.';
 gr.after(liste);liste.after(bonus);bonus.after(go);sel(0);
+new MutationObserver(function(){if(!m.classList.contains('on'))return;rows.forEach(function(r,k){setTimeout(function(){confetti(r.querySelector('.fgv-mcw')||r)},650+k*500)})}).observe(m,{attributes:true,attributeFilter:['class']});
 })();
 /* fenêtre de paiement ouverte : on met le décor en pause pour que les confettis restent fluides */
 (function(){var n=0;(function go(){var ch=document.getElementById('fg-choix');if(!ch){if(n++<60)setTimeout(go,150);return}
