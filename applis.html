@@ -508,6 +508,16 @@ body{padding-bottom:96px}
 .steps div::before{grid-row:span 2;width:28px!important;height:28px!important;margin-bottom:0!important;font-size:13px}
 .steps b{font-size:14.5px}
 .steps p{margin-top:0!important;font-size:12.5px!important}
+
+/* v3 : un seul menu, tout en ligne */
+.trio{display:none!important}
+.hero h1{margin:12px 0 4px!important}
+.pick{position:sticky;top:0;z-index:30;background:#F7F5F0}
+.feat,.steps{display:flex!important;flex-wrap:nowrap;gap:10px;overflow-x:auto;background:none!important;border-radius:0!important;margin-left:-16px!important;margin-right:-16px!important;padding:0 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.feat::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
+.feat div,.steps div{flex:0 0 72%;display:block!important;background:#fff;border-radius:16px!important;border-bottom:0!important;padding:12px 14px!important;scroll-snap-align:start}
+.feat i{display:block;font-size:22px!important;margin-bottom:6px}
+.steps div::before{display:inline-flex!important;margin-bottom:6px!important}
 footer{padding:20px 16px 20px!important}
 }
 </style>
