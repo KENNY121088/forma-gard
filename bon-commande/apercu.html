@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Bon de commande – variantes</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:radial-gradient(ellipse at top,#1b3a63,#071427);min-height:100vh;font-family:'DM Sans',sans-serif;color:#fff;text-align:center}
+.b{padding:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.b button{font:700 14px 'DM Sans';border:1px solid #c4b99a;background:transparent;color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer}.b button.on{background:#c4b99a;color:#0E2442}
+.ph{width:390px;height:780px;margin:0 auto;border:12px solid #000;border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5)}.ph iframe{width:100%;height:100%;border:0}
+p{color:#cfc8b8;font-size:13px}</style></head><body>
+<div class="b"><button class="on" data-v="1">Variante 1 · un seul bloc prix</button><button data-v="2">Variante 2 · carte prix</button><button data-v="3">Variante 3 · frise</button></div>
+<div class="ph"><iframe id="f" src="v1.html"></iframe></div><p>Format téléphone (390 px). Faites défiler avec la molette.</p>
+<script>document.querySelectorAll('.b button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.b button').forEach(x=>x.classList.toggle('on',x===b));f.src='v'+b.dataset.v+'.html'})</script></body></html>
