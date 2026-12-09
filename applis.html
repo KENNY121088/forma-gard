@@ -509,21 +509,25 @@ body{padding-bottom:96px}
 .steps b{font-size:14.5px}
 .steps p{margin-top:0!important;font-size:12.5px!important}
 
-/* v3 : un seul menu, tout en ligne */
+/* v4 : un seul menu, petits carrés sur une ligne, on touche = infos */
 .trio{display:none!important}
 .hero h1{margin:12px 0 4px!important}
 .pick{position:sticky;top:0;z-index:30;background:#F7F5F0}
-.feat,.steps{display:flex!important;flex-wrap:nowrap;gap:10px;overflow-x:auto;background:none!important;border-radius:0!important;margin-left:-16px!important;margin-right:-16px!important;padding:0 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.feat::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
-.feat div,.steps div{flex:0 0 72%;display:block!important;background:#fff;border-radius:16px!important;border-bottom:0!important;padding:12px 14px!important;scroll-snap-align:start}
-.feat i{display:block;font-size:22px!important;margin-bottom:6px}
-.steps div::before{display:flex!important;align-items:center;justify-content:center;margin-bottom:6px!important;position:static!important}
-.steps b{display:block}
+.feat,.steps{display:flex!important;flex-wrap:nowrap!important;gap:8px;width:100%!important;background:none!important;border-radius:0!important;margin-top:14px!important;overflow:visible!important}
+.feat div,.steps div{flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;grid-column:auto!important;grid-row:auto!important;margin:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;aspect-ratio:1;background:#fff;border-radius:14px!important;border:2px solid transparent!important;padding:6px 4px!important;cursor:pointer;box-shadow:0 4px 14px -8px rgba(14,36,66,.25)!important}
+.feat div.on,.steps div.on{border-color:#0E2442!important}
+.feat i{font-size:24px!important;margin:0 0 4px!important;grid-row:auto!important}
+.feat b,.steps b{font-size:11px!important;line-height:1.2;margin:0!important;display:block}
+.feat p,.steps p{display:none!important}
+.steps div::before{display:flex!important;align-items:center;justify-content:center;margin:0 0 4px!important;position:static!important;grid-row:auto!important}
+.fgm-info{background:#fff;border-radius:14px;padding:12px 14px;margin-top:8px;font-size:13.5px;line-height:1.45;color:#3b4658;box-shadow:0 4px 14px -8px rgba(14,36,66,.25)}
+.fgm-info b{display:block;color:#0E2442;font-size:14.5px;margin-bottom:2px}
 footer{padding:20px 16px 20px!important}
 }
 </style>
 <script>document.addEventListener('DOMContentLoaded',function(){var T={metre:'Mesurer en photo',mpe:'Trouver un poste',loge:"S'entraîner sur les outils"};document.querySelectorAll('.trio button').forEach(function(b){if(b.querySelector('.fgm-t'))return;var k=b.getAttribute('data-go');var n=[].slice.call(b.childNodes).filter(function(x){return x.nodeType===3&&x.textContent.trim()});var name=n.map(function(x){return x.textContent.trim()}).join(' ');n.forEach(function(x){x.remove()});var t=document.createElement('span');t.className='fgm-t';t.innerHTML='<span></span><small></small>';t.firstChild.textContent=name;t.lastChild.textContent=T[k]||'';b.appendChild(t);var g=document.createElement('span');g.className='fgm-go';g.textContent='Voir';b.appendChild(g)})});</script>
-<style>@media(min-width:601px){.trio .fgm-t small,.trio .fgm-go{display:none}}</style></head><body>
+<style>@media(min-width:601px){.trio .fgm-t small,.trio .fgm-go{display:none}}</style><script>document.addEventListener('DOMContentLoaded',function(){if(!matchMedia('(max-width:600px)').matches)return;document.querySelectorAll('.feat,.steps').forEach(function(g){var c=[].slice.call(g.children);var box=document.createElement('div');box.className='fgm-info';g.after(box);function show(d){c.forEach(function(x){x.classList.toggle('on',x===d)});var b=d.querySelector('b'),p=d.querySelector('p');box.innerHTML='';var t=document.createElement('b');t.textContent=b?b.textContent:'';box.appendChild(t);box.appendChild(document.createTextNode(p?p.textContent:''))}c.forEach(function(d){d.addEventListener('click',function(){show(d)})});if(c[0])show(c[0])})})</script>
+<style>@media(min-width:601px){.fgm-info{display:none}}</style></head><body>
 <header class="hero"><div class="wrap">
  <nav class="nav"><b>FORMA-GARD</b><a href="/">← Retour au site</a></nav>
  <h1>Les applis <em>FORMA-GARD</em></h1>
