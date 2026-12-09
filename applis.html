@@ -458,33 +458,61 @@ html,body{overflow-x:clip}
 @media(min-width:900px){.top>.feat{grid-template-columns:repeat(4,1fr)}}
 </style><style id="fg-mobile">
 @media(max-width:600px){
-.hero{padding-bottom:96px}
-.hero h1{margin:26px 0 10px;font-size:32px}
-.hero p.lead{font-size:15.5px}
-.trio{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important;margin-top:26px}
-.trio button{width:auto!important;font-size:12px!important;line-height:1.25;gap:8px}
-.trio .ic{width:62px!important;height:62px!important;border-radius:16px!important}
-.seg button span.lg{display:block!important;font-size:11px;line-height:1.2;text-align:center}
+body{padding-bottom:96px}
+.wrap{padding:0 16px}
+.hero{padding:14px 0 18px!important}
+.hero::after{display:none!important}
+.nav{font-size:13px}
+.hero h1{font-size:26px!important;margin:18px 0 6px!important;letter-spacing:-.5px}
+.hero p.lead{font-size:14px!important;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#c9d1e0}
+.trio{display:flex!important;flex-direction:column;gap:0!important;margin-top:16px!important;background:#fff;border-radius:18px;overflow:hidden}
+.trio button{width:100%!important;flex-direction:row!important;align-items:center;gap:12px!important;padding:10px 12px!important;color:var(--n)!important;font-size:15px!important;font-weight:700!important;text-align:left!important;border-bottom:1px solid #eef0f4!important}
+.trio button:last-child{border-bottom:0!important}
+.trio .ic{width:48px!important;height:48px!important;border-radius:12px!important;flex:0 0 48px;box-shadow:none!important}
+.trio .fgm-t{display:flex;flex-direction:column;flex:1;line-height:1.2}
+.trio .fgm-t small{font-weight:400;color:var(--mu);font-size:12.5px;margin-top:2px}
+.trio .fgm-go{background:#eef1f6;color:var(--n);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.pick{margin-top:0!important;padding:8px 0!important}
+.seg{border-radius:14px!important;padding:4px!important;gap:4px!important}
+.seg button{padding:6px 2px!important;gap:3px!important;border-radius:10px!important;font-size:11px!important}
+.seg button .mi{width:24px!important;height:24px!important;flex:0 0 24px!important;border-radius:7px!important}
+.seg button span.lg{display:block!important;font-size:10.5px;line-height:1.15;text-align:center}
 .seg button span.sm{display:none!important}
-.feat{grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:24px}
-.feat div{padding:14px!important;border-radius:16px!important}
-.feat i{font-size:22px!important}
-.feat b{font-size:14px!important;margin:6px 0 2px!important}
-.feat p{font-size:12.5px!important;line-height:1.4!important}
-.which{padding:40px 0 10px}
-.cols{grid-template-columns:1fr!important;gap:10px!important}
-.col{display:grid!important;grid-template-columns:52px 1fr;column-gap:14px;align-items:start;padding:16px!important;border-radius:18px!important}
-.col .ic{grid-row:span 4;width:52px!important;height:52px!important}
-.col small,.col b,.col p,.col .go{grid-column:2}
-.col b{font-size:16px!important;margin:2px 0!important}
-.col p{font-size:13px!important;margin:2px 0 6px!important}
-.how{padding:30px 0 20px}
-.steps{grid-template-columns:1fr!important;gap:8px!important}
-.steps div{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;padding:14px!important;border-radius:16px!important}
-.steps div::before{grid-row:span 2;margin-bottom:0!important}
-.steps p{margin-top:0!important;font-size:13px!important}
+.panel{padding:14px 0 10px!important}
+.top{gap:0!important;grid-template-columns:minmax(0,1fr)!important}.top>*,.panel>*,.feat,.feat div{min-width:0}
+.id{gap:12px!important}
+.id .ic{width:64px!important;height:64px!important;flex:0 0 64px!important;border-radius:16px!important}
+.id h2{font-size:22px!important}
+.id p{font-size:12.5px!important;margin-top:3px!important}
+.tags{flex-wrap:nowrap!important;overflow-x:auto;margin:12px -16px 10px!important;padding:0 16px 4px;scrollbar-width:none}
+.tags::-webkit-scrollbar{display:none}
+.tags span{white-space:nowrap;font-size:12.5px!important;padding:6px 11px!important}
+.desc{font-size:14.5px!important;line-height:1.5!important}
+.price{font-size:13px!important;margin-top:8px!important}
+.dev,.vis,.illu,.devcap{display:none!important}
+.panel.on .ctas{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;margin:0!important;padding:8px;background:rgba(247,245,240,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;box-shadow:0 10px 30px -12px rgba(14,36,66,.5)}
+.panel.on .ctas .dl{width:100%;justify-content:center;padding:14px!important;font-size:16px!important;border-radius:14px!important}
+.feat{display:block!important;background:#fff;border-radius:18px;margin-top:16px!important;overflow:hidden}
+.feat div{display:grid!important;grid-template-columns:34px 1fr;column-gap:10px;align-items:start;padding:12px 14px!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid #eef0f4}
+.feat div:last-child{border-bottom:0}
+.feat i{grid-row:span 2;font-size:22px!important;line-height:1}
+.feat b{font-size:14.5px!important;margin:0 0 2px!important}
+.feat p{font-size:13px!important;line-height:1.4!important}
+.which{display:none!important}
+.how{padding:22px 0 10px!important}
+.how h2{font-size:20px!important}
+.how .sub{font-size:13.5px!important;margin-bottom:12px!important}
+.steps{display:block!important;background:#fff;border-radius:18px;overflow:hidden}
+.steps div{display:grid!important;grid-template-columns:30px 1fr;column-gap:12px;align-items:center;padding:12px 14px!important;border-radius:0!important;border-bottom:1px solid #eef0f4}
+.steps div:last-child{border-bottom:0}
+.steps div::before{grid-row:span 2;width:28px!important;height:28px!important;margin-bottom:0!important;font-size:13px}
+.steps b{font-size:14.5px}
+.steps p{margin-top:0!important;font-size:12.5px!important}
+footer{padding:20px 16px 20px!important}
 }
-</style></head><body>
+</style>
+<script>document.addEventListener('DOMContentLoaded',function(){var T={metre:'Mesurer en photo',mpe:'Trouver un poste',loge:"S'entraîner sur les outils"};document.querySelectorAll('.trio button').forEach(function(b){if(b.querySelector('.fgm-t'))return;var k=b.getAttribute('data-go');var n=[].slice.call(b.childNodes).filter(function(x){return x.nodeType===3&&x.textContent.trim()});var name=n.map(function(x){return x.textContent.trim()}).join(' ');n.forEach(function(x){x.remove()});var t=document.createElement('span');t.className='fgm-t';t.innerHTML='<span></span><small></small>';t.firstChild.textContent=name;t.lastChild.textContent=T[k]||'';b.appendChild(t);var g=document.createElement('span');g.className='fgm-go';g.textContent='Voir';b.appendChild(g)})});</script>
+<style>@media(min-width:601px){.trio .fgm-t small,.trio .fgm-go{display:none}}</style></head><body>
 <header class="hero"><div class="wrap">
  <nav class="nav"><b>FORMA-GARD</b><a href="/">← Retour au site</a></nav>
  <h1>Les applis <em>FORMA-GARD</em></h1>
