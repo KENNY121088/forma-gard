@@ -431,7 +431,33 @@ html{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important}
 #fgb .v2-c img{width:54% !important}
 #fgb .why .eyebrow::before,#fgb .why .eyebrow::after{width:18px !important}
 }
-</style></head>
+</style><style id="fg-boutique-mobile-2">@media(max-width:760px){
+#fgb .v2-track{grid-template-columns:1fr !important;gap:0 !important}
+#fgb .v2-card,#fgb .v2-card:last-child:nth-child(odd){flex-direction:row !important;grid-column:auto !important;align-items:stretch !important}
+#fgb .v2-c .vi{display:none !important}
+
+#fgb .v2-track{gap:10px !important}
+#fgb .v2-card{border-radius:16px !important}
+#fgb .v2-c,#fgb .v2-card:last-child:nth-child(odd) .v2-c{flex:0 0 118px !important;padding:14px 0 !important;position:relative !important}
+#fgb .v2-c img{width:86px !important}
+#fgb .v2-ci{padding:14px !important;gap:4px !important}
+#fgb .v2-ci h3{font-size:16px !important}
+#fgb .v2-ci p{display:block !important;font-size:13px !important;line-height:1.4 !important;color:#5b6474 !important;margin:0 0 8px !important}
+#fgb .v2-ci .amz{display:block !important;width:100% !important}
+#fgb .v2-ci .soonb{display:inline-block !important;align-self:flex-start !important;font-size:11.5px !important;padding:5px 10px !important}
+
+#fgb .kfg-in{background:none !important;box-shadow:none !important;border-radius:0 !important;overflow:visible !important}
+#fgb .kfg-img{background:none !important;padding:0 !important}
+#fgb .kfg-img img{max-height:200px !important;filter:drop-shadow(0 14px 18px rgba(14,36,66,.25))}
+#fgb .kfg-txt{padding:14px 2px 0 !important}
+#fgb .kfg-list{grid-template-columns:1fr 1fr !important;gap:8px !important}
+#fgb .kfg-list li{display:flex !important;flex-direction:column !important;align-items:flex-start !important;background:rgba(196,185,154,.16) !important;border:0 !important;border-radius:14px !important;padding:10px 12px !important;gap:2px !important}
+#fgb .kfg-list li b{font-size:22px !important;line-height:1 !important}
+#fgb .kfg-list li span{font-size:12.5px !important;line-height:1.3 !important}
+#fgb .kfg-buy{background:rgba(196,185,154,.16) !important;border:0 !important;box-shadow:none !important}
+#fgb .kfg,#fgb .kfg::before,#fgb .kfg::after{background:none !important;box-shadow:none !important;border:0 !important}
+#fgb .kfg-list li b{text-align:left !important;min-width:0 !important;width:auto !important}
+}</style></head>
 <body>
 <div id="fgb">
   <header class="hb"><div class="hb-in">
@@ -575,5 +601,5 @@ b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-
 document.documentElement.style.setProperty('--hbh',(hb?hb.offsetHeight:60)+'px');
 var lab={'#cahiers':'Cahiers','#selection':'Matériel','#kitfg':'Le kit'};sn.querySelectorAll('a').forEach(function(a){var t=lab[a.getAttribute('href')];if(t)a.textContent=t});
 var w=document.createElement('div');w.className='w';w.appendChild(sn);hero.parentNode.insertBefore(w,hero.nextSibling);
-var links=[].slice.call(sn.querySelectorAll('a'));function spy(){var cur=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<200)cur=a});links.forEach(function(a){a.classList.toggle('on',a==cur)})}addEventListener('scroll',spy,{passive:true});spy();})();</script></body>
+var links=[].slice.call(sn.querySelectorAll('a'));function spy(){var cur=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<200)cur=a});links.forEach(function(a){a.classList.toggle('on',a==cur)})}addEventListener('scroll',spy,{passive:true});spy();})();</script><script>if(matchMedia("(max-width:760px)").matches)(function(){var k={'pochettes zip':'pochettes zip pour les clés','étiquettes':'étiquettes à coller','porte-clés':'porte-clés en couleurs','carnet':'carnet de poche','stylos':'stylos BIC','thermomètre':'thermomètre infrarouge','mètre':'mètre ruban 5 m','sac':'sac en tissu FORMA-GARD'};document.querySelectorAll('#fgb .kfg-list li span').forEach(function(s){var t=s.textContent;for(var x in k){var i=t.indexOf(x);if(i>-1&&i<12){s.textContent=k[x];break}}})})();</script></body>
 </html>
