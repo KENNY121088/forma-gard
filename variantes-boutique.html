@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boutique sur téléphone – variantes</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0E2442;font-family:'DM Sans',sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.b{display:flex;gap:14px;padding:22px 0 8px}.b button{width:64px;height:64px;border-radius:18px;border:0;font:700 26px 'DM Sans';background:#1B3A63;color:#fff;cursor:pointer}.b button.on{background:#C4B99A;color:#0E2442}
+p{margin:4px 0 16px;color:#C4B99A;font-weight:700;font-size:18px}
+.ph{width:390px;height:calc(100vh - 150px);min-height:600px;border-radius:44px;border:12px solid #071427;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px #000}
+iframe{width:100%;height:100%;border:0}</style></head><body>
+<div class="b"><button class="on" data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button></div>
+<p id="t">Onglets en haut</p><div class="ph"><iframe id="f" src="boutique-v1.html"></iframe></div>
+<script>var T={1:'Onglets en haut',2:'Vitrine en carrés',3:'Barre en bas, comme une appli'};document.querySelectorAll('.b button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.b button').forEach(function(x){x.classList.toggle('on',x==b)});f.src='boutique-v'+b.dataset.n+'.html';t.textContent=T[b.dataset.n]}})</script></body></html>
