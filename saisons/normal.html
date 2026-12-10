@@ -794,7 +794,7 @@
         <a class="fgx-nav-link" href="#fgx-programme">Programme</a>
         <a class="fgx-nav-link" href="#fg-tarifs">Tarifs</a>
         <a class="fgx-nav-link" href="#fgx-faq">Questions</a>
-      <a class="fgx-nav-link" href="applis.html?v=3">Nos applis</a>       <a class="fgx-nav-link" href="boutique.html">Boutique</a>
+            <a class="fgx-nav-link" href="boutique.html">Boutique</a>
         <a class="fgx-btn fgx-btn-ghost fgx-btn-sm" data-fg="connexion" href="#">Se connecter</a>
         <a class="fgx-btn fgx-btn-gold fgx-btn-sm" data-fg="paiement" href="#">Je m'inscris</a>
       </nav>
@@ -2716,5 +2716,5 @@ window.addEventListener('scroll',maj,{passive:true});maj();
 b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})});})();
 </script>
 <style id="FG-CTA-FIX">.fg-club-cta{white-space:normal!important;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;text-align:center;line-height:1.25}@media(max-width:820px){.fg-club-cta{font-size:15px!important;padding:14px 16px!important;letter-spacing:.02em!important;width:100%}}</style>
-<style id="fg-sans-pere-noel">html body .fgno-sleigh-flight,html body #fgx-page .fgno-sleigh-flight,html body .fgno-sleigh-flight.fgno-replaying{display:none!important}</style><!-- FG-APPLIS --><script>(function(){var n=0;(function go(){var m=document.querySelector(".fgv-menu-in");if(!m){if(n++<80)setTimeout(go,150);return}if(m.querySelector(".fgv-applis"))return;var a=document.createElement("a");a.href="applis.html?v=3";a.className="fgv-applis";a.textContent="Nos applis";m.appendChild(a)})()})();</script></body>
+<style id="fg-sans-pere-noel">html body .fgno-sleigh-flight,html body #fgx-page .fgno-sleigh-flight,html body .fgno-sleigh-flight.fgno-replaying{display:none!important}</style><!-- FG-APPLIS --><script>(function(){var n=0;(function go(){var m=document.querySelector(".fgv-menu-in");if(!m){if(n++<80)setTimeout(go,150);return}if(m.querySelector(".fgv-applis"))return;var a=document.createElement("a");a.href="metre.html";a.className="fgv-applis";a.textContent="Métré";m.appendChild(a);var ordre=["Accueil","Programme","Pour qui","Stage et tarifs","La Loge Virtuelle","Mon Partenaire Emploi","Métré","Questions"];var tous=[].slice.call(m.children);ordre.forEach(function(t){tous.forEach(function(x){if(x.textContent.trim()===t)m.appendChild(x)})});tous.forEach(function(x){if(ordre.indexOf(x.textContent.trim())<0)m.appendChild(x)})})()})();</script></body>
 </html>
