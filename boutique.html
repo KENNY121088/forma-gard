@@ -458,7 +458,7 @@ html{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important}
 #fgb .kfg,#fgb .kfg::before,#fgb .kfg::after{background:none !important;box-shadow:none !important;border:0 !important}
 #fgb .kfg-list li b{text-align:left !important;min-width:0 !important;width:auto !important}
 }</style><style id="fg-boutique-mobile-3">@media(max-width:760px){
-#fgb .why{padding:14px 16px !important;gap:4px !important;margin:16px 0 20px !important}
+#fgb .why{padding:14px 16px !important;gap:4px !important;margin:6px 0 12px !important}
 #fgb .why .eyebrow{display:none !important}
 #fgb .why h2{font-size:16px !important;margin:0 !important}
 #fgb .why p{font-size:12.5px !important;line-height:1.45 !important;margin:4px 0 0 !important}
@@ -616,5 +616,5 @@ b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-
 document.documentElement.style.setProperty('--hbh',(hb?hb.offsetHeight:60)+'px');
 var lab={'#cahiers':'Cahiers','#selection':'Matériel','#kitfg':'Le kit'};sn.querySelectorAll('a').forEach(function(a){var t=lab[a.getAttribute('href')];if(t)a.textContent=t});
 var w=document.createElement('div');w.className='w';w.appendChild(sn);hero.parentNode.insertBefore(w,hero.nextSibling);
-var links=[].slice.call(sn.querySelectorAll('a'));function spy(){var cur=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<200)cur=a});links.forEach(function(a){a.classList.toggle('on',a==cur)})}addEventListener('scroll',spy,{passive:true});spy();})();</script><script>if(matchMedia("(max-width:760px)").matches)(function(){var k={'pochettes zip':'pochettes zip pour les clés','étiquettes':'étiquettes à coller','porte-clés':'porte-clés en couleurs','carnet':'carnet de poche','stylos':'stylos BIC','thermomètre':'thermomètre infrarouge','mètre':'mètre ruban 5 m','sac':'sac en tissu FORMA-GARD'};document.querySelectorAll('#fgb .kfg-list li span').forEach(function(s){var t=s.textContent;for(var x in k){var i=t.indexOf(x);if(i>-1&&i<12){s.textContent=k[x];break}}})})();</script></body>
+var links=[].slice.call(sn.querySelectorAll('a'));function spy(){var cur=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<200)cur=a});links.forEach(function(a){a.classList.toggle('on',a==cur)})}addEventListener('scroll',spy,{passive:true});spy();})();</script><script>if(matchMedia("(max-width:760px)").matches)(function(){var k={'pochettes zip':'pochettes zip pour les clés','étiquettes':'étiquettes à coller','porte-clés':'porte-clés en couleurs','carnet':'carnet de poche','stylos':'stylos BIC','thermomètre':'thermomètre infrarouge','mètre':'mètre ruban 5 m','sac':'sac en tissu FORMA-GARD'};document.querySelectorAll('#fgb .kfg-list li span').forEach(function(s){var t=s.textContent;for(var x in k){var i=t.indexOf(x);if(i>-1&&i<12){s.textContent=k[x];break}}})})();</script><script>(function(){if(!matchMedia("(max-width:760px)").matches)return;var w=document.querySelector("#fgb section.why"),c=document.querySelector("#fgb #cahiers");if(w&&c)c.insertBefore(w,c.firstChild)})();</script></body>
 </html>
