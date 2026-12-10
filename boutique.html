@@ -336,7 +336,102 @@ html,body{margin:0;background:#fbfaf8}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>.fg-rs{display:inline-flex;gap:10px;align-items:center}.fg-rs a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#0e2442;color:#fff;transition:background .2s,color .2s,transform .2s}.fg-rs a:hover,.fg-rs a:focus-visible{background:#c4b99a;color:#0e2442;transform:translateY(-2px)}.fg-rs svg{width:18px;height:18px;fill:currentColor}</style>
-</head>
+<style id="fg-boutique-mobile">
+@media(max-width:760px){
+#fgb .w{padding:0 14px !important}
+#fgb .ribbon{font-size:12.5px !important;padding:8px 14px !important;line-height:1.4 !important}
+#fgb .hero{padding:20px 0 6px !important;text-align:left !important}
+#fgb .hero .eyebrow{display:none !important}
+#fgb .hero h1{font-size:27px !important;line-height:1.1 !important;margin:0 0 6px !important}
+#fgb .hero .lead{font-size:14px !important;line-height:1.45 !important;margin:0 !important;color:#5b6474 !important}
+#fgb .subnav{position:sticky !important;top:var(--hbh,60px) !important;z-index:40 !important;margin:0 -14px !important;padding:10px 14px !important;display:flex !important;flex-wrap:nowrap !important;justify-content:flex-start !important;gap:8px !important;overflow-x:auto !important;background:rgba(250,248,244,.95) !important;backdrop-filter:blur(8px) !important;-webkit-backdrop-filter:blur(8px) !important;scrollbar-width:none !important}
+#fgb .subnav::-webkit-scrollbar{display:none !important}
+#fgb .subnav a{flex:0 0 auto !important;padding:8px 14px !important;font-size:13.5px !important;font-weight:700 !important;box-shadow:0 0 0 1px #e6dfd0 !important;white-space:nowrap !important}
+#fgb .subnav a.on{background:#0E2442 !important;color:#fff !important;box-shadow:none !important}
+#fgb section[id]{scroll-margin-top:calc(var(--hbh,60px) + 60px) !important}
+/* Cahier vedette */
+#fgb .v2{margin-top:10px !important}
+#fgb .v2-feat{grid-template-columns:110px 1fr !important;gap:14px !important;padding:16px !important;border-radius:20px !important;align-items:start !important}
+#fgb .v2-fc{grid-row:1 !important;grid-column:1 !important;width:110px !important;transform:none !important;margin:0 !important}
+#fgb .v2-fc img{width:100% !important;border-radius:4px !important;box-shadow:0 10px 18px -8px rgba(0,0,0,.6) !important}
+#fgb .v2-fc .vi{display:none !important}
+#fgb .v2-ft{grid-column:2 !important;grid-row:1 !important;min-width:0 !important}
+#fgb .v2-k{font-size:10.5px !important;letter-spacing:.12em !important}
+#fgb .v2-feat h3{font-size:19px !important;line-height:1.15 !important;margin:4px 0 6px !important}
+#fgb .v2-feat .v2-s{font-size:13px !important;line-height:1.4 !important;margin:0 0 6px !important}
+#fgb .v2-feat .v2-ft>p:not(.v2-s){display:none !important}
+#fgb .v2-feat .v2-pg{font-size:11.5px !important;display:block !important;margin-bottom:10px !important}
+#fgb .amz{font-size:13px !important;padding:9px 14px !important;border-radius:10px !important}
+/* Collection */
+#fgb .v2-bar{margin:22px 0 10px !important}
+#fgb .v2-h{font-size:19px !important}
+#fgb .v2-arr{display:none !important}
+#fgb .v2-track{grid-auto-flow:row !important;grid-template-columns:1fr 1fr !important;grid-auto-columns:auto !important;gap:10px !important;overflow:visible !important;padding:0 !important}
+#fgb .v2-card{border-radius:16px !important}
+#fgb .v2-c{padding:14px 0 !important}
+#fgb .v2-c img{width:62% !important}
+#fgb .v2-c .vi{font-size:10.5px !important;padding:4px 9px !important}
+#fgb .v2-ci{padding:10px 11px 12px !important;display:flex !important;flex-direction:column !important;gap:4px !important;flex:1 !important}
+#fgb .v2-ci h3{font-size:14px !important;line-height:1.2 !important;margin:0 !important}
+#fgb .v2-ci p{display:none !important}
+#fgb .v2-ci .v2-pg{font-size:11px !important}
+#fgb .v2-ci .amz,#fgb .v2-ci .soonb{margin-top:auto !important;font-size:12px !important;padding:8px 10px !important;text-align:center !important;display:block !important}
+#fgb .v2-card:last-child:nth-child(odd){grid-column:1/-1 !important;flex-direction:row !important}
+#fgb .v2-card:last-child:nth-child(odd) .v2-c{flex:0 0 42% !important}
+/* Pourquoi noter */
+#fgb .why{padding:18px !important;border-radius:18px !important;margin:22px 0 26px !important;gap:8px !important;grid-template-columns:1fr !important}
+#fgb .why .eyebrow{font-size:10.5px !important}
+#fgb .why h2{font-size:19px !important;line-height:1.2 !important;margin:4px 0 0 !important}
+#fgb .why p{font-size:13.5px !important;line-height:1.5 !important}
+/* Sélection Amazon */
+#fgb .v2s .eyebrow{font-size:10.5px !important}
+#fgb .sh2{font-size:21px !important;line-height:1.15 !important;margin:6px 0 !important}
+#fgb .slead{font-size:13.5px !important;line-height:1.45 !important;margin:0 0 12px !important}
+#fgb .v2-grid{grid-template-columns:1fr !important;gap:8px !important}
+#fgb .v2-tile{border-radius:14px !important}
+#fgb .v2-tile summary{padding:8px 12px 8px 8px !important;gap:12px !important}
+#fgb .v2-ti{width:54px !important;height:54px !important;flex:0 0 54px !important;border-radius:10px !important}
+#fgb .v2-tt b{font-size:14.5px !important;line-height:1.2 !important}
+#fgb .v2-tt small{font-size:12px !important}
+#fgb .v2-plus{width:28px !important;height:28px !important;font-size:16px !important}
+#fgb .v2-det{padding:0 12px 12px !important;font-size:13px !important}
+#fgb .v2-det li{font-size:13px !important;padding:10px 0 !important}
+#fgb .legal{font-size:11px !important;margin:10px 0 22px !important}
+/* Kit */
+#fgb .kfg{padding:0 !important;margin:0 0 24px !important}
+#fgb .kfg-in{grid-template-columns:1fr !important;gap:0 !important;background:#fff !important;border-radius:20px !important;overflow:hidden !important;box-shadow:0 14px 34px -26px rgba(14,36,66,.5) !important}
+#fgb .kfg-img{background:#F1ECE2 !important;padding:12px !important}#fgb .kfg-img::before,#fgb .kfg-img::after{display:none !important}#fgb .kfg-img .illu{font-size:10px !important}
+#fgb .kfg-img img{max-height:170px !important;width:auto !important;margin:0 auto !important;display:block !important}
+#fgb .kfg-txt{padding:16px !important}
+#fgb .kfg-badge{font-size:10.5px !important;padding:5px 10px !important}
+#fgb .kfg-txt h2{font-size:22px !important;margin:8px 0 6px !important}
+#fgb .kfg-lead{font-size:13.5px !important;line-height:1.45 !important}
+#fgb .kfg-list{display:grid !important;grid-template-columns:1fr !important;gap:6px !important;margin:12px 0 !important}
+#fgb .kfg-list li{font-size:12.5px !important;line-height:1.3 !important;gap:6px !important;padding:0 !important;align-items:flex-start !important}
+#fgb .kfg-list li b{font-size:15px !important;min-width:24px !important}
+#fgb .kfg-buy{flex-direction:column !important;align-items:stretch !important;gap:10px !important;padding:14px !important;border-radius:14px !important}
+#fgb .kfg-price strong{font-size:28px !important}
+#fgb .kfg-price small{font-size:11.5px !important;line-height:1.4 !important}
+#fgb .kfg-btn{text-align:center !important;font-size:15px !important;padding:13px !important}
+#fgb .kfg-note{font-size:11.5px !important}
+#fgb .foot{font-size:11.5px !important;padding:20px 16px !important}
+
+
+#fgb .v2s,#fgb .v2,#fgb .kfg{margin-top:0 !important;padding-top:0 !important}
+#fgb .v2s{margin-top:4px !important}
+#fgb .why>div{margin:0 !important}
+#fgb .why blockquote,#fgb .why em,#fgb .why .q{font-size:15px !important;margin-top:8px !important}
+#fgb .v2-c .vi{bottom:8px !important}
+#fgb .kfg-list li span{font-size:13px !important}
+#fgb .kfg-buy .kfg-btn{width:100% !important}
+html{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important}
+#fgb #cahiers{padding-bottom:0 !important}
+#fgb .v2-ci .amz{white-space:nowrap !important}
+#fgb .v2-c{padding:12px 0 !important}
+#fgb .v2-c img{width:54% !important}
+#fgb .why .eyebrow::before,#fgb .why .eyebrow::after{width:18px !important}
+}
+</style></head>
 <body>
 <div id="fgb">
   <header class="hb"><div class="hb-in">
@@ -476,5 +571,9 @@ function maj(){b.classList.toggle('on',window.scrollY>window.innerHeight*0.8)}
 window.addEventListener('scroll',maj,{passive:true});maj();
 b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})});})();
 </script>
-</body>
+<script id="fg-boutique-mobile-js">(function(){if(!matchMedia('(max-width:760px)').matches)return;var hb=document.querySelector('#fgb .hb'),sn=document.querySelector('#fgb .subnav'),hero=document.querySelector('#fgb .hero');if(!sn||!hero)return;
+document.documentElement.style.setProperty('--hbh',(hb?hb.offsetHeight:60)+'px');
+var lab={'#cahiers':'Cahiers','#selection':'Matériel','#kitfg':'Le kit'};sn.querySelectorAll('a').forEach(function(a){var t=lab[a.getAttribute('href')];if(t)a.textContent=t});
+var w=document.createElement('div');w.className='w';w.appendChild(sn);hero.parentNode.insertBefore(w,hero.nextSibling);
+var links=[].slice.call(sn.querySelectorAll('a'));function spy(){var cur=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<200)cur=a});links.forEach(function(a){a.classList.toggle('on',a==cur)})}addEventListener('scroll',spy,{passive:true});spy();})();</script></body>
 </html>
