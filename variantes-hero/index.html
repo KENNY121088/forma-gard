@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Variantes sans le bâtiment</title>
+<style>
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#e9edf3}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px 16px;background:#0e2442;color:#fff}
+.bar b{font-weight:600;margin-right:6px}
+.n{width:64px;height:52px;border-radius:14px;border:2px solid #c4b99a;background:transparent;color:#fff;font-size:1.5rem;font-weight:800;cursor:pointer}
+.n.on{background:#c4b99a;color:#0e2442}
+.sep{width:1px;height:34px;background:rgba(255,255,255,.2);margin:0 6px}
+.d{padding:12px 18px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
+.d.on{background:#fff;color:#0e2442;border-color:#fff}
+.zone{display:flex;justify-content:center;height:calc(100% - 76px)}
+iframe{border:0;width:100%;height:100%;background:#fff;transition:width .3s}
+.tel iframe{width:400px;border-left:1px solid #ccd;border-right:1px solid #ccd}
+</style></head><body>
+<div class="bar"><b>Variante</b>
+<button class="n on" data-v="1">1</button><button class="n" data-v="2">2</button><button class="n" data-v="3">3</button>
+<span class="sep"></span>
+<button class="d on" data-d="ordi">Ordinateur</button><button class="d" data-d="tel">Téléphone</button></div>
+<div class="zone" id="z"><iframe id="f" src="1.html" title="Variante"></iframe></div>
+<script>
+var f=document.getElementById('f'),z=document.getElementById('z');
+document.querySelectorAll('.n').forEach(function(b){b.onclick=function(){document.querySelectorAll('.n').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f.src=b.dataset.v+'.html'}});
+document.querySelectorAll('.d').forEach(function(b){b.onclick=function(){document.querySelectorAll('.d').forEach(function(x){x.classList.remove('on')});b.classList.add('on');z.className='zone'+(b.dataset.d==='tel'?' tel':'');f.src=f.src}});
+</script></body></html>
