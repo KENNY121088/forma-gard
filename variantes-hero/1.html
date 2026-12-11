@@ -795,6 +795,18 @@ html.fg-lite #fgx-page .fgx-win.fgx-on .fgx-gens.fgx-respire,html.fg-lite #fgx-p
 #fgx-page .vx1 span{padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.07);color:#fff;font-size:.85rem;letter-spacing:.04em;animation:vxIn .7s both}
 #fgx-page .vx1 span:nth-child(2){animation-delay:.12s}#fgx-page .vx1 span:nth-child(3){animation-delay:.24s}#fgx-page .vx1 span:nth-child(4){animation-delay:.36s}
 #fgx-page .vx1 b{color:var(--gold);font-weight:700}
+#fgx-page .fgx-orn{justify-content:center;gap:14px!important}
+#fgx-page .fgx-orn i{width:auto!important;height:auto!important;transform:none!important;background:none!important;color:var(--gold);font-style:normal;font-size:1.05rem;line-height:1}
+#fgx-page .fgx-orn i:before{content:"¼4"}
+#fgx-page .fgx-orn s{width:70px!important}
+#fgx-page .fgx-orn .vx-s2{background:linear-gradient(90deg,transparent,var(--gold))!important}
+#fg-tarifs .fg-legal{margin-top:24px!important;padding:14px 16px 4px!important}
+#fg-tarifs .fg-legal-title{cursor:pointer;font-size:1rem!important;margin-bottom:0!important;display:inline-flex;align-items:center;gap:8px;user-select:none}
+#fg-tarifs .fg-legal-title:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+#fg-tarifs .fg-legal.vx-open .fg-legal-title:after{transform:rotate(-135deg)}
+#fg-tarifs .fg-legal-inner>*:not(.fg-legal-title){display:none}
+#fg-tarifs .fg-legal.vx-open .fg-legal-inner>*:not(.fg-legal-title){display:block}
+#fg-tarifs .fg-legal.vx-open .fg-legal-title{margin-bottom:14px!important}
 @media(max-width:820px){#fgx-page .vx1,html.fgv body #fgx-page #fgx-top .fgx-hero-cta,html body #fgx-page #fgx-top .fgx-hero-cta{display:none!important}html body #fgx-page #fgx-top{padding-bottom:0!important}html body #fgx-page #fgx-top .fgx-hero-grid{padding-bottom:0!important;margin-bottom:0!important}html body #fgx-page #fgx-top + .fgx-stats{margin-top:-60px!important;position:relative;z-index:1}html body #fgx-page #fgx-top .fgx-hero-note{position:relative;z-index:3}}
 </style></head>
 
@@ -846,7 +858,7 @@ html.fg-lite #fgx-page .fgx-win.fgx-on .fgx-gens.fgx-respire,html.fg-lite #fgx-p
           <a class="fgx-btn fgx-btn-ghost" href="#fgx-programme">Voir le programme</a>
         </div>
         <p class="fgx-hero-note">Offre de Noël, jusqu'au 31 décembre : toute la formation à 150 €, en 12 fois (12,50 € par mois) ou en 4 fois (37,50 €)</p>
-<div class="vx vx1"><span><b>12</b> modules</span><span><b>100 %</b> en ligne</span><span>Mises en situation <b>réelles</b></span><span>Attestation de <b>fin de formation</b></span></div>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('#fgx-top .fgx-orn').forEach(function(o){var s=document.createElement('s');s.className='vx-s2';o.insertBefore(s,o.firstChild)});document.querySelectorAll('.fg-legal').forEach(function(f){var t=f.querySelector('.fg-legal-title');if(!t)return;t.setAttribute('role','button');t.setAttribute('tabindex','0');t.setAttribute('aria-expanded','false');function g(){var o=f.classList.toggle('vx-open');t.setAttribute('aria-expanded',o?'true':'false')}t.addEventListener('click',g);t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();g()}})})});</script><div class="vx vx1"><span><b>12</b> modules</span><span><b>100 %</b> en ligne</span><span>Mises en situation <b>réelles</b></span><span>Attestation de <b>fin de formation</b></span></div>
       </div>
 
 
