@@ -1,41 +1,139 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FORMA-GARD · Bientôt de retour</title>
-<meta name="description" content="FORMA-GARD, la formation de gardien d'immeuble, fait une pause. Le site revient bientôt.">
-<link rel="icon" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORMA-GARD · Accès Découverte</title>
+<meta name="claude:search" content="Page d'accueil temporaire d'une formation en ligne au métier de gardien d'immeuble, pendant la pause des inscriptions. Le visiteur laisse son prénom et son e-mail pour essayer gratuitement la formation, une loge virtuelle et un outil de recherche d'emploi, et être prévenu à la réouverture. Bleu nuit, doré sable, titres en serif.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px calc(40px + env(safe-area-inset-bottom));background:radial-gradient(ellipse 90% 60% at 50% 0%,#1B3A63 0%,transparent 70%),linear-gradient(180deg,#132d50 0%,#0E2442 45%,#071427 100%);color:#F7F5F0;font-family:'DM Sans',sans-serif;text-align:center;-webkit-text-size-adjust:100%}
-.logo{width:96px;height:auto;margin-bottom:34px;opacity:.95}
-.brand{font-family:'DM Serif Display',serif;font-size:22px;letter-spacing:.06em;color:#C4B99A;margin-bottom:34px}
-h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(34px,7vw,58px);line-height:1.08;max-width:14ch}
-h1 em{color:#C4B99A}
-.line{width:56px;height:2px;background:#9A8060;margin:26px auto}
-p{font-size:clamp(16px,2.2vw,19px);line-height:1.6;max-width:34ch;color:#d9dee8}
-.soc{display:flex;gap:14px;justify-content:center;margin-top:34px}
-.soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(196,185,154,.14);color:#F7F5F0;transition:background .2s}
-.soc a:hover,.soc a:focus-visible{background:rgba(196,185,154,.3)}
-.soc a:focus-visible{outline:2px solid #C4B99A;outline-offset:3px}
-.soc svg{width:20px;height:20px}
-.foot{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:12px;color:#8193ad}
+:root{--nav:#0e2442;--deep:#071427;--gold:#c4b99a;--gold-dk:#9a8060;--parch:#f0ece4;--parch-lt:#fbfaf8;--grey:#6b7280;--ink:#1f2937;--red:#a3202a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.6 'DM Sans',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;margin:0}
+h1 em,h2 em{font-style:italic;color:var(--gold)}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:.78rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:18px}
+.eyebrow:before,.eyebrow:after{content:"";width:38px;height:1px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:999px;padding:15px 30px;font:700 .8rem 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:48px;transition:transform .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:var(--gold);color:var(--nav);box-shadow:0 10px 30px -10px rgba(196,185,154,.9)}
+.ghost{background:transparent;color:#fff;border-color:rgba(196,185,154,.55)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(7,20,39,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(196,185,154,.15)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:74px}
+header img{height:32px;width:auto;display:block}
+header nav{display:flex;gap:10px}
+header .btn{padding:11px 20px;font-size:.72rem;min-height:42px}
+@media(max-width:600px){header .wrap{height:62px}header img{height:24px}header .btn{padding:10px 12px;font-size:10px;letter-spacing:.04em}header .lg{display:none}header nav{gap:8px}}
 </style>
-</head>
-<body>
-<img class="logo" src="/logo-blanc.png" alt="">
-<h1>Le site fait une <em>pause</em></h1>
-<div class="line"></div>
-<p>Nous revenons très bientôt avec la formation de gardien d'immeuble. Merci de votre patience.</p>
-<div class="soc">
-<a href="https://www.tiktok.com/@forma.gard" aria-label="TikTok FORMA-GARD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a>
-<a href="https://www.instagram.com/formagard.mpe/" aria-label="Instagram FORMA-GARD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-<a href="https://www.facebook.com/profile.php?id=61597000239787" aria-label="Facebook FORMA-GARD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+<header><div class="wrap"><img src="/images/forma-gard-logo-blanc-horizontal.png" alt="FORMA-GARD"><nav><a class="btn gold" href="#essai">Essai gratuit</a></nav></div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:96px 0 88px;background:radial-gradient(110% 90% at 50% 0%,#17365f 0%,#0e2442 50%,#071427 100%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 28% 62%,#fff6 50%,transparent),radial-gradient(1.4px 1.4px at 46% 24%,#fff9 50%,transparent),radial-gradient(1px 1px at 63% 74%,#fff5 50%,transparent),radial-gradient(1.3px 1.3px at 78% 30%,#fff8 50%,transparent),radial-gradient(1px 1px at 90% 58%,#fff6 50%,transparent),radial-gradient(1px 1px at 6% 84%,#fff5 50%,transparent),radial-gradient(1.2px 1.2px at 54% 90%,#fff6 50%,transparent);pointer-events:none}
+.hero .wrap{position:relative}
+.pill{display:inline-block;margin-bottom:22px;padding:7px 16px;border-radius:99px;background:rgba(196,185,154,.14);border:1px solid rgba(196,185,154,.3);color:var(--gold);font-size:.85rem;font-weight:500}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem);line-height:1.05;letter-spacing:-.01em;max-width:16ch;margin:0 auto}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px 0 22px}
+.orn i{width:8px;height:8px;transform:rotate(45deg);background:var(--gold)}
+.orn s{width:120px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.orn b{width:120px;height:1px;background:linear-gradient(270deg,var(--gold),transparent)}
+.hero .sub{font-size:1.14rem;font-weight:300;color:rgba(255,255,255,.82);max-width:56ch;margin:0 auto}
+form{display:grid;grid-template-columns:1fr 1.3fr auto;gap:12px;max-width:780px;margin:34px auto 0}
+input{font:16px 'DM Sans',sans-serif;padding:14px 22px;border-radius:999px;min-height:50px;border:1px solid rgba(196,185,154,.4);background:rgba(255,255,255,.07);color:#fff}
+input::placeholder{color:rgba(255,255,255,.55)}
+.note{margin-top:14px;font-size:.85rem;color:rgba(255,255,255,.55)}
+.ok{display:none;margin:30px auto 0;max-width:520px;padding:16px 22px;border-radius:18px;background:rgba(196,185,154,.14);color:#fff;font-weight:500}
+@media(max-width:720px){.hero{padding:56px 0 52px}form{grid-template-columns:1fr}.orn s,.orn b{width:70px}.hero .sub{font-size:1rem}}
+</style>
+<section class="hero" id="essai"><div class="wrap">
+<span class="pill">Inscriptions bientôt ouvertes</span><br>
+<span class="eyebrow">Formation au métier de gardien d'immeuble</span>
+<h1>Essayez la formation <em>avant tout le monde.</em></h1>
+<div class="orn"><s></s><i></i><b></b></div>
+<p class="sub">Accès Découverte gratuit : le début de la formation, La Loge Virtuelle et Mon Partenaire Emploi. Vous êtes prévenu dès l'ouverture des inscriptions.</p>
+<form class="f"><input required placeholder="Votre prénom" aria-label="Prénom"><input required type="email" placeholder="Votre e-mail" aria-label="E-mail"><button class="btn gold">J'essaie gratuitement</button></form>
+<p class="ok">Merci ! Votre accès Découverte arrive par e-mail.</p>
+<p class="note">Gratuit, sans carte bancaire.</p>
+</div></section>
+
+<style>
+.stats{background:var(--deep);color:#fff;border-top:1px solid rgba(196,185,154,.15)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding-top:34px;padding-bottom:34px}
+.stats div+div{border-left:1px solid rgba(196,185,154,.18)}
+.stats b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:2.6rem;line-height:1;color:var(--gold)}
+.stats span{display:block;margin-top:10px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+@media(max-width:720px){.stats .wrap{padding-left:8px;padding-right:8px}.stats b{font-size:22px}.stats span{font-size:9.5px;letter-spacing:.03em}}
+</style>
+<section class="stats"><div class="wrap">
+<div><b>3</b><span>Outils à essayer</span></div><div><b>0 €</b><span>Accès Découverte</span></div><div><b>12</b><span>Modules</span></div><div><b>100 %</b><span>En ligne</span></div>
+</div></section>
+
+<style>
+.sec{padding:96px 0}
+.parch{background:var(--parch-lt);border-top:1px solid var(--parch);border-bottom:1px solid var(--parch)}
+.head{text-align:center;max-width:720px;margin:0 auto 46px}
+.head h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.12;color:var(--nav)}
+.head h2 em{color:var(--gold-dk)}
+.head p{margin-top:14px;color:var(--grey)}
+.ledger{max-width:900px;margin:0 auto}
+.ledge{display:flex;gap:28px;padding:30px 0;border-bottom:1px solid var(--parch);align-items:flex-start}
+.ledge:first-child{border-top:1px solid var(--parch)}
+.ledge em{font-family:'DM Serif Display',serif;font-style:italic;font-size:2rem;line-height:1;color:var(--gold-dk);min-width:54px}
+.ledge small{display:block;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:6px}
+.ledge h3{font-size:1.6rem;color:var(--nav);margin-bottom:6px}
+.ledge p{color:#4b5563}
+@media(max-width:720px){.sec{padding:60px 0}.head{margin-bottom:28px}.head h2{font-size:25px}.ledge{gap:14px;padding:18px 0}.ledge em{font-size:22px;min-width:30px}.ledge h3{font-size:1.25rem}}
+</style>
+<section class="sec parch"><div class="wrap">
+<div class="head"><span class="eyebrow">Accès Découverte</span><h2>Trois outils, <em>en vrai.</em></h2><p>Ce que vous ouvrez dès votre inscription gratuite.</p></div>
+<div class="ledger">
+<div class="ledge"><em>I.</em><div><small>La formation</small><h3>Module 1, parties 1 et 2</h3><p>Les vraies leçons, avec les vidéos, les mises en situation et le quiz, comme les élèves inscrits.</p></div></div>
+<div class="ledge"><em>II.</em><div><small>La Loge Virtuelle</small><h3>Une situation à jouer</h3><p>Un locataire se présente à la loge. Vous lui répondez, il vous répond, avec de vraies voix.</p></div></div>
+<div class="ledge"><em>III.</em><div><small>Mon Partenaire Emploi</small><h3>Trois essais</h3><p>Un CV, une lettre de motivation ou une offre d'emploi analysée pour vous.</p></div></div>
 </div>
-<div class="foot">© FORMA-GARD</div>
-</body>
-</html>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:980px;margin:0 auto}
+.step{text-align:center;padding:0 10px}
+.step b{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 16px;border-radius:50%;border:1px solid var(--gold);font-family:'DM Serif Display',serif;font-weight:400;font-size:1.5rem;color:var(--gold-dk)}
+.step h3{font-size:1.35rem;color:var(--nav);margin-bottom:6px}
+.step p{color:var(--grey)}
+@media(max-width:720px){.steps{grid-template-columns:1fr;gap:26px}}
+</style>
+<section class="sec"><div class="wrap">
+<div class="head"><span class="eyebrow">Comment ça se passe</span><h2>En trente secondes, <em>c'est ouvert.</em></h2></div>
+<div class="steps">
+<div class="step"><b>1</b><h3>Je m'inscris</h3><p>Prénom et e-mail, rien d'autre.</p></div>
+<div class="step"><b>2</b><h3>J'essaie</h3><p>Mon accès arrive tout de suite par e-mail.</p></div>
+<div class="step"><b>3</b><h3>Je suis prévenu</h3><p>Un e-mail dès l'ouverture des inscriptions.</p></div>
+</div>
+</div></section>
+
+<style>
+.final{color:#fff;text-align:center;padding:100px 0;background:radial-gradient(110% 90% at 50% 0%,#17365f 0%,#0e2442 50%,#071427 100%)}
+.final .eyebrow{color:var(--gold)}
+.final h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08}
+.final p.s{margin-top:14px;color:rgba(255,255,255,.75)}
+footer{background:var(--deep);color:rgba(255,255,255,.5);font-size:.85rem;padding:26px 0;border-top:1px solid rgba(196,185,154,.12)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:720px){.final{padding:64px 0}}
+</style>
+<section class="final"><div class="wrap">
+<span class="eyebrow">Dernière marche</span>
+<h2>Prenez de l'avance <em>sur le poste.</em></h2>
+<p class="s">Votre accès Découverte, gratuit, sans carte bancaire.</p>
+<form class="f"><input required placeholder="Votre prénom" aria-label="Prénom"><input required type="email" placeholder="Votre e-mail" aria-label="E-mail"><button class="btn gold">J'essaie gratuitement</button></form>
+<p class="ok">Merci ! Votre accès Découverte arrive par e-mail.</p>
+</div></section>
+<footer><div class="wrap"><span>FORMA-GARD · Organisme de formation · Île-de-France</span><span>TikTok · Instagram · Facebook</span></div></footer>
+
+<script>{
+document.querySelectorAll('form.f').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();f.style.display='none';f.nextElementSibling.style.display='block'})});
+}</script>
+</body></html>
