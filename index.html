@@ -1700,7 +1700,7 @@ html.fg-ready #fgx-page .fgno-running-deer>span{background-image:url(/images/acc
               </ul>
               
             </div>
-            <a id="fg-cta-link" href="https://espace.forma-gard.com/inscription-noel-12-fois" class="fg-cta fg-cta-gold" style="text-decoration:none;text-align:center;display:block">Je profite de l'offre de Noël</a>
+            <a id="fg-cta-link" href="#inscription" class="fg-cta fg-cta-gold" style="text-decoration:none;text-align:center;display:block">Je profite de l'offre de Noël</a>
           </div>
         </div></div>
 <style>#fg-tarifs .fgx-solbox{margin-top:28px}#fg-tarifs .fgx-sol{display:grid!important;grid-template-columns:minmax(280px,1fr) 2fr;border-right:0}#fg-tarifs .fgx-sol .fg-col-head{border-bottom:0;border-right:1px solid #f0ece4;display:flex;flex-direction:column;justify-content:center}#fg-tarifs .fgx-sol .fg-flist{display:grid!important;grid-template-columns:1fr 1fr;gap:18px 40px}#fg-tarifs .fgx-sol .fg-cta{max-width:420px;margin-top:28px}@media(max-width:900px){#fg-tarifs .fgx-sol{grid-template-columns:1fr}#fg-tarifs .fgx-sol .fg-col-head{border-right:0;border-bottom:1px solid #f0ece4}#fg-tarifs .fgx-sol .fg-flist{grid-template-columns:1fr}}</style>
@@ -1931,7 +1931,7 @@ html.fg-ready #fgx-page .fgno-running-deer>span{background-image:url(/images/acc
   // Une seule formation. La cle interne reste 'kenny' (id CSS/JS historiques).
   // 'monthly' = au mois sur 12 mois (offre de Noel) ; 'plusieurs' = 1 500 EUR en une ou plusieurs fois
   var FG_FIRST={monthly:12.5,plusieurs:150};
-  var FG_URL={monthly:'https://espace.forma-gard.com/inscription-noel-12-fois',plusieurs:'https://espace.forma-gard.com/inscription-noel-150'};
+  var FG_URL={monthly:'#inscription',plusieurs:'#inscription'};
   var fgPricing={
     kenny:{
       monthly:{i:'12',c:',50',note:'par mois pendant 12 mois, soit 150 &euro;<br><strong class="fg-c-gold">Jusqu&rsquo;au 31 d&eacute;cembre inclus</strong>',
@@ -2705,103 +2705,382 @@ requestAnimationFrame(tick);
  flight.dataset.scope='whole-page';
 })();</script>
 <!-- FG-CHOIX : fenêtre « Je m'inscris » avec les deux façons de payer -->
+<!-- FORMA-GARD : fenêtre « Je m'inscris » (variante F2), avec ou sans stage -->
 <style>
-#fg-choix{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,20,39,.72);backdrop-filter:blur(4px);font-family:'DM Sans',system-ui,sans-serif}
-#fg-choix.on{display:flex}
-#fg-choix .bx{position:relative;width:100%;max-width:760px;background:#fff;border-radius:22px;padding:34px 30px 28px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);animation:fgcIn .25s ease}
-@keyframes fgcIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#fg-choix h3{margin:0 0 6px;font-size:clamp(1.4rem,3vw,1.8rem);color:#0e2442;font-weight:700;line-height:1.2}
-#fg-choix .sub{margin:0 0 22px;color:#6b7280;font-size:1rem}
-#fg-choix .gr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-#fg-choix a.op{display:flex;flex-direction:column;gap:8px;text-decoration:none;border-radius:16px;padding:22px 20px;border:2px solid #e8e2d4;background:#fbfaf8;color:#0e2442;transition:border-color .2s,transform .2s,box-shadow .2s}
-#fg-choix a.op:hover,#fg-choix a.op:focus-visible{border-color:#c4b99a;transform:translateY(-3px);box-shadow:0 18px 36px -20px rgba(14,36,66,.45);outline:none}
-#fg-choix a.op.une{background:linear-gradient(160deg,#16325c,#0e2442);border-color:#0e2442;color:#fff}
-#fg-choix .tg{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9a8060}
-#fg-choix a.une .tg{color:#c4b99a}
-#fg-choix .px{font-size:2rem;font-weight:700;line-height:1.05}
-#fg-choix .px small{font-size:.95rem;font-weight:500}
-#fg-choix .ds{font-size:.95rem;line-height:1.5;opacity:.85}
-#fg-choix .go{margin-top:auto;padding-top:10px;font-weight:700;font-size:.95rem;color:#9a8060}
-#fg-choix a.une .go{color:#c4b99a}
-#fg-choix .x{position:absolute;top:12px;right:14px;width:40px;height:40px;border:0;background:none;font-size:1.8rem;line-height:1;color:#9ca3af;cursor:pointer;border-radius:50%}
-#fg-choix .x:hover{color:#0e2442;background:#f3f4f6}
-@media(max-width:640px){#fg-choix .gr{grid-template-columns:1fr}#fg-choix .bx{padding:28px 18px 20px}}
-#fg-choix{overflow:auto}
-#fg-choix .bx{max-width:800px}
-#fg-choix .gr.fgx{gap:22px;align-items:stretch}
-#fg-choix .gr.fgx>a.op{margin-top:62px;background:linear-gradient(160deg,#1b3a63 0%,#0e2442 60%,#071427 100%);border-color:#0e2442;color:#fff;box-shadow:0 18px 36px -18px rgba(7,20,39,.6)}
-#fg-choix .gr.fgx>a.op .tg{color:#c4b99a}
-#fg-choix .gr.fgx>a.op .go{margin-top:auto;padding:13px 16px;border-radius:12px;text-align:center;background:linear-gradient(180deg,#d6cdb2,#c4b99a 55%,#9a8060);color:#0e2442}
-#fg-choix .gr>.fgk{display:flex;flex-direction:column}
-.fgk{position:relative;display:flex;flex-direction:column;text-decoration:none;padding-top:43px;perspective:1100px;--fgk-lid:cubic-bezier(.32,1.28,.42,1);--fgk-smooth:cubic-bezier(.22,1,.36,1)}
-.fgk-lid{position:relative;display:block;z-index:12;margin:0 -6px -7px;transform-origin:12% 95%;transform-style:preserve-3d;transition:transform .52s var(--fgk-lid),filter .35s ease;pointer-events:none}
-.fgk:hover .fgk-lid,.fgk:focus-visible .fgk-lid{transform:translate3d(6px,-22px,18px) rotateX(22deg) rotateZ(-8.5deg);filter:drop-shadow(0 12px 16px rgba(24,8,12,.28))}
-.fgk-bar{position:relative;display:flex;align-items:center;justify-content:center;height:26px;border-radius:15px 15px 8px 8px;background:linear-gradient(90deg,#580c19 0%,#86182c 24%,#9b1f35 50%,#86182c 76%,#580c19 100%);border-top:1px solid rgba(255,241,208,.45);border-left:1px solid rgba(255,232,182,.28);border-right:1px solid rgba(255,232,182,.28);border-bottom:2px solid #e8c47d;box-shadow:0 6px 14px rgba(25,7,11,.34)}
-.fgk-bar:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.05) 45%,rgba(0,0,0,.24) 100%);pointer-events:none}
-.fgk-bar:after{content:"";position:absolute;left:2px;right:2px;bottom:-4px;height:5px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(255,255,255,.14),rgba(0,0,0,.42));pointer-events:none}
-.fgk-notch{position:relative;z-index:2;width:28px;height:100%;background:linear-gradient(90deg,#c69847 0%,#f7e3b3 48%,#d4a654 100%);box-shadow:inset 1.5px 0 0 rgba(255,250,232,.65),inset -1.5px 0 0 rgba(120,82,22,.55)}
-.fgk-notch:after{content:"";position:absolute;top:0;bottom:0;left:6px;width:4px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.12))}
-.fgk-bow{position:absolute;top:-17px;left:50%;z-index:6;display:inline-flex;align-items:center;justify-content:center;transform:translateX(-50%);pointer-events:none}
-.fgk-tail{position:absolute;top:8px;z-index:1;width:18px;height:14px;border-radius:2px 2px 6px 2px;background:linear-gradient(180deg,#cfa14f 0%,#9b7028 100%);border:1px solid #8a611e;box-shadow:0 3px 6px rgba(0,0,0,.25)}
-.fgk-tail.l{left:2px;transform:rotate(-28deg)}.fgk-tail.r{right:2px;border-radius:2px 2px 2px 6px;transform:rotate(28deg)}
-.fgk-loop{position:relative;z-index:3;width:26px;height:17px;overflow:hidden;border-radius:16px 16px 4px 16px;background:linear-gradient(145deg,#faebb9 0%,#dfb567 52%,#b98938 100%);border:1px solid #9d7128;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 4px 10px rgba(24,8,12,.32)}
-.fgk-loop:before{content:"";position:absolute;top:2px;left:4px;right:4px;height:5px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.78),rgba(255,255,255,.1))}
-.fgk-loop.r{border-radius:16px 16px 16px 4px}
-.fgk-knot{position:relative;z-index:5;width:13px;height:15px;margin:0 -3px;border-radius:5px;background:linear-gradient(160deg,#f3d697 0%,#c49443 65%,#9a6e25 100%);border:1px solid #855c1b;box-shadow:0 3px 7px rgba(0,0,0,.35)}
-.fgk-knot:before{content:"";position:absolute;top:2px;left:2px;right:2px;height:4px;border-radius:999px;background:rgba(255,255,255,.65)}
-.fgk-box{position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:12px;overflow:hidden;padding:26px 24px 24px;border-radius:16px;color:#fff8ea;background:radial-gradient(circle at 22% 18%,rgba(255,235,194,.14) 0%,transparent 45%),linear-gradient(165deg,#741223 0%,#560c19 56%,#3e0710 100%);border:1px solid #35050d;box-shadow:inset 0 1px 0 rgba(255,236,198,.18),0 18px 38px rgba(62,7,16,.28);transition:transform .32s var(--fgk-smooth),box-shadow .32s var(--fgk-smooth)}
-.fgk-box:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(180deg,rgba(12,3,6,.42) 0%,rgba(12,3,6,.08) 28px,transparent 58px),radial-gradient(rgba(255,248,231,.07) 1px,transparent 0),radial-gradient(rgba(0,0,0,.08) 1px,transparent 0);background-size:100% 100%,14px 14px,14px 14px;background-position:0 0,0 0,7px 7px}
-.fgk-box:after{content:"";position:absolute;top:-18px;left:12%;right:12%;height:76px;z-index:2;pointer-events:none;opacity:0;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,224,158,.42) 0%,rgba(244,218,170,.12) 55%,transparent 75%);filter:blur(8px);transition:opacity .45s var(--fgk-smooth),transform .45s var(--fgk-smooth)}
-.fgk:hover .fgk-box:after,.fgk:focus-visible .fgk-box:after{opacity:1;transform:translateY(4px)}
-.fgk:hover .fgk-box,.fgk:focus-visible .fgk-box{transform:translateY(-2px)}
-.fgk-rib{position:absolute;top:0;bottom:0;left:50%;z-index:1;width:28px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,#c69847 0%,rgba(247,227,179,.92) 50%,#c69847 100%);opacity:.88;box-shadow:inset 1.5px 0 0 rgba(255,250,232,.34),inset -1.5px 0 0 rgba(0,0,0,.25)}
-.fgk-rib:after{content:"";position:absolute;top:0;bottom:0;left:6px;width:4px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.04))}
-.fgk-box>span:not(.fgk-rib){position:relative;z-index:3}
-.fgk-badge{align-self:flex-start;display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:rgba(247,228,186,.18);color:#fae3b3;border:1px solid rgba(247,228,186,.45);transition:transform .38s var(--fgk-lid),box-shadow .35s ease}
-.fgk:hover .fgk-badge,.fgk:focus-visible .fgk-badge{transform:translateY(-2px) scale(1.03);box-shadow:0 4px 14px rgba(247,228,186,.24)}
-.fgk-price{font-size:2.2rem;font-weight:800;line-height:1.1;letter-spacing:-.025em;color:#fff8ea;text-shadow:0 2px 10px rgba(0,0,0,.25)}
-.fgk-desc{font-size:.95rem;line-height:1.56;color:#f8ecee}
-.fgk-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;padding:13px 16px;border-radius:10px;font-size:.98rem;font-weight:700;letter-spacing:-.01em;color:#2f050c;background:linear-gradient(180deg,#f8e3b5 0%,#dfb466 55%,#c79846 100%);border:1px solid rgba(255,248,226,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 18px rgba(18,4,7,.34);transition:transform .22s var(--fgk-smooth),filter .2s ease}
-.fgk:hover .fgk-cta{transform:translateY(-1px);filter:brightness(1.05)}
-.fgk:focus-visible{outline:none}.fgk:focus-visible .fgk-box{outline:3px solid #facc15;outline-offset:2px}
-@media(max-width:640px){#fg-choix{align-items:flex-start}#fg-choix .gr.fgx>a.op{margin-top:0}}
-@media(prefers-reduced-motion:reduce){.fgk-lid,.fgk-box,.fgk-box:after,.fgk-cta,.fgk-badge{transition:none}}
-#fg-choix .v150{position:relative}#fg-choix .v150 .old{color:rgba(255,255,255,.6);text-decoration:line-through;text-decoration-thickness:2px;font-size:1.15rem;font-weight:400}#fg-choix .v150 .px{font-size:2.6rem;font-weight:800;line-height:1.05}#fg-choix .v150 .pct{position:absolute;top:-16px;right:-12px;width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#f7d98c,#c9973c);color:#3a1a0a;font-weight:800;font-size:1.15rem;box-shadow:0 10px 20px -8px rgba(0,0,0,.5);transform:rotate(-12deg)}#fg-choix .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}@media(max-width:640px){#fg-choix .v150 .pct{top:-12px;right:-6px;width:62px;height:62px;font-size:1rem}}
+  /* Overlay & modale */
+  #fg-choix {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px;
+    overflow: auto;
+    background: rgba(7, 20, 39, .72);
+    backdrop-filter: blur(4px);
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+  #fg-choix.on { display: flex; }
+
+  #fg-choix .bx {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    margin: auto;
+    background: #fff;
+    border-radius: 22px;
+    padding: 34px 30px 28px;
+    box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .6);
+    animation: fgcIn .25s ease;
+  }
+  @keyframes fgcIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  #fg-choix h3 {
+    margin: 0 0 6px;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    color: #0e2442;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  #fg-choix .sub {
+    margin: 0 0 22px;
+    color: #6b7280;
+    font-size: 1rem;
+  }
+
+  #fg-choix .x {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: none;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: #9ca3af;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  #fg-choix .x:hover { color: #0e2442; background: #f3f4f6; }
+
+  /* Grille des boîtes cadeaux */
+  #fg-choix .gr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  .fgk {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    padding-top: 76px; /* espace augmenté pour le grand nœud satiné */
+    perspective: 1150px;
+    --fgk-lid: cubic-bezier(.32, 1.28, .42, 1);
+    --fgk-smooth: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  /* Couvercle */
+  .fgk-lid {
+    position: relative;
+    display: block;
+    z-index: 12;
+    margin: 0 -7px -8px;
+    transform-origin: 12% 95%;
+    transform-style: preserve-3d;
+    transition: transform .52s var(--fgk-lid), filter .35s ease;
+    pointer-events: none;
+  }
+  .fgk:hover .fgk-lid,
+  .fgk:focus-visible .fgk-lid {
+    transform: translate3d(6px, -24px, 20px) rotateX(22deg) rotateZ(-8.5deg);
+    filter: drop-shadow(0 14px 18px rgba(10, 18, 32, .34));
+  }
+  #fg-choix .gr a.fgk:last-child .fgk-lid { transform-origin: 88% 95%; }
+  #fg-choix .gr a.fgk:last-child:hover .fgk-lid,
+  #fg-choix .gr a.fgk:last-child:focus-visible .fgk-lid {
+    transform: translate3d(-6px, -24px, 20px) rotateX(22deg) rotateZ(8.5deg);
+  }
+
+  /* Barre du couvercle */
+  .fgk-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    border-radius: 15px 15px 8px 8px;
+    background: linear-gradient(90deg, #580c19 0%, #86182c 24%, #9b1f35 50%, #86182c 76%, #580c19 100%);
+    border-top: 1px solid rgba(255, 241, 208, .48);
+    border-left: 1px solid rgba(255, 232, 182, .3);
+    border-right: 1px solid rgba(255, 232, 182, .3);
+    border-bottom: 2px solid #e8c47d;
+    box-shadow: 0 7px 15px rgba(15, 10, 18, .36);
+  }
+  #fg-choix .gr a.fgk:first-child .fgk-bar {
+    background: linear-gradient(90deg, #071427 0%, #16325c 24%, #1B3A63 50%, #16325c 76%, #071427 100%);
+  }
+  .fgk-bar:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, .05) 45%, rgba(0, 0, 0, .24) 100%);
+    pointer-events: none;
+  }
+
+  /* Ruban vertical sur le couvercle */
+  .fgk-notch {
+    position: relative;
+    z-index: 2;
+    width: 30px;
+    height: 100%;
+    background: linear-gradient(90deg, #b88735 0%, #f7e3b3 48%, #d4a654 100%);
+    box-shadow: inset 1.5px 0 0 rgba(255, 250, 232, .65), inset -1.5px 0 0 rgba(120, 82, 22, .55);
+  }
+
+  /* Nœud SVG satiné posé sur le couvercle */
+  .fgk-bow-svg {
+    position: absolute;
+    top: -66px;
+    left: 50%;
+    z-index: 6;
+    width: 210px;
+    height: 88px;
+    transform: translateX(-50%);
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 12px rgba(8, 12, 22, .35));
+    transition: transform .42s var(--fgk-lid);
+  }
+  .fgk:hover .fgk-bow-svg,
+  .fgk:focus-visible .fgk-bow-svg {
+    transform: translateX(-50%) translateY(-3px) scale(1.03);
+  }
+
+  /* Corps de la boîte */
+  .fgk-box {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    overflow: hidden;
+    padding: 24px 26px 22px;
+    border-radius: 16px;
+    color: #fff8ea;
+    background: radial-gradient(circle at 22% 18%, rgba(255, 235, 194, .14) 0%, transparent 45%), linear-gradient(165deg, #741223 0%, #560c19 56%, #3e0710 100%);
+    border: 1px solid #35050d;
+    box-shadow: inset 0 1px 0 rgba(255, 236, 198, .18), 0 18px 38px rgba(62, 7, 16, .28);
+    transition: transform .32s var(--fgk-smooth), box-shadow .32s var(--fgk-smooth);
+  }
+  #fg-choix .gr a.fgk:first-child .fgk-box {
+    background: radial-gradient(circle at 22% 18%, rgba(255, 235, 194, .14) 0%, transparent 45%), linear-gradient(165deg, #1B3A63 0%, #0E2442 56%, #071427 100%);
+    border-color: #071427;
+  }
+  .fgk-box:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: linear-gradient(180deg, rgba(12, 3, 6, .42) 0%, rgba(12, 3, 6, .08) 28px, transparent 58px);
+  }
+  .fgk-box > span { position: relative; z-index: 3; }
+
+  .fgk-price {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    color: #fff8ea;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+  }
+  .fgk-desc {
+    font-size: .95rem;
+    line-height: 1.56;
+    color: #f8ecee;
+  }
+  .fgk-cta {
+    margin-top: auto;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0 0;
+    border-top: 1px dashed rgba(248, 227, 181, .5);
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #f8e3b5;
+    transition: transform .22s var(--fgk-smooth), filter .2s ease;
+  }
+  .fgk:hover .fgk-cta { transform: translateY(-1px); filter: brightness(1.06); }
+
+  .fgk:focus-visible { outline: none; }
+  .fgk:focus-visible .fgk-box { outline: 3px solid #facc15; outline-offset: 2px; }
+
+  @media (max-width: 640px) {
+    #fg-choix .gr { grid-template-columns: 1fr; }
+    #fg-choix .bx { padding: 28px 18px 20px; }
+    .fgk-bow-svg { width: 175px; height: 74px; top: -54px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fgk-lid, .fgk-box, .fgk-cta, .fgk-bow-svg { transition: none; }
+  }
 </style>
+
 <div id="fg-choix" role="dialog" aria-modal="true" aria-labelledby="fg-choix-t">
- <div class="bx">
-  <button class="x" type="button" aria-label="Fermer">&times;</button>
-  <h3 id="fg-choix-t">Comment souhaitez-vous payer ?</h3>
-  <p class="sub">Toute la formation à 150&nbsp;€, jusqu'au 31 décembre. En 12 fois ou en 4 fois, sans frais.</p>
-  <div class="gr fgx">
-   <a class="op v150" href="https://espace.forma-gard.com/inscription-noel-150">
-    <span class="tg">Offre de Noël · en 4 fois</span>
-    <span class="px">150 €</span>
-    <span class="ds">En 4 fois sans frais : 4 × 37,50&nbsp;€. Trois modules s'ouvrent à chaque paiement.</span>
-    <span class="go">Je choisis cette formule</span>
-   </a>
-   <a class="fgk" href="https://espace.forma-gard.com/inscription-noel-12-fois">
-    <span class="fgk-lid" aria-hidden="true"><span class="fgk-bow"><span class="fgk-tail l"></span><span class="fgk-tail r"></span><span class="fgk-loop"></span><span class="fgk-knot"></span><span class="fgk-loop r"></span></span><span class="fgk-bar"><span class="fgk-notch"></span></span></span>
-    <span class="fgk-box">
-     <span class="fgk-rib" aria-hidden="true"></span>
-     <span class="fgk-badge">En 12 fois</span>
-     <span class="fgk-price">12,50&nbsp;€ / mois</span>
-     <span class="fgk-desc">Pendant 12 mois, soit 150&nbsp;€ pour toute la formation. La Loge Virtuelle et Mon Partenaire Emploi offerts le premier mois.</span>
-     <span class="fgk-cta">Je choisis cette formule</span>
-    </span>
-   </a>
+  <div class="bx">
+    <button class="x" type="button" aria-label="Fermer">&times;</button>
+    <h3 id="fg-choix-t">Avec ou sans stage ?</h3>
+    <p class="sub">Offre de Noël jusqu’au 31 décembre. Vous choisirez 12 fois ou 4 fois sur la page suivante.</p>
+
+    <div class="gr fgx">
+      <!-- Carte 1 : Formation seule -->
+      <a class="fgk" href="https://espace.forma-gard.com/inscription-noel-stage-a8410cfd">
+        <span class="fgk-lid" aria-hidden="true">
+          <svg class="fgk-bow-svg" viewBox="0 0 220 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fgGoldLoopL" x1="15" y1="15" x2="105" y2="75" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF1C7"/>
+                <stop offset="45%" stop-color="#E5BC6B"/>
+                <stop offset="100%" stop-color="#9B6C22"/>
+              </linearGradient>
+              <linearGradient id="fgGoldLoopR" x1="205" y1="15" x2="115" y2="75" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF1C7"/>
+                <stop offset="45%" stop-color="#E5BC6B"/>
+                <stop offset="100%" stop-color="#9B6C22"/>
+              </linearGradient>
+              <linearGradient id="fgGoldTail" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E6BE70"/>
+                <stop offset="100%" stop-color="#8A5D19"/>
+              </linearGradient>
+              <linearGradient id="fgGoldKnot" x1="94" y1="24" x2="126" y2="66" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FCE8B2"/>
+                <stop offset="55%" stop-color="#C9963F"/>
+                <stop offset="100%" stop-color="#7B5012"/>
+              </linearGradient>
+            </defs>
+            <!-- Rubans tombants -->
+            <path d="M98 54 L62 89 L82 89 L106 64 Z" fill="url(#fgGoldTail)"/>
+            <path d="M122 54 L158 89 L138 89 L114 64 Z" fill="url(#fgGoldTail)"/>
+            <!-- Boucle gauche -->
+            <path d="M103 44 C70 4, 14 8, 18 46 C22 76, 72 72, 103 54 Z" fill="url(#fgGoldLoopL)" stroke="#8B5E1B" stroke-width="2"/>
+            <path d="M94 46 C68 20, 32 23, 34 45" stroke="#FFF8DC" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+            <!-- Boucle droite -->
+            <path d="M117 44 C150 4, 206 8, 202 46 C198 76, 148 72, 117 54 Z" fill="url(#fgGoldLoopR)" stroke="#8B5E1B" stroke-width="2"/>
+            <path d="M126 46 C152 20, 188 23, 186 45" stroke="#FFF8DC" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+            <!-- Nœud central -->
+            <rect x="95" y="29" width="30" height="36" rx="10" fill="url(#fgGoldKnot)" stroke="#754C11" stroke-width="2"/>
+            <path d="M101 35 H119" stroke="#FFF8DC" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="fgk-bar"><span class="fgk-notch"></span></span>
+        </span>
+        <span class="fgk-box">
+          <span class="fgk-price">150&nbsp;€ au total</span>
+          <span class="fgk-desc">
+            <span style="display:block;font-size:1rem;line-height:1.7">
+              <span style="color:#e8c47d;font-weight:800">✓</span> 12 modules en ligne<br>
+              <span style="color:#e8c47d;font-weight:800">✓</span> La Loge Virtuelle et Mon Partenaire Emploi, 1 mois offert
+            </span>
+            <span style="display:block;font-size:.85rem;opacity:.85;margin-top:6px">En 12 fois 12,50&nbsp;€ ou en 4 fois 37,50&nbsp;€</span>
+          </span>
+          <span class="fgk-cta">Formation seule</span>
+        </span>
+      </a>
+
+      <!-- Carte 2 : Formation + stage -->
+      <a class="fgk" href="https://espace.forma-gard.com/inscription-noel-stage">
+        <span class="fgk-lid" aria-hidden="true">
+          <svg class="fgk-bow-svg" viewBox="0 0 220 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <use href="#fgGoldBowRef" />
+            <!-- Rubans tombants -->
+            <path d="M98 54 L62 89 L82 89 L106 64 Z" fill="url(#fgGoldTail)"/>
+            <path d="M122 54 L158 89 L138 89 L114 64 Z" fill="url(#fgGoldTail)"/>
+            <!-- Boucle gauche -->
+            <path d="M103 44 C70 4, 14 8, 18 46 C22 76, 72 72, 103 54 Z" fill="url(#fgGoldLoopL)" stroke="#8B5E1B" stroke-width="2"/>
+            <path d="M94 46 C68 20, 32 23, 34 45" stroke="#FFF8DC" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+            <!-- Boucle droite -->
+            <path d="M117 44 C150 4, 206 8, 202 46 C198 76, 148 72, 117 54 Z" fill="url(#fgGoldLoopR)" stroke="#8B5E1B" stroke-width="2"/>
+            <path d="M126 46 C152 20, 188 23, 186 45" stroke="#FFF8DC" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+            <!-- Nœud central -->
+            <rect x="95" y="29" width="30" height="36" rx="10" fill="url(#fgGoldKnot)" stroke="#754C11" stroke-width="2"/>
+            <path d="M101 35 H119" stroke="#FFF8DC" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="fgk-bar"><span class="fgk-notch"></span></span>
+        </span>
+        <span class="fgk-box">
+          <span class="fgk-price">240&nbsp;€ au total</span>
+          <span class="fgk-desc">
+            <span style="display:block;font-size:1rem;line-height:1.7">
+              <span style="color:#e8c47d;font-weight:800">✓</span> 12 modules en ligne<br>
+              <span style="color:#e8c47d;font-weight:800">✓</span> Un stage de 2 à 4 semaines en Île-de-France<br>
+              <span style="color:#e8c47d;font-weight:800">✓</span> La Loge Virtuelle et Mon Partenaire Emploi, 1 mois offert
+            </span>
+            <span style="display:block;font-size:.85rem;opacity:.85;margin-top:6px">En 12 fois 20&nbsp;€ ou en 4 fois 60&nbsp;€</span>
+          </span>
+          <span class="fgk-cta">Formation + stage</span>
+        </span>
+      </a>
+    </div>
   </div>
- </div>
 </div>
+
 <script>
-(function(){var m=document.getElementById('fg-choix');if(!m)return;var last=null;
-function open(){last=document.activeElement;m.classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){var a=m.querySelector('.gr a');a&&a.focus({preventScroll:true})},50)}
-function close(){m.classList.remove('on');document.documentElement.style.overflow='';last&&last.focus&&last.focus()}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-fg="paiement"],a[href="#inscription"],a[href="./#inscription"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();open()},true);
-m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.x'))close()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});
-if(location.hash==='#inscription')setTimeout(open,700);
-window.fgOuvrirChoix=open;})();
+  (function () {
+    try {
+      var m = document.getElementById('fg-choix');
+      if (!m) return;
+      var last = null;
+
+      function open() {
+        last = document.activeElement;
+        m.classList.add('on');
+        document.documentElement.style.overflow = 'hidden';
+        setTimeout(function () {
+          var a = m.querySelector('.gr a');
+          if (a && a.focus) a.focus({ preventScroll: true });
+        }, 50);
+      }
+
+      function close() {
+        m.classList.remove('on');
+        document.documentElement.style.overflow = '';
+        if (last && last.focus) last.focus();
+      }
+
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-fg="paiement"],a[href="#inscription"],a[href="./#inscription"]');
+        if (!a) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        open();
+      }, true);
+
+      m.addEventListener('click', function (e) {
+        if (e.target === m || e.target.closest('.x')) close();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && m.classList.contains('on')) close();
+      });
+
+      if (location.hash === '#inscription') setTimeout(open, 700);
+      window.fgOuvrirChoix = open;
+    } catch (err) {
+      // Évite de bloquer la page hôte en cas d'erreur DOM
+    }
+  })();
 </script>
 <script>/* FG-ANCRES : les boutons « Je m'inscris » descendent aux tarifs, partout (aussi dans les aperçus) */
 (function(){function go(h){try{var t=document.querySelector(h);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});return true}}catch(e){}return false}
