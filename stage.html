@@ -56,6 +56,17 @@ main:has(.li,.el1){padding:10px 12px 0}main:has(.li,.el1) .tete{margin-bottom:4p
 .li .aide{font-size:14px;margin:0}.li .lien{padding:4px 0;font-size:15px;min-height:34px}.li .nav button{width:46px;height:46px}.li .nav.tel{margin:0 0 2px}.li .cal .g{grid-auto-rows:42px;row-gap:4px;grid-template-rows:26px}
 .li .pied{position:sticky;bottom:0;margin:0 -12px;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -14px 34px -22px rgba(14,36,66,.55);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:4px}.li .pied .err:empty{display:none}.guide{margin:0 0 14px;color:var(--g);font-size:15px}.el1{display:flex;flex-direction:column;align-items:flex-start}.el1>*{width:100%}.el1 .leg{order:1;gap:6px 16px;font-size:14px}.el1>.lien{order:2;margin-top:6px!important;text-align:left}
 .carte{padding:16px 14px}main{padding-top:14px}.tete{margin-bottom:12px;font-size:17px;gap:9px}.tete img{height:32px}h1{font-size:24px}.une h1{font-size:26px}}
+@media(max-width:700px){
+/* Chaque écran remplit le téléphone, quelle que soit sa hauteur */
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#v{flex:1;display:flex;flex-direction:column}
+.li{flex:1;display:flex;flex-direction:column}.li .carte,.carte.el1,.carte.une{flex:1 0 auto;display:flex;flex-direction:column}
+main:has(.li,.el1) h1{font-size:clamp(20px,6vw,27px)}main{padding-bottom:0!important}main:not(:has(.li,.el1)){padding-bottom:14px!important}.ong button{min-height:clamp(44px,6.4vh,56px)!important}
+.li.p1 .e1{margin-bottom:12px}.li .e1 .ch{flex:1;align-content:space-evenly}.li .e1 label{font-size:clamp(14px,2vh,17px)}.li .e1 input,.li .e1 select{min-height:clamp(46px,7.6vh,66px);font-size:clamp(16px,2.2vh,19px)}.li .suiv{min-height:clamp(52px,7.4vh,64px)}
+.li .gd{padding:clamp(12px,2vh,20px) 0}.li .e2 .aide{font-size:clamp(14px,1.9vh,16px)}
+.li .cal,.el1 .cal.el{flex:1;display:flex;flex-direction:column}.cal>div.on{flex:1;display:flex!important;flex-direction:column}
+.li .cal .g,.li.p3 .cal .g{flex:1;grid-auto-rows:minmax(39px,1fr)}.el1 .cal.el .g{flex:1;grid-auto-rows:minmax(42px,1fr)}.cal .j,.cal .n{font-size:clamp(18px,2.5vh,22px)}.cal .n.t{font-size:15px}.cal .j,.el1 .cal.el .j{height:100%;max-height:62px;align-self:center}
+.carte.une{margin-bottom:0}.une .rep{margin-top:auto;padding-top:18px}.une:not(:has(button)):not(:has(dl)){justify-content:center;text-align:center}.une dl{font-size:clamp(16px,2.2vh,19px)}
+}
 </style></head><body><main>
 <div class="tete"><img src="images/forma-gard-icone-bleu-nuit.png" alt=""><span>FORMA-GARD</span></div>
 <div id="v" aria-live="polite"><p>Chargement…</p></div>
