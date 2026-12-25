@@ -182,7 +182,7 @@ function demande(r,vue){
 /* ---------- La page de Sandy ---------- */
 function sandy(){
  var ETAT={a_choisir:'Choisit ses dates',sans_date:'Attend des dates',attente:'Attend la réponse du lieu',propose:'Autres dates proposées',confirme:'Confirmé'};
- function poste(o){o.c=q.get('c');return fetch(API,{method:'POST',body:new URLSearchParams(o)}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw new Error(r.erreur);return r},function(){throw new Error('La connexion n\'a pas marché. Réessaie dans un instant.')})}
+ function poste(o){o.cle=q.get('c');return fetch(API,{method:'POST',body:new URLSearchParams(o)}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw new Error(r.erreur);return r},function(){throw new Error('La connexion n\'a pas marché. Réessaie dans un instant.')})}
  function jour(t){return new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long'}).format(t)}
  V.innerHTML='<h1>Mes places de stage</h1><p class="sous">Quelqu\'un accepte de prendre un stagiaire ? Ajoute-le ici.</p><form class="carte" id="aj" novalidate><div class="ch aj"><label>Son prénom et son nom<input name="nom" maxlength="80" autocomplete="off"></label><label>Son mail<input name="mail" type="email" maxlength="120" autocomplete="off" autocapitalize="none"></label></div><p class="aide" style="margin:14px 0">Il reçoit un mail avec son calendrier. Dès qu\'il l\'a rempli, sa place est prête et tu es prévenue.</p><button class="go">Voir le mail</button><p class="err" id="err" role="alert" style="margin-top:12px"></p></form><div class="carte" id="ap" hidden></div><p class="fait" id="fait" role="status" hidden></p><div id="li"></div>';
  var f=$('#aj'),ap=$('#ap');
