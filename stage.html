@@ -58,13 +58,13 @@ main:has(.li,.el1){padding:10px 12px 0}main:has(.li,.el1) .tete{margin-bottom:4p
 .carte{padding:16px 14px}main{padding-top:14px}.tete{margin-bottom:12px;font-size:17px;gap:9px}.tete img{height:32px}h1{font-size:24px}.une h1{font-size:26px}}
 @media(max-width:700px){
 /* Chaque écran remplit le téléphone, quelle que soit sa hauteur */
-main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#v{flex:1;display:flex;flex-direction:column}
-.li{flex:1;display:flex;flex-direction:column}.li .carte,.carte.el1,.carte.une{flex:1 0 auto;display:flex;flex-direction:column}
-main:has(.li,.el1) h1{font-size:clamp(20px,6vw,27px)}main{padding-bottom:0!important}main:not(:has(.li,.el1)){padding-bottom:14px!important}.ong button{min-height:clamp(44px,6.4vh,56px)!important}
+main:not(:has(.el1)){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main:not(:has(.el1)) #v{flex:1;display:flex;flex-direction:column}
+.li{flex:1;display:flex;flex-direction:column}.li .carte,.carte.une{flex:1 0 auto;display:flex;flex-direction:column}
+main:has(.li) h1{font-size:clamp(20px,6vw,27px)}main:not(:has(.el1)){padding-bottom:0!important}main:not(:has(.li,.el1)){padding-bottom:14px!important}.ong button{min-height:clamp(44px,6.4vh,56px)!important}
 .li.p1 .e1{margin-bottom:12px}.li .e1 .ch{flex:1;align-content:space-evenly}.li .e1 label{font-size:clamp(14px,2vh,17px)}.li .e1 input,.li .e1 select{min-height:clamp(46px,7.6vh,66px);font-size:clamp(16px,2.2vh,19px)}.li .suiv{min-height:clamp(52px,7.4vh,64px)}
 .li .gd{padding:clamp(12px,2vh,20px) 0}.li .e2 .aide{font-size:clamp(14px,1.9vh,16px)}
-.li .cal,.el1 .cal.el{flex:1;display:flex;flex-direction:column}.cal>div.on{flex:1;display:flex!important;flex-direction:column}
-.li .cal .g,.li.p3 .cal .g{flex:1;grid-auto-rows:minmax(39px,1fr)}.el1 .cal.el .g{flex:1;grid-auto-rows:minmax(42px,1fr)}.cal .j,.cal .n{font-size:clamp(18px,2.5vh,22px)}.cal .n.t{font-size:15px}.cal .j,.el1 .cal.el .j{height:100%;max-height:62px;align-self:center}
+.li .cal{flex:1;display:flex;flex-direction:column}.li .cal>div.on{flex:1;display:flex!important;flex-direction:column}
+.li .cal .g,.li.p3 .cal .g{flex:1;grid-auto-rows:minmax(39px,1fr)}.li .cal .j,.li .cal .n{font-size:clamp(18px,2.5vh,22px)}.li .cal .n.t{font-size:15px}.li .cal .j{height:100%;max-height:62px;align-self:center}
 .carte.une{margin-bottom:0}.une .rep{margin-top:auto;padding-top:18px}.une:not(:has(button)):not(:has(dl)){justify-content:center;text-align:center}.une dl{font-size:clamp(16px,2.2vh,19px)}
 }
 </style></head><body><main>
@@ -170,6 +170,7 @@ function choisir(r){
  var C=r.choix.filter(function(c){return c.libres.length}),hors=false,T={},g=null,c,FER={};
  [[2,29],[4,1],[4,6],[4,8],[4,17],[6,14],[7,15],[10,1],[10,11],[11,25]].forEach(function(x){FER[Date.UTC(2027,x[0],x[1])]=1});
  V.onclick=null;
+ if(!C.length&&r.pre)return message('Les dates arrivent','Nous préparons les prochaines dates avec le lieu de stage. Vous pouvez vous inscrire dès maintenant : vous choisirez vos dates par mail.');
  if(!C.length){V.innerHTML='<div class="carte une"><h1>Vos dates arrivent</h1><p class="sous" style="margin:0">Nous préparons vos prochaines dates avec le lieu de stage. Vous les recevrez par mail, vous n\'avez rien à faire. Une question ? contact@forma-gard.com</p></div>';return}
  c=C[0];
  var jm=function(t){return('0'+(new Date(t).getUTCMonth()+1)).slice(-2)+('0'+new Date(t).getUTCDate()).slice(-2)},sem=function(t){return Math.floor((t-D0)/(7*J))};
@@ -209,7 +210,7 @@ function choisir(r){
    (C.length>1?'<div class="lx">'+C.map(function(x,i){return'<button type="button" data-l="'+i+'" aria-pressed="'+(x==c)+'"><b>'+esc(x.ville)+' ('+esc(x.dep)+')</b>'+esc(x.bailleur)+', '+(x.duree>1?'1 à '+x.duree+' semaines':'1 semaine')+'</button>'}).join('')+'</div>':'')+
    '<div class="carte el1"><h2 class="ord">'+(hors?'Proposez vos dates':'Choisissez vos dates')+'</h2><p class="aide ord">Touchez une semaine pour la prendre'+(c.duree>1?', puis la suivante si vous voulez plus long ('+c.duree+' semaines au maximum)':'')+'. <b>Retouchez un jour pour l\'enlever.</b>'+(hors?' Le lieu de stage vous dira si ces dates sont possibles.':'')+'</p><p class="leg"><span>'+(hors?'À demander':'Libre')+'</span><span class="v">Vos dates</span><span class="x">Pas possible</span></p><div class="cal el">'+cal()+'</div>'+
    '</div>'+
-   '<div class="bas"><div><p id="mes" aria-live="polite"></p><p class="err" id="err" role="alert" style="font-size:15px"></p></div><div class="fin"><button type="button" class="lien" id="zero">Recommencer</button><button class="go" id="ok">Demander ces dates</button></div></div>';
+   '<div class="bas"><div><p id="mes" aria-live="polite"></p><p class="err" id="err" role="alert" style="font-size:15px"></p></div><div class="fin"><button type="button" class="lien" id="zero">Recommencer</button><button class="go" id="ok">'+(r.pre?'Choisir ces dates':'Demander ces dates')+'</button></div></div>';
   var d1=D0+Math.min.apply(null,hors?debut0():c.libres)*7*J;moisSeul($('.cal'),Math.max(0,new Date(d1).getUTCMonth()-(+$('.cal>div').dataset.m)));maj()}
  function debut0(){return c.libres.concat(c.hors)}
  dessine();scrollTo(0,0);
@@ -221,7 +222,20 @@ function choisir(r){
   if(b.id=='ok'){var P=pris(),a=sem(P[0]),n=sem(P[P.length-1])-a+1,R=[],plein=false,w,k,t;
    for(w=0;w<n;w++){var x=jours(g,a+w);if(x.length&&x.every(function(t){return T[t]}))plein=true;for(k=0;k<5;k++){t=D0+(a+w)*7*J+k*J;if(jourOk(g,t)&&!T[t])R.push(w*5+k)}}
    if(!plein)return maj('Gardez au moins une semaine complète.');
-   occupe=b.disabled=true;b.textContent='Un instant…';appel({stage:'agir',d:q.get('d'),k:q.get('k'),a:'choisir',id:c.id,g:g.g,i:a,n:n,r:R.join(','),hors:hors?1:0}).then(function(n){demande(n,'')},function(x){$('#err').textContent=x.message;b.disabled=false;b.textContent='Demander ces dates'}).then(function(){occupe=false})}}}
+   if(r.pre)return inscrire({id:c.id,g:g.g,i:a,n:n,r:R.join(',')},texte(P),c,r);
+   occupe=b.disabled=true;b.textContent='Un instant…';appel({stage:'agir',d:q.get('d'),k:q.get('k'),a:'choisir',id:c.id,g:g.g,i:a,n:n,r:R.join(',')}).then(function(n){demande(n,'')},function(x){$('#err').textContent=x.message;b.disabled=false;b.textContent='Demander ces dates'}).then(function(){occupe=false})}}}
+
+/* ---------- Dates choisies au moment de s'inscrire : on les garde avec le mail, puis l'élève va au bon de commande ---------- */
+function inscrire(o,dates,c,r){
+ var es=q.get('inscription');if(es)o.t=es;o.stage='garder';
+ V.innerHTML='<form class="carte une" novalidate><h1>Vos dates de stage</h1><dl><dt>Dates</dt><dd>'+esc(dates)+'</dd><dt>Lieu</dt><dd>'+esc(c.ville)+' ('+esc(c.dep)+'), '+esc(c.bailleur)+'</dd></dl><label>Votre mail<input name="mail" type="email" maxlength="120" autocomplete="email" autocapitalize="none"></label><p class="aide" style="margin:10px 0 0">Gardez ce même mail pour vous inscrire : il relie vos dates à votre inscription.</p><p class="err" id="err" role="alert" style="margin-top:10px"></p><div class="rep"><button class="go">Continuer vers l\'inscription</button><button type="button" class="go non" id="chg">Changer mes dates</button></div></form>';
+ scrollTo(0,0);V.onclick=null;var f=V.querySelector('form'),b=f.querySelector('.go');$('#chg').onclick=function(){choisir(r)};
+ f.onsubmit=function(e){e.preventDefault();if(occupe)return;var m=f.mail.value.trim(),ko=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);f.mail.setAttribute('aria-invalid',ko);if(ko){$('#err').textContent='Vérifiez votre mail.';f.mail.focus();return}
+  $('#err').textContent='';o.mail=m;occupe=b.disabled=true;b.textContent='Un instant…';
+  envoie(o).then(function(x){if(x.essai)payer(es);else if(/^https:\/\//.test(x.suite))location.href=x.suite;else message('Vos dates sont notées','Les inscriptions ouvrent bientôt. Une question ? contact@forma-gard.com')},function(x){$('#err').textContent=x.message;b.disabled=false;b.textContent='Continuer vers l\'inscription'}).then(function(){occupe=false})}}
+function payer(t){
+ V.innerHTML='<div class="carte une"><h1>L\'inscription et le paiement</h1><p class="sous" style="margin:0">C\'est un essai. En vrai, l\'élève est ici sur le bon de commande et il paie.</p><p class="err" id="err" role="alert" style="margin-top:10px"></p><div class="rep"><button class="go" id="py">Faire comme si j\'avais payé</button></div></div>';scrollTo(0,0);
+ $('#py').onclick=function(){if(occupe)return;var b=this;occupe=b.disabled=true;b.textContent='Un instant…';envoie({stage:'essaipayer',t:t}).then(function(){message('Inscription terminée','Votre lieu de stage est prévenu. Vous recevrez un mail dès que vos dates sont confirmées.')},function(x){$('#err').textContent=x.message;b.disabled=false;b.textContent='Faire comme si j\'avais payé'}).then(function(){occupe=false})}}
 
 /* ---------- Une demande de stage : le lieu ou l'élève répond ---------- */
 function infos(r,d){return'<dl>'+(r.role=='lieu'?'<dt>Stagiaire</dt><dd>'+esc(r.prenom+' '+r.nom)+'</dd>':'')+'<dt>Dates</dt><dd>'+esc(d)+'</dd><dt>Durée</dt><dd>'+r.jours+' jours de stage</dd>'+(r.gardien?'<dt>Gardien</dt><dd>'+esc(r.gardien)+'</dd>':'')+'<dt>Lieu</dt><dd>'+esc(r.ville)+' ('+esc(r.cp)+'), '+esc(r.bailleur)+'</dd></dl>'}
@@ -263,6 +277,7 @@ function sandy(){
 
 if(q.get('l'))appel({stage:'lieu',l:q.get('l')}).then(function(r){lieu(r.lieu)},erreur);
 else if(q.get('d'))appel({stage:'demande',d:q.get('d'),k:q.get('k')||''}).then(function(r){demande(r,q.get('a')=='dates'?'dates':'')},erreur);
+else if(q.has('inscription'))appel(q.get('inscription')?{stage:'dates',t:q.get('inscription')}:{stage:'dates'}).then(function(r){r.pre=true;choisir(r)},erreur);
 else if(q.get('c'))sandy();
 else erreur(new Error('Ouvrez le lien reçu par mail. Une question ? contact@forma-gard.com'));
 })();
