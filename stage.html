@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Stage FORMA-GARD</title><link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:'DM Sans';font-weight:100 900;font-display:swap;src:url(/fonts/40fe3cf772.woff2) format('woff2')}
+:root{color-scheme:light;--m:#0E2442;--s:#C4B99A;--sf:#75603f;--c:#F7F5F0;--g:#4b5563}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:'DM Sans',Arial,sans-serif;color:var(--m);background:var(--c);font-size:16px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--s);outline-offset:3px}
+main{max-width:1200px;margin:auto;padding:30px 24px 80px}
+.tete{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-weight:700;font-size:20px}.tete img{height:44px}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px;text-wrap:balance}h2{font-size:22px;margin:0 0 6px}.sous{color:var(--g);margin:0 0 24px;max-width:65ch}
+.carte{background:#fff;border-radius:20px;padding:28px;box-shadow:0 24px 50px -34px rgba(14,36,66,.4);margin-bottom:22px}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}label{display:block;font-weight:600;font-size:15px}
+input,select{display:block;width:100%;margin-top:6px;border:1.5px solid #8b93a1;border-radius:10px;padding:12px;background:#fff;font-size:16px;min-height:48px}
+input[aria-invalid=true]{border-color:#a3202a}
+.lien{background:none;border:0;text-decoration:underline;padding:8px 0;font-weight:600}
+.aide{color:var(--g);margin:0 0 4px}.err{color:#a3202a;font-weight:600;margin:0}
+.pied{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.go{border:0;background:var(--m);color:#fff;border-radius:12px;padding:15px 24px;font-weight:700;min-height:50px}.go.non{background:#eef1f6;color:var(--m)}.go:disabled{opacity:.55;cursor:wait}
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 26px;margin-top:16px}
+.cal button{border:0;background:none;padding:0}.cal h3{margin:0 0 6px;font-size:16px;text-transform:capitalize}
+.g{display:grid;grid-template-columns:1.2fr repeat(7,1fr);grid-auto-rows:25px;row-gap:2px}
+.j,.n{display:flex;align-items:center;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums;min-width:0}.n.t{font-weight:700;font-size:12px}.r{color:#b3202c;font-weight:600}
+.j[aria-pressed=true]{background:var(--m);color:#fff;font-weight:600}.j.off{color:#5b6472;text-decoration:line-through}.j.pris,.j.pris[aria-pressed=true]{background:var(--s);color:var(--m);font-weight:600}
+.j.a{border-radius:12px 0 0 12px}.j.z{border-radius:0 12px 12px 0}.j.a.z{border-radius:12px}
+.sm{display:grid;place-items:center start;position:relative}.sm::before{content:"";width:15px;height:15px;border:1.5px solid #8b93a1;border-radius:4px;background:#fff}
+.sm[aria-pressed=true]::before{background:var(--m);border-color:var(--m)}.sm[aria-pressed=true]::after{content:"";position:absolute;left:4px;top:calc(50% - 3px);width:8px;height:4px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.cal button:disabled{cursor:not-allowed}
+.une{max-width:720px}dl{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;background:var(--c);border-radius:14px;padding:18px;margin:18px 0}dt{color:var(--sf);font-weight:700}dd{margin:0;font-weight:600}
+.rep{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tk{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:6px 12px;background:#eef1f6;margin:0 8px 8px 0}.chip.new{background:var(--s)}
+@media(max-width:860px){main{padding:20px 14px 60px}h1{font-size:26px}.carte{padding:18px}.ch,.tk{grid-template-columns:1fr}.cal{grid-template-columns:1fr 1fr;gap:20px 14px}.g{grid-auto-rows:29px}.go{width:100%}dl{grid-template-columns:86px 1fr}}
+</style></head><body><main>
+<div class="tete"><img src="images/forma-gard-icone-bleu-nuit.png" alt=""><span>FORMA-GARD</span></div>
+<div id="v" aria-live="polite"><p>Chargement…</p></div>
+</main>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbwuzIBHK0u_UmuTTldefkP2n1fj30zR4EIU4v3GQ8WuSLXV2WDfqbSSBY0GkPjvowivog/exec';
+var q=new URLSearchParams(location.search),V=document.getElementById('v'),J=864e5,D0=Date.UTC(2027,0,4),occupe=false;
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
+function appel(o){return fetch(API+'?'+new URLSearchParams(o)).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw new Error(r.erreur);return r},function(){throw new Error('La connexion n\'a pas marché. Réessayez dans un instant.')})}
+function message(t,p){V.innerHTML='<div class="carte une"><h1>'+esc(t)+'</h1><p class="sous" style="margin:0">'+p+'</p></div>';scrollTo(0,0)}
+function erreur(e){message('Ce lien ne s\'ouvre pas',esc(e.message))}
+var F=function(t,o){o.timeZone='UTC';return new Intl.DateTimeFormat('fr-FR',o).format(t)};
+
+/* ---------- Le lieu de stage remplit ses disponibilités ---------- */
+function lieu(L){
+ var S=[],choix={},off={},bl={},FER={};for(var i=0;i<52;i++)S.push(D0+i*7*J);
+ [[0,1],[2,29],[4,1],[4,6],[4,8],[4,17],[6,14],[7,15],[10,1],[10,11],[11,25]].forEach(function(x){FER[Date.UTC(2027,x[0],x[1])]=1});
+ var mj=function(t){var x=new Date(t);return('0'+(x.getUTCMonth()+1)).slice(-2)+('0'+x.getUTCDate()).slice(-2)};
+ S.forEach(function(s,i){choix[i]=L.semaines.charAt(i)=='1'});L.off.forEach(function(x){off[Date.UTC(2027,x.slice(0,2)-1,+x.slice(2))]=1});L.bloquees.forEach(function(i){bl[i]=1});
+ var opt=function(l,v,f){return l.map(function(x){return'<option value="'+x+'"'+(x==v?' selected':'')+'>'+f(x)+'</option>'}).join('')};
+ V.innerHTML='<h1>Vos places de stage pour 2027</h1><p class="sous">Remplissez cette page une seule fois. Vous pourrez revenir la corriger avec le même lien.</p><form id="f" novalidate><div class="carte"><div class="ch">'+
+  '<label>Ville du stage<input name="ville" maxlength="60" autocomplete="address-level2" value="'+esc(L.ville)+'"></label><label>Code postal<input name="cp" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="'+esc(L.cp)+'"></label><label>Bailleur ou entreprise<input name="bailleur" maxlength="80" autocomplete="organization" value="'+esc(L.bailleur)+'"></label><label>Votre mail<input name="mail" type="email" maxlength="120" autocomplete="email" value="'+esc(L.mail)+'"></label>'+
+  '<label>Durée d\'un stage<select name="duree">'+opt([2,3,4],L.duree,function(x){return x+' semaines'})+'</select></label><label>Stagiaires en même temps<select name="places">'+opt([1,2,3],L.places,String)+'</select></label></div></div>'+
+  '<div class="carte"><h2>Cochez vos semaines disponibles</h2><p class="aide">Touchez une semaine pour la cocher, puis touchez un jour pour l\'enlever.'+(L.bloquees.length?' En beige : déjà demandé par un stagiaire.':'')+'</p><button type="button" class="lien" id="tout">Cocher toute l\'année</button><div class="cal" id="cal"></div></div>'+
+  '<div class="pied"><button class="go">Enregistrer mes disponibilités</button><p class="err" id="err" role="alert"></p></div></form>';
+ function jours(i){return[0,1,2,3,4].map(function(k){return S[i]+k*J}).filter(function(t){return!FER[t]&&t<Date.UTC(2028,0,1)})}
+ var h='';for(var m=0;m<12;m++){var p=Date.UTC(2027,m,1),fin=Date.UTC(2027,m+1,1),dec=(new Date(p).getUTCDay()+6)%7;
+  h+='<div><h3>'+F(p,{month:'long'})+'</h3><div class="g"><span></span>'+['L','M','M','J','V','S','D'].map(function(x,k){return'<span class="n t'+(k>4?' r':'')+'">'+x+'</span>'}).join('');
+  for(var t=p;t<fin;t+=J){var n=new Date(t).getUTCDate(),k=(new Date(t).getUTCDay()+6)%7,lu=t-k*J,i=S.indexOf(lu),b=bl[i],lig=Math.floor((n-1+dec)/7)+2,pos='grid-area:'+lig+'/'+(k+2);
+   if(i>=0&&k<5&&(n==1||k==0)&&jours(i).some(function(x){return x>=p&&x<fin}))h+='<button type="button" class="sm" style="grid-area:'+lig+'/1" data-i="'+i+'" aria-label="Semaine du '+F(lu,{day:'numeric',month:'long'})+(b?', déjà demandée':'')+'"'+(b?' disabled':'')+'></button>';
+   if(k>4||FER[t]||i<0)h+='<span class="n r" style="'+pos+'">'+n+'</span>';
+   else h+='<button type="button" class="j'+(b&&!off[t]?' pris':'')+(k==0||n==1?' a':'')+(k==4||t+J==fin?' z':'')+'" style="'+pos+'" data-w="'+i+'" data-t="'+t+'" aria-label="'+F(t,{weekday:'long',day:'numeric',month:'long'})+'"'+(b?' disabled':'')+'>'+n+'</button>'}
+  h+='</div></div>'}
+ $('#cal').innerHTML=h;
+ function vide(i){jours(i).forEach(function(t){delete off[t]})}
+ function bascule(l){l=l.filter(function(i){return!bl[i]});var t=l.every(function(i){return choix[i]});l.forEach(function(i){choix[i]=!t;if(t)vide(i)});maj()}
+ function maj(){document.querySelectorAll('.sm').forEach(function(b){b.setAttribute('aria-pressed',!!choix[b.dataset.i])});document.querySelectorAll('.j').forEach(function(b){var c=choix[b.dataset.w],o=off[b.dataset.t];b.setAttribute('aria-pressed',!!(c&&!o));b.classList.toggle('off',!!(c&&o))})}
+ maj();
+ $('#cal').onclick=function(e){var b=e.target.closest('button'),x;if(!b)return;x=b.dataset;if(x.i)return bascule([+x.i]);var i=+x.w;
+  if(!choix[i])choix[i]=true;else{if(off[x.t])delete off[x.t];else off[x.t]=1;if(jours(i).every(function(t){return off[t]})){choix[i]=false;vide(i)}}maj()};
+ $('#tout').onclick=function(){bascule(S.map(function(s,i){return i}))};
+ var f=$('#f');f.onsubmit=function(e){e.preventDefault();if(occupe)return;var bad=null,d={},er=$('#err');
+  ['ville','cp','bailleur','mail'].forEach(function(n){d[n]=f[n].value.trim();var ok=n=='cp'?/^\d{5}$/.test(d[n]):n=='mail'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[n]):d[n];f[n].setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=f[n]});
+  if(bad){er.textContent='Il manque une information, entourée en rouge.';bad.focus();return}
+  d.duree=+f.duree.value;d.places=+f.places.value;d.semaines=S.map(function(s,i){return choix[i]?'1':'0'}).join('');d.off=Object.keys(off).filter(function(t){return off[t]}).map(function(t){return mj(+t)});
+  var b=f.querySelector('.go');occupe=b.disabled=true;er.textContent='';b.textContent='Enregistrement…';
+  appel({stage:'enregistrer',l:q.get('l'),d:JSON.stringify(d)}).then(function(){message('C\'est enregistré, merci','Vos places de stage sont enregistrées. Quand un élève demande une place, vous recevez un mail pour confirmer. Pour changer vos dates, rouvrez le même lien.')},function(x){er.textContent=x.message;b.disabled=false;b.textContent='Enregistrer mes disponibilités'}).then(function(){occupe=false})}}
+
+/* ---------- Une demande de stage : le lieu ou l'élève répond ---------- */
+function infos(r,d){return'<dl>'+(r.role=='lieu'?'<dt>Stagiaire</dt><dd>'+esc(r.prenom+' '+r.nom)+'</dd>':'')+'<dt>Dates</dt><dd>'+esc(d)+'</dd><dt>Lieu</dt><dd>'+esc(r.ville)+' ('+esc(r.cp)+'), '+esc(r.bailleur)+'</dd></dl>'}
+function demande(r,vue){
+ var c=function(t,p,b){return'<div class="carte une"><h1>'+t+'</h1><p class="sous" style="margin:0">'+p+'</p>'+b+'<p class="err" id="err" role="alert" style="margin-top:12px"></p></div>'},bt=function(a,t,n){return'<button class="go'+(n?' non':'')+'" data-a="'+a+'">'+t+'</button>'},h;
+ if(r.role=='lieu'){
+  if(vue=='dates'&&(r.etat=='attente'||r.etat=='confirme'))h=c(r.etat=='confirme'?'Déplacer ce stage':'Proposer d\'autres dates','Congés, formation, absence : pas de souci. Voici vos autres dates libres.',infos(r,r.dates)+(r.autres.length?'<label>Nouvelles dates<select id="nd">'+r.autres.map(function(x){return'<option value="'+x.i+'">'+esc(x.texte)+'</option>'}).join('')+'</select></label>':'<p><b>Vous n\'avez pas d\'autres dates libres dans vos disponibilités.</b></p>')+'<div class="rep">'+(r.autres.length?bt('proposer','Proposer ces dates'):'')+bt('aucune','Aucune date possible',1)+bt('retour','Revenir',1)+'</div>');
+  else if(r.etat=='attente')h=c('Une demande de stage','Un gardien sera-t-il présent pour accueillir cet élève ?',infos(r,r.dates)+'<div class="rep">'+bt('ok','Oui, je confirme')+bt('dates','Non, pas à ces dates',1)+'</div>');
+  else if(r.etat=='propose')h=c('Vos nouvelles dates sont envoyées','L\'élève doit maintenant accepter. Vous recevrez sa réponse par mail.',infos(r,r.proposees));
+  else if(r.etat=='confirme')h=c('Le stage est confirmé','Vous avez reçu un mail pour l\'ajouter à votre planning. La convention de stage vous sera envoyée pour signature.',infos(r,r.dates)+'<div class="rep">'+bt('dates','Déplacer ce stage',1)+'</div>');
+  else h=c('C\'est noté','L\'élève va choisir une autre place. Vous n\'avez rien d\'autre à faire.','')}
+ else{
+  if(r.etat=='attente')h=c('Votre demande est envoyée','Le lieu de stage vérifie qu\'un gardien est disponible. Réponse par mail sous 7 jours : attendez-la avant de vous organiser.',infos(r,r.dates));
+  else if(r.etat=='propose')h=c('D\'autres dates pour votre stage','Le gardien n\'est pas disponible du '+esc(r.dates.replace(/ 2027.*/,''))+'. Le lieu de stage vous propose :',infos(r,r.proposees)+'<div class="rep">'+bt('accepter','J\'accepte ces dates')+bt('refuser','Je choisis une autre place',1)+'</div>');
+  else if(r.etat=='confirme')h=c('Votre stage est confirmé','Prochaine étape : signer la convention de stage. Le stage ne peut pas commencer sans elle.',infos(r,r.dates));
+  else h='<h1>Choisissez votre place de stage</h1><p class="sous">Choisissez la ville et vos dates. Le lieu de stage confirme ensuite sous 7 jours.</p><p class="err" id="err" role="alert"></p>'+(r.tickets.filter(function(t){return t.dates.length}).map(function(t){return'<article class="carte tk"><div><span class="chip new">'+t.dates.length+(t.dates.length>1?' dates possibles':' date possible')+'</span><span class="chip">'+esc(t.bailleur)+'</span><h2>'+esc(t.ville)+' ('+esc(t.dep)+')</h2><p class="aide">'+t.duree+' semaines, avec un gardien en poste.</p></div><div><label>Vos dates en 2027<select>'+t.dates.map(function(x){return'<option value="'+x.i+'">'+esc(x.texte)+'</option>'}).join('')+'</select></label><button class="go" style="width:100%;margin-top:12px" data-a="choisir" data-id="'+esc(t.id)+'">Je demande cette place</button></div></article>'}).join('')||'<div class="carte une"><p style="margin:0">Aucune place libre pour le moment. Gardez ce lien : les nouvelles places s\'affichent ici. Vous pouvez aussi nous écrire à contact@forma-gard.com.</p></div>')}
+ V.innerHTML=h;scrollTo(0,0);
+ V.onclick=function(e){var b=e.target.closest('[data-a]');if(!b||occupe)return;var a=b.dataset.a;if(a=='dates')return demande(r,'dates');if(a=='retour')return demande(r,'');
+  var o={stage:'agir',d:q.get('d'),k:q.get('k'),a:a};if(a=='proposer')o.i=$('#nd').value;if(a=='choisir'){o.id=b.dataset.id;o.i=b.parentNode.querySelector('select').value}
+  var t=b.textContent;occupe=b.disabled=true;b.textContent='Un instant…';appel(o).then(function(n){demande(n,'')},function(x){$('#err').textContent=x.message;b.disabled=false;b.textContent=t}).then(function(){occupe=false})}}
+
+if(q.get('l'))appel({stage:'lieu',l:q.get('l')}).then(function(r){lieu(r.lieu)},erreur);
+else if(q.get('d'))appel({stage:'demande',d:q.get('d'),k:q.get('k')||''}).then(function(r){demande(r,q.get('a')=='dates'?'dates':'')},erreur);
+else erreur(new Error('Ouvrez le lien reçu par mail. Une question ? contact@forma-gard.com'));
+})();
+</script></body></html>

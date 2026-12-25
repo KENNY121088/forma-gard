@@ -4,3 +4,4 @@ Disallow: /archives/
 Disallow: /accueil-0pzt549izz.html
 Disallow: /saisons/
 Disallow: /signer.html
+Disallow: /stage.html
