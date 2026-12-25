@@ -37,6 +37,15 @@ input[aria-invalid=true]{border-color:#a3202a}
 .lx{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:22px}.lx button{border:2px solid transparent;background:#fff;border-radius:16px;padding:18px 20px;text-align:left;box-shadow:0 24px 50px -34px rgba(14,36,66,.4)}.lx button[aria-pressed=true]{border-color:var(--m)}.lx b{display:block;font-size:19px}
 .bas{position:sticky;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -14px 34px -22px rgba(14,36,66,.55);padding:16px 28px;display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}.bas .fin{display:flex;gap:18px;align-items:center}.bas p{margin:0;font-weight:700;font-size:18px}
 @media(max-width:860px){.cal.el .g{grid-auto-rows:32px}.bas{padding:12px 14px;margin:0 -14px}.bas p{font-size:16px}.bas .fin{width:100%}.bas .fin .go{flex:1}main{padding:20px 14px 60px}h1{font-size:26px}.carte{padding:18px}.ch,.tk{grid-template-columns:1fr}.cal{grid-template-columns:1fr 1fr;gap:20px 14px}.g{grid-auto-rows:29px}.go{width:100%}dl{grid-template-columns:86px 1fr}}
+.tel,.hm{display:none!important}.j.a2{border-radius:12px 0 0 12px}.j.z2{border-radius:0 12px 12px 0}.j.a.z2,.j.a2.z,.j.a2.z2{border-radius:12px}
+@media(max-width:700px){.ord{display:none!important}.tel{display:block!important}.n.hm,.j.hm{display:flex!important}.sm.hm{display:grid!important}
+.nav.tel{display:flex!important;align-items:center;justify-content:space-between;margin:0 0 8px}.nav h2{margin:0;font-size:22px}.nav button{border:0;padding:0;width:52px;height:52px;border-radius:16px;background:var(--c);display:grid;place-items:center}.nav button:disabled{opacity:.3}.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cal,.cal.el{display:block;margin:0}.cal>div{display:none}.cal>div.on{display:block}.cal h3{display:none}
+.cal .g,.cal.el .g{grid-template-columns:30px repeat(7,1fr);grid-auto-rows:50px;row-gap:6px}.cal.el .g{grid-template-columns:repeat(7,1fr)}.cal .g{grid-template-rows:30px}.cal .j,.cal .n{font-size:18px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.cal .n.t{font-size:14px}
+.sm::before{width:20px;height:20px;border-radius:6px}.sm[aria-pressed=true]::after{left:5px;top:calc(50% - 4px);width:11px;height:6px}
+.j.a,.j.a.z2{border-radius:14px 0 0 14px}.j.z,.j.a2.z{border-radius:0 14px 14px 0}.j.a2,.j.z2,.j.a2.z2{border-radius:0}.j.a.z{border-radius:14px}
+.bas .go{padding:15px 10px}.cal.el .n.t.r{color:#b3202c}.vm{margin:10px 0 0;font-weight:600}.guide{margin:0 0 14px;color:var(--g);font-size:15px}.el1{display:flex;flex-direction:column;align-items:flex-start}.el1>*{width:100%}.el1 .leg{order:1;gap:6px 16px;font-size:14px}.el1>.lien{order:2;margin-top:6px!important;text-align:left}
+.carte{padding:16px 14px}main{padding-top:14px}.tete{margin-bottom:12px;font-size:17px;gap:9px}.tete img{height:32px}h1{font-size:24px}.une h1{font-size:26px}}
 </style></head><body><main>
 <div class="tete"><img src="images/forma-gard-icone-bleu-nuit.png" alt=""><span>FORMA-GARD</span></div>
 <div id="v" aria-live="polite"><p>Chargement…</p></div>
@@ -50,6 +59,17 @@ function appel(o){return fetch(API+'?'+new URLSearchParams(o)).then(function(r){
 function message(t,p){V.innerHTML='<div class="carte une"><h1>'+esc(t)+'</h1><p class="sous" style="margin:0">'+p+'</p></div>';scrollTo(0,0)}
 function erreur(e){message('Ce lien ne s\'ouvre pas',esc(e.message))}
 var F=function(t,o){o.timeZone='UTC';return new Intl.DateTimeFormat('fr-FR',o).format(t)};
+
+/* Sur téléphone : un seul mois à la fois, avec des flèches ou en glissant le doigt. */
+function moisSeul(cal,n){
+ var L=cal.children,x0=null,y0,N=document.createElement('div');N.className='nav tel';
+ N.innerHTML='<button type="button" aria-label="Mois précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 aria-live="polite"></h2><button type="button" aria-label="Mois suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
+ cal.before(N);var B=N.querySelectorAll('button');
+ function voir(i){if(i<0||i>=L.length)return;L[n].classList.remove('on');n=i;L[n].classList.add('on');var t=L[n].querySelector('h3').textContent;N.querySelector('h2').textContent=t.charAt(0).toUpperCase()+t.slice(1)+' 2027';B[0].disabled=n==0;B[1].disabled=n==L.length-1}
+ B[0].onclick=function(e){e.stopPropagation();voir(n-1)};B[1].onclick=function(e){e.stopPropagation();voir(n+1)};
+ cal.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ cal.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(N.offsetHeight&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))voir(n+(dx<0?1:-1))},{passive:true});
+ voir(n)}
 
 /* ---------- Le lieu de stage remplit ses disponibilités ---------- */
 function lieu(L){
@@ -65,13 +85,13 @@ function lieu(L){
   '<div class="pied"><button class="go">Enregistrer mes disponibilités</button><p class="err" id="err" role="alert"></p></div></form>';
  function jours(i){return[0,1,2,3,4].map(function(k){return S[i]+k*J}).filter(function(t){return!FER[t]&&t<Date.UTC(2028,0,1)})}
  var h='';for(var m=0;m<12;m++){var p=Date.UTC(2027,m,1),fin=Date.UTC(2027,m+1,1),dec=(new Date(p).getUTCDay()+6)%7;
-  h+='<div><h3>'+F(p,{month:'long'})+'</h3><div class="g"><span></span>'+['L','M','M','J','V','S','D'].map(function(x,k){return'<span class="n t'+(k>4?' r':'')+'">'+x+'</span>'}).join('');
-  for(var t=p;t<fin;t+=J){var n=new Date(t).getUTCDate(),k=(new Date(t).getUTCDay()+6)%7,lu=t-k*J,i=S.indexOf(lu),b=bl[i],lig=Math.floor((n-1+dec)/7)+2,pos='grid-area:'+lig+'/'+(k+2);
-   if(i>=0&&k<5&&(n==1||k==0)&&jours(i).some(function(x){return x>=p&&x<fin}))h+='<button type="button" class="sm" style="grid-area:'+lig+'/1" data-i="'+i+'" aria-label="Semaine du '+F(lu,{day:'numeric',month:'long'})+(b?', déjà demandée':'')+'"'+(b?' disabled':'')+'></button>';
-   if(k>4||FER[t]||i<0)h+='<span class="n r" style="'+pos+'">'+n+'</span>';
-   else h+='<button type="button" class="j'+(b&&!off[t]?' pris':'')+(k==0||n==1?' a':'')+(k==4||t+J==fin?' z':'')+'" style="'+pos+'" data-w="'+i+'" data-t="'+t+'" aria-label="'+F(t,{weekday:'long',day:'numeric',month:'long'})+'"'+(b?' disabled':'')+'>'+n+'</button>'}
+  h+='<div data-m="'+m+'"><h3>'+F(p,{month:'long'})+'</h3><div class="g"><span></span>'+['L','M','M','J','V','S','D'].map(function(x,k){return'<span class="n t'+(k>4?' r':'')+'">'+x+'</span>'}).join('');
+  for(var t=p-dec*J;t<fin||(new Date(t).getUTCDay()+6)%7;t+=J){var n=new Date(t).getUTCDate(),k=(new Date(t).getUTCDay()+6)%7,lu=t-k*J,i=S.indexOf(lu),b=bl[i],lig=Math.floor((t-p+dec*J)/(7*J))+2,hm=t<p||t>=fin?' hm':'',pos='grid-area:'+lig+'/'+(k+2);
+   if(i>=0&&k==0&&jours(i).length)h+='<button type="button" class="sm'+(jours(i).some(function(x){return x>=p&&x<fin})?'':' hm')+'" style="grid-area:'+lig+'/1" data-i="'+i+'" aria-label="Semaine du '+F(lu,{day:'numeric',month:'long'})+(b?', déjà demandée':'')+'"'+(b?' disabled':'')+'></button>';
+   if(k>4||FER[t]||i<0)h+='<span class="n r'+hm+'" style="'+pos+'">'+n+'</span>';
+   else h+='<button type="button" class="j'+(b&&!off[t]?' pris':'')+(k==0?' a':n==1?' a2':'')+(k==4?' z':t+J==fin?' z2':'')+hm+'" style="'+pos+'" data-w="'+i+'" data-t="'+t+'" aria-label="'+F(t,{weekday:'long',day:'numeric',month:'long'})+'"'+(b?' disabled':'')+'>'+n+'</button>'}
   h+='</div></div>'}
- $('#cal').innerHTML=h;
+ $('#cal').innerHTML=h;moisSeul($('#cal'),0);
  function vide(i){jours(i).forEach(function(t){delete off[t]})}
  function bascule(l){l=l.filter(function(i){return!bl[i]});var t=l.every(function(i){return choix[i]});l.forEach(function(i){choix[i]=!t;if(t)vide(i)});maj()}
  function maj(){document.querySelectorAll('.sm').forEach(function(b){b.setAttribute('aria-pressed',!!choix[b.dataset.i])});document.querySelectorAll('.j').forEach(function(b){var c=choix[b.dataset.w],o=off[b.dataset.t];b.setAttribute('aria-pressed',!!(c&&!o));b.classList.toggle('off',!!(c&&o))})}
@@ -103,12 +123,12 @@ function choisir(r){
   return'Du '+n(a)+(new Date(a).getUTCMonth()==new Date(b).getUTCMonth()?'':' '+F(a,{month:'long'}))+' au '+n(b)+' '+F(b,{month:'long'})+' 2027'+(x.length?x.length>3?' (sauf '+x.length+' jours)':' (sauf '+x.join(', ')+')':'')+', '+P.length+(P.length>1?' jours':' jour')}
  function cal(){var h='',dm=Math.max(0,new Date(Math.max(r.depuis,Date.UTC(2027,0,1))).getUTCMonth());
   for(var m=dm;m<12;m++){var p=Date.UTC(2027,m,1),fin=Date.UTC(2027,m+1,1),dec=(new Date(p).getUTCDay()+6)%7;
-   h+='<div><h3>'+F(p,{month:'long'})+'</h3><div class="g">'+['L','M','M','J','V','S','D'].map(function(x,k){return'<span class="n t'+(k>4?' r':'')+'">'+x+'</span>'}).join('');
-   for(var t=p;t<fin;t+=J){var n=new Date(t).getUTCDate(),k=(new Date(t).getUTCDay()+6)%7,w=sem(t),pos='grid-area:'+(Math.floor((n-1+dec)/7)+2)+'/'+(k+1);
-    if(k>4||FER[t])h+='<span class="n r" style="'+pos+'">'+n+'</span>';
-    else if(!ouvert(w)||!bon(t))h+='<span class="n'+(ouvert(w)?' off':'')+'" style="'+pos+'">'+n+'</span>';
-    else h+='<button type="button" class="j lib'+(k==0||n==1?' a':'')+(k==4||t+J==fin?' z':'')+'" style="'+pos+'" data-t="'+t+'" aria-pressed="false" aria-label="'+F(t,{weekday:'long',day:'numeric',month:'long'})+'">'+n+'</button>'}
-   h+='</div></div>'}
+   h+='<div data-m="'+m+'"><h3>'+F(p,{month:'long'})+'</h3><div class="g">'+['L','M','M','J','V','S','D'].map(function(x,k){return'<span class="n t'+(k>4?' r':'')+'">'+x+'</span>'}).join('');
+   for(var t=p-dec*J;t<fin||(new Date(t).getUTCDay()+6)%7;t+=J){var n=new Date(t).getUTCDate(),k=(new Date(t).getUTCDay()+6)%7,w=sem(t),hm=t<p||t>=fin?' hm':'',pos='grid-area:'+(Math.floor((t-p+dec*J)/(7*J))+2)+'/'+(k+1);
+    if(k>4||FER[t])h+='<span class="n r'+hm+'" style="'+pos+'">'+n+'</span>';
+    else if(!ouvert(w)||!bon(t))h+='<span class="n'+(ouvert(w)?' off':'')+hm+'" style="'+pos+'">'+n+'</span>';
+    else h+='<button type="button" class="j lib'+(k==0?' a':n==1?' a2':'')+(k==4?' z':t+J==fin?' z2':'')+hm+'" style="'+pos+'" data-t="'+t+'" aria-pressed="false" aria-label="'+F(t,{weekday:'long',day:'numeric',month:'long'})+'">'+n+'</button>'}
+   for(var y=p,li=false;y<fin;y+=J)if(new Date(y).getUTCDay()%6&&ouvert(sem(y)))li=true;h+='</div>'+(li?'':'<p class="tel vm">Pas de date libre ce mois-ci.</p>')+'</div>'}
   return h}
  function maj(e){var P=pris(),a=P.length?sem(P[0]):-9,z=P.length?sem(P[P.length-1]):-9;
   V.querySelectorAll('.j').forEach(function(b){var t=+b.dataset.t,w=sem(t);b.setAttribute('aria-pressed',!!T[t]);b.classList.toggle('ote',!T[t]&&w>=a&&w<=z)});
@@ -120,12 +140,13 @@ function choisir(r){
   else T={};
   jours(w).forEach(function(x){T[x]=1});maj()}
  function dessine(){T={};
-  V.innerHTML='<h1>'+(C.length>1?'Choisissez votre stage et vos dates':'Votre stage à '+esc(c.ville)+' ('+esc(c.dep)+')')+'</h1><p class="sous">'+(C.length>1?'Touchez un stage, puis vos dates.':esc(c.bailleur)+', avec un gardien en poste.')+' Le lieu de stage confirme ensuite sous 7 jours.</p>'+
+  V.innerHTML='<h1>'+(C.length>1?'Choisissez votre stage et vos dates':'Votre stage à '+esc(c.ville)+' ('+esc(c.dep)+')')+'</h1><p class="sous ord">'+(C.length>1?'Touchez un stage, puis vos dates.':esc(c.bailleur)+', avec un gardien en poste.')+' Le lieu de stage confirme ensuite sous 7 jours.</p><p class="tel guide">Touchez une semaine pour la prendre. Retouchez un jour pour l\'enlever.'+(hors?' Le lieu de stage vous dira si ces dates sont possibles.':'')+'</p>'+
    (C.length>1?'<div class="lx">'+C.map(function(x,i){return'<button type="button" data-l="'+i+'" aria-pressed="'+(x==c)+'"><b>'+esc(x.ville)+' ('+esc(x.dep)+')</b>'+esc(x.bailleur)+', '+(x.duree>1?'1 à '+x.duree+' semaines':'1 semaine')+'</button>'}).join('')+'</div>':'')+
-   '<div class="carte"><h2>'+(hors?'Proposez vos dates':'Choisissez vos dates')+'</h2><p class="aide">Touchez une semaine pour la prendre'+(c.duree>1?', puis la suivante si vous voulez plus long ('+c.duree+' semaines au maximum)':'')+'. <b>Retouchez un jour pour l\'enlever.</b>'+(hors?' Le lieu de stage vous dira si ces dates sont possibles.':'')+'</p><p class="leg"><span>'+(hors?'À demander':'Libre')+'</span><span class="v">Vos dates</span><span class="x">Pas possible</span></p><div class="cal el">'+cal()+'</div>'+
+   '<div class="carte el1"><h2 class="ord">'+(hors?'Proposez vos dates':'Choisissez vos dates')+'</h2><p class="aide ord">Touchez une semaine pour la prendre'+(c.duree>1?', puis la suivante si vous voulez plus long ('+c.duree+' semaines au maximum)':'')+'. <b>Retouchez un jour pour l\'enlever.</b>'+(hors?' Le lieu de stage vous dira si ces dates sont possibles.':'')+'</p><p class="leg"><span>'+(hors?'À demander':'Libre')+'</span><span class="v">Vos dates</span><span class="x">Pas possible</span></p><div class="cal el">'+cal()+'</div>'+
    (c.hors.length||hors?'<button type="button" class="lien" id="hors" style="margin-top:18px">'+(hors?'Revenir aux dates libres':'Aucune de ces dates ne me convient')+'</button>':'')+'</div>'+
    '<div class="bas"><div><p id="mes" aria-live="polite"></p><p class="err" id="err" role="alert" style="font-size:15px"></p></div><div class="fin"><button type="button" class="lien" id="zero">Recommencer</button><button class="go" id="ok">Demander ces dates</button></div></div>';
-  maj()}
+  var d1=D0+Math.min.apply(null,hors?debut0():c.libres)*7*J;moisSeul($('.cal'),Math.max(0,new Date(d1).getUTCMonth()-(+$('.cal>div').dataset.m)));maj()}
+ function debut0(){return c.libres.concat(c.hors)}
  dessine();scrollTo(0,0);
  V.onclick=function(e){var b=e.target.closest('button');if(!b||occupe)return;
   if(b.dataset.l){c=C[+b.dataset.l];hors=false;return dessine()}
