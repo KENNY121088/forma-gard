@@ -32,11 +32,11 @@ input[aria-invalid=true]{border-color:#a3202a}
 .tk{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:6px 12px;background:#eef1f6;margin:0 8px 8px 0}.chip.new{background:var(--s)}
 
 .cal.el .g{grid-template-columns:repeat(7,1fr);grid-auto-rows:28px;row-gap:4px}.cal.el .n{color:#6b7280}.cal.el .n.t{color:var(--m)}.cal.el .r{color:#b3202c}
-.j.lib{background:#e6dcc3;font-weight:600}.cal .j.lib[aria-pressed=true]{background:var(--m);color:#fff}.n.off{text-decoration:line-through}
+.j.lib{background:#e6dcc3;font-weight:600}.cal .j.lib[aria-pressed=true]{background:var(--m);color:#fff}.n.off{text-decoration:line-through}.cal .j.ote{background:#fff;box-shadow:inset 0 0 0 1.5px #8b93a1;border-radius:8px;text-decoration:line-through;color:#4b5563}
 .leg{display:flex;gap:8px 22px;flex-wrap:wrap;margin:14px 0 0;font-size:15px}.leg span::before{content:"";display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:8px;vertical-align:-4px;background:#e6dcc3}.leg .v::before{background:var(--m)}.leg .x::before{background:#fff;box-shadow:inset 0 0 0 1.5px #8b93a1}
 .lx{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:22px}.lx button{border:2px solid transparent;background:#fff;border-radius:16px;padding:18px 20px;text-align:left;box-shadow:0 24px 50px -34px rgba(14,36,66,.4)}.lx button[aria-pressed=true]{border-color:var(--m)}.lx b{display:block;font-size:19px}
-.bas{position:sticky;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -14px 34px -22px rgba(14,36,66,.55);padding:16px 28px;display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}.bas p{margin:0;font-weight:700;font-size:18px}
-@media(max-width:860px){.cal.el .g{grid-auto-rows:32px}.bas{padding:12px 14px;margin:0 -14px}.bas p{font-size:16px}main{padding:20px 14px 60px}h1{font-size:26px}.carte{padding:18px}.ch,.tk{grid-template-columns:1fr}.cal{grid-template-columns:1fr 1fr;gap:20px 14px}.g{grid-auto-rows:29px}.go{width:100%}dl{grid-template-columns:86px 1fr}}
+.bas{position:sticky;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -14px 34px -22px rgba(14,36,66,.55);padding:16px 28px;display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}.bas .fin{display:flex;gap:18px;align-items:center}.bas p{margin:0;font-weight:700;font-size:18px}
+@media(max-width:860px){.cal.el .g{grid-auto-rows:32px}.bas{padding:12px 14px;margin:0 -14px}.bas p{font-size:16px}.bas .fin{width:100%}.bas .fin .go{flex:1}main{padding:20px 14px 60px}h1{font-size:26px}.carte{padding:18px}.ch,.tk{grid-template-columns:1fr}.cal{grid-template-columns:1fr 1fr;gap:20px 14px}.g{grid-auto-rows:29px}.go{width:100%}dl{grid-template-columns:86px 1fr}}
 </style></head><body><main>
 <div class="tete"><img src="images/forma-gard-icone-bleu-nuit.png" alt=""><span>FORMA-GARD</span></div>
 <div id="v" aria-live="polite"><p>Chargement…</p></div>
@@ -60,7 +60,7 @@ function lieu(L){
  var opt=function(l,v,f){return l.map(function(x){return'<option value="'+x+'"'+(x==v?' selected':'')+'>'+f(x)+'</option>'}).join('')};
  V.innerHTML='<h1>Vos places de stage pour 2027</h1><p class="sous">Remplissez cette page une seule fois. Vous pourrez revenir la corriger avec le même lien.</p><form id="f" novalidate><div class="carte"><div class="ch">'+
   '<label>Ville du stage<input name="ville" maxlength="60" autocomplete="address-level2" value="'+esc(L.ville)+'"></label><label>Code postal<input name="cp" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="'+esc(L.cp)+'"></label><label>Bailleur ou entreprise<input name="bailleur" maxlength="80" autocomplete="organization" value="'+esc(L.bailleur)+'"></label><label>Votre mail<input name="mail" type="email" maxlength="120" autocomplete="email" value="'+esc(L.mail)+'"></label>'+
-  '<label>Durée d\'un stage<select name="duree">'+opt([2,3,4],L.duree,function(x){return x+' semaines'})+'</select></label><label>Stagiaires en même temps<select name="places">'+opt([1,2,3],L.places,String)+'</select></label></div></div>'+
+  '<label>Durée maximum d\'un stage<select name="duree">'+opt([1,2,3,4],L.duree,function(x){return x+(x>1?' semaines':' semaine')})+'</select></label><label>Stagiaires en même temps<select name="places">'+opt([1,2,3],L.places,String)+'</select></label></div></div>'+
   '<div class="carte"><h2>Cochez vos semaines disponibles</h2><p class="aide">Touchez une semaine pour la cocher, puis touchez un jour pour l\'enlever.'+(L.bloquees.length?' En beige : déjà demandé par un stagiaire.':'')+'</p><button type="button" class="lien" id="tout">Cocher toute l\'année</button><div class="cal" id="cal"></div></div>'+
   '<div class="pied"><button class="go">Enregistrer mes disponibilités</button><p class="err" id="err" role="alert"></p></div></form>';
  function jours(i){return[0,1,2,3,4].map(function(k){return S[i]+k*J}).filter(function(t){return!FER[t]&&t<Date.UTC(2028,0,1)})}
@@ -86,42 +86,59 @@ function lieu(L){
   var b=f.querySelector('.go');occupe=b.disabled=true;er.textContent='';b.textContent='Enregistrement…';
   appel({stage:'enregistrer',l:q.get('l'),d:JSON.stringify(d)}).then(function(){message('C\'est enregistré, merci','Vos places de stage sont enregistrées. Quand un élève demande une place, vous recevez un mail pour confirmer. Pour changer vos dates, rouvrez le même lien.')},function(x){er.textContent=x.message;b.disabled=false;b.textContent='Enregistrer mes disponibilités'}).then(function(){occupe=false})}}
 
-/* ---------- L'élève choisit ses dates sur le calendrier ---------- */
+/* ---------- L'élève choisit ses dates sur le calendrier : une semaine d'un geste, puis il enlève les jours qu'il veut ---------- */
 function choisir(r){
- var L=r.choix,C=L.filter(function(c){return c.debuts.length}),hors=false,sel=null,c,FER={};
+ var C=r.choix.filter(function(c){return c.libres.length}),hors=false,T={},c,FER={};
  [[2,29],[4,1],[4,6],[4,8],[4,17],[6,14],[7,15],[10,1],[10,11],[11,25]].forEach(function(x){FER[Date.UTC(2027,x[0],x[1])]=1});
  V.onclick=null;
  if(!C.length){V.innerHTML='<div class="carte une"><h1>Vos dates arrivent</h1><p class="sous" style="margin:0">Nous préparons vos prochaines dates avec le lieu de stage. Vous les recevrez par mail, vous n\'avez rien à faire. Une question ? contact@forma-gard.com</p></div>';return}
  c=C[0];
- var jm=function(t){return('0'+(new Date(t).getUTCMonth()+1)).slice(-2)+('0'+new Date(t).getUTCDate()).slice(-2)};
- function debuts(){return hors?c.debuts.concat(c.hors):c.debuts}
- function depart(w){var d=debuts();if(d.indexOf(w)>=0)return w;for(var k=1;k<c.duree;k++)if(d.indexOf(w-k)>=0)return w-k;return-1}
- function texte(i){var a=D0+i*7*J,b=D0+(i+c.duree-1)*7*J+4*J,x=[],t;for(t=a;t<=b;t+=J)if(c.off.indexOf(jm(t))>=0)x.push('le '+F(t,{day:'numeric',month:'long'}));return'Du '+(new Date(a).getUTCDate()==1?'1er':new Date(a).getUTCDate())+(new Date(a).getUTCMonth()==new Date(b).getUTCMonth()?'':' '+F(a,{month:'long'}))+' au '+F(b,{day:'numeric',month:'long'})+' 2027'+(x.length&&!hors?' (sauf '+x.join(', ')+')':'')}
+ var jm=function(t){return('0'+(new Date(t).getUTCMonth()+1)).slice(-2)+('0'+new Date(t).getUTCDate()).slice(-2)},sem=function(t){return Math.floor((t-D0)/(7*J))};
+ function ouvert(w){return c.libres.indexOf(w)>=0||hors&&c.hors.indexOf(w)>=0}
+ function bon(t){return!FER[t]&&t<Date.UTC(2028,0,1)&&c.off.indexOf(jm(t))<0}
+ function jours(w){return[0,1,2,3,4].map(function(k){return D0+w*7*J+k*J}).filter(bon)}
+ function pris(){return Object.keys(T).map(Number).sort(function(a,b){return a-b})}
+ function trous(P){var x=[],t;for(t=P[0];t<P[P.length-1];t+=J)if(sem(t)*7*J+D0+5*J>t&&!FER[t]&&!T[t])x.push(t);return x}
+ function texte(P){var a=P[0],b=P[P.length-1],x=trous(P).map(function(t){return'le '+F(t,{day:'numeric',month:'long'})}),n=function(t){var d=new Date(t).getUTCDate();return d==1?'1er':d};
+  return'Du '+n(a)+(new Date(a).getUTCMonth()==new Date(b).getUTCMonth()?'':' '+F(a,{month:'long'}))+' au '+n(b)+' '+F(b,{month:'long'})+' 2027'+(x.length?x.length>3?' (sauf '+x.length+' jours)':' (sauf '+x.join(', ')+')':'')+', '+P.length+(P.length>1?' jours':' jour')}
  function cal(){var h='',dm=Math.max(0,new Date(Math.max(r.depuis,Date.UTC(2027,0,1))).getUTCMonth());
   for(var m=dm;m<12;m++){var p=Date.UTC(2027,m,1),fin=Date.UTC(2027,m+1,1),dec=(new Date(p).getUTCDay()+6)%7;
    h+='<div><h3>'+F(p,{month:'long'})+'</h3><div class="g">'+['L','M','M','J','V','S','D'].map(function(x,k){return'<span class="n t'+(k>4?' r':'')+'">'+x+'</span>'}).join('');
-   for(var t=p;t<fin;t+=J){var n=new Date(t).getUTCDate(),k=(new Date(t).getUTCDay()+6)%7,w=Math.round((t-k*J-D0)/(7*J)),pos='grid-area:'+(Math.floor((n-1+dec)/7)+2)+'/'+(k+1),of=!hors&&c.off.indexOf(jm(t))>=0;
+   for(var t=p;t<fin;t+=J){var n=new Date(t).getUTCDate(),k=(new Date(t).getUTCDay()+6)%7,w=sem(t),pos='grid-area:'+(Math.floor((n-1+dec)/7)+2)+'/'+(k+1);
     if(k>4||FER[t])h+='<span class="n r" style="'+pos+'">'+n+'</span>';
-    else if(depart(w)<0||of)h+='<span class="n'+(of&&depart(w)>=0?' off':'')+'" style="'+pos+'">'+n+'</span>';
-    else h+='<button type="button" class="j lib'+(k==0||n==1?' a':'')+(k==4||t+J==fin?' z':'')+'" style="'+pos+'" data-w="'+w+'" aria-pressed="false" aria-label="'+F(t,{weekday:'long',day:'numeric',month:'long'})+'">'+n+'</button>'}
+    else if(!ouvert(w)||!bon(t))h+='<span class="n'+(ouvert(w)?' off':'')+'" style="'+pos+'">'+n+'</span>';
+    else h+='<button type="button" class="j lib'+(k==0||n==1?' a':'')+(k==4||t+J==fin?' z':'')+'" style="'+pos+'" data-t="'+t+'" aria-pressed="false" aria-label="'+F(t,{weekday:'long',day:'numeric',month:'long'})+'">'+n+'</button>'}
    h+='</div></div>'}
   return h}
- function dessine(){
+ function maj(e){var P=pris(),a=P.length?sem(P[0]):-9,z=P.length?sem(P[P.length-1]):-9;
+  V.querySelectorAll('.j').forEach(function(b){var t=+b.dataset.t,w=sem(t);b.setAttribute('aria-pressed',!!T[t]);b.classList.toggle('ote',!T[t]&&w>=a&&w<=z)});
+  $('#mes').textContent=P.length?texte(P):'Choisissez vos dates';$('#err').textContent=e||'';$('#ok').disabled=!P.length;$('#ok').style.cursor=P.length?'':'default';$('#zero').hidden=!P.length}
+ function touche(t){var w=sem(t),P=pris(),a=P.length?sem(P[0]):-9,z=P.length?sem(P[P.length-1]):-9;
+  if(T[t]){delete T[t];return maj()}
+  if(w>=a&&w<=z){T[t]=1;return maj()}
+  if(w==a-1||w==z+1){if(z-a+2>c.duree)return maj('Ici, le stage dure '+c.duree+(c.duree>1?' semaines':' semaine')+' au maximum. Pour changer, touchez « Recommencer ».')}
+  else T={};
+  jours(w).forEach(function(x){T[x]=1});maj()}
+ function dessine(){T={};
   V.innerHTML='<h1>'+(C.length>1?'Choisissez votre stage et vos dates':'Votre stage à '+esc(c.ville)+' ('+esc(c.dep)+')')+'</h1><p class="sous">'+(C.length>1?'Touchez un stage, puis vos dates.':esc(c.bailleur)+', avec un gardien en poste.')+' Le lieu de stage confirme ensuite sous 7 jours.</p>'+
-   (C.length>1?'<div class="lx">'+C.map(function(x,i){return'<button type="button" data-l="'+i+'" aria-pressed="'+(x==c)+'"><b>'+esc(x.ville)+' ('+esc(x.dep)+')</b>'+esc(x.bailleur)+', '+x.duree+' semaines</button>'}).join('')+'</div>':'')+
-   '<div class="carte"><h2>'+(hors?'Proposez vos dates':'Touchez la semaine où vous voulez commencer')+'</h2><p class="aide">'+(hors?'Ces dates ne sont pas prévues par le lieu de stage. Il vous dira si c\'est possible.':'Le stage dure '+c.duree+' semaines de suite.')+'</p><p class="leg"><span>'+(hors?'À demander':'Libre')+'</span><span class="v">Vos dates</span><span class="x">Pas possible</span></p><div class="cal el">'+cal()+'</div>'+
+   (C.length>1?'<div class="lx">'+C.map(function(x,i){return'<button type="button" data-l="'+i+'" aria-pressed="'+(x==c)+'"><b>'+esc(x.ville)+' ('+esc(x.dep)+')</b>'+esc(x.bailleur)+', '+(x.duree>1?'1 à '+x.duree+' semaines':'1 semaine')+'</button>'}).join('')+'</div>':'')+
+   '<div class="carte"><h2>'+(hors?'Proposez vos dates':'Choisissez vos dates')+'</h2><p class="aide">Touchez une semaine pour la prendre'+(c.duree>1?', puis la suivante si vous voulez plus long ('+c.duree+' semaines au maximum)':'')+'. <b>Retouchez un jour pour l\'enlever.</b>'+(hors?' Le lieu de stage vous dira si ces dates sont possibles.':'')+'</p><p class="leg"><span>'+(hors?'À demander':'Libre')+'</span><span class="v">Vos dates</span><span class="x">Pas possible</span></p><div class="cal el">'+cal()+'</div>'+
    (c.hors.length||hors?'<button type="button" class="lien" id="hors" style="margin-top:18px">'+(hors?'Revenir aux dates libres':'Aucune de ces dates ne me convient')+'</button>':'')+'</div>'+
-   '<div class="bas"><div><p id="mes" aria-live="polite">Choisissez vos dates</p><p class="err" id="err" role="alert" style="font-size:15px"></p></div><button class="go" id="ok" disabled style="cursor:default">Demander ces dates</button></div>';
-  sel=null}
+   '<div class="bas"><div><p id="mes" aria-live="polite"></p><p class="err" id="err" role="alert" style="font-size:15px"></p></div><div class="fin"><button type="button" class="lien" id="zero">Recommencer</button><button class="go" id="ok">Demander ces dates</button></div></div>';
+  maj()}
  dessine();scrollTo(0,0);
  V.onclick=function(e){var b=e.target.closest('button');if(!b||occupe)return;
   if(b.dataset.l){c=C[+b.dataset.l];hors=false;return dessine()}
   if(b.id=='hors'){hors=!hors;dessine();scrollTo(0,0);return}
-  if(b.dataset.w){sel=depart(+b.dataset.w);V.querySelectorAll('.j').forEach(function(x){var w=+x.dataset.w;x.setAttribute('aria-pressed',w>=sel&&w<sel+c.duree)});$('#mes').textContent=texte(sel);$('#err').textContent='';$('#ok').disabled=false;$('#ok').style.cursor='';return}
-  if(b.id=='ok'&&sel!=null){occupe=b.disabled=true;b.textContent='Un instant…';appel({stage:'agir',d:q.get('d'),k:q.get('k'),a:'choisir',id:c.id,i:sel,hors:hors?1:0}).then(function(n){demande(n,'')},function(x){$('#err').textContent=x.message;b.disabled=false;b.textContent='Demander ces dates'}).then(function(){occupe=false})}}}
+  if(b.id=='zero'){T={};return maj()}
+  if(b.dataset.t)return touche(+b.dataset.t);
+  if(b.id=='ok'){var P=pris(),a=sem(P[0]),n=sem(P[P.length-1])-a+1,R=[],plein=false,w,k,t;
+   for(w=0;w<n;w++){var x=jours(a+w);if(x.every(function(t){return T[t]}))plein=true;for(k=0;k<5;k++){t=D0+(a+w)*7*J+k*J;if(bon(t)&&!T[t])R.push(w*5+k)}}
+   if(!plein)return maj('Gardez au moins une semaine complète.');
+   occupe=b.disabled=true;b.textContent='Un instant…';appel({stage:'agir',d:q.get('d'),k:q.get('k'),a:'choisir',id:c.id,i:a,n:n,r:R.join(','),hors:hors?1:0}).then(function(n){demande(n,'')},function(x){$('#err').textContent=x.message;b.disabled=false;b.textContent='Demander ces dates'}).then(function(){occupe=false})}}}
 
 /* ---------- Une demande de stage : le lieu ou l'élève répond ---------- */
-function infos(r,d){return'<dl>'+(r.role=='lieu'?'<dt>Stagiaire</dt><dd>'+esc(r.prenom+' '+r.nom)+'</dd>':'')+'<dt>Dates</dt><dd>'+esc(d)+'</dd><dt>Lieu</dt><dd>'+esc(r.ville)+' ('+esc(r.cp)+'), '+esc(r.bailleur)+'</dd></dl>'}
+function infos(r,d){return'<dl>'+(r.role=='lieu'?'<dt>Stagiaire</dt><dd>'+esc(r.prenom+' '+r.nom)+'</dd>':'')+'<dt>Dates</dt><dd>'+esc(d)+'</dd><dt>Durée</dt><dd>'+r.jours+' jours de stage</dd><dt>Lieu</dt><dd>'+esc(r.ville)+' ('+esc(r.cp)+'), '+esc(r.bailleur)+'</dd></dl>'}
 function demande(r,vue){
  var c=function(t,p,b){return'<div class="carte une"><h1>'+t+'</h1><p class="sous" style="margin:0">'+p+'</p>'+b+'<p class="err" id="err" role="alert" style="margin-top:12px"></p></div>'},bt=function(a,t,n){return'<button class="go'+(n?' non':'')+'" data-a="'+a+'">'+t+'</button>'},h;
  if(r.role=='lieu'){
