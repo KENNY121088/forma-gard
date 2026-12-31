@@ -63,7 +63,8 @@
 .fgm1 .toeval h2{margin:0 0 10px}.fgm1 .toeval p{margin:0 auto 22px;max-width:560px;color:#475569;font-size:17px}
 .fgm1 .scr[hidden]{display:none}
 @media(max-width:920px){.fgm1 .ev-in{grid-template-columns:1fr;min-height:0}.fgm1 .ev-img{height:230px}.fgm1 .ev-side{padding:22px 20px}.fgm1 .rv{grid-template-columns:1fr}.fgm1 .rv img{width:100%;height:160px}.fgm1 .ev-rev{padding:14px 14px 24px}.fgm1 .lock{grid-template-columns:repeat(2,1fr)}.fgm1 .fg-footer{padding:36px 22px}.fgm1 .paths{grid-template-columns:1fr}}
-</style></head><body><nav style="font:700 15px/1 'Plus Jakarta Sans',Arial,sans-serif;padding:14px 18px 0"><a href="./" style="display:inline-block;background:#0E2442;color:#fff;text-decoration:none;border-radius:999px;padding:12px 18px">← Ma découverte</a></nav><script>if(window!==window.top)document.currentScript.previousElementSibling.remove()</script>
+</style><style>/* évaluation plein écran sur ordinateur */
+@media(min-width:641px){#scrEval:not([hidden]):not(.suite) #evFrame{position:fixed;inset:0;z-index:100000;width:100vw!important;height:100vh!important;height:100dvh!important}#scrEval:not([hidden]):not(.suite){height:60vh;overflow:hidden}#scrEval.suite #e5{display:none}}</style></head><body><nav style="font:700 15px/1 'Plus Jakarta Sans',Arial,sans-serif;padding:14px 18px 0"><a href="./" style="display:inline-block;background:#0E2442;color:#fff;text-decoration:none;border-radius:999px;padding:12px 18px">← Ma découverte</a></nav><script>if(window!==window.top)document.currentScript.previousElementSibling.remove()</script>
 <div class="scr" id="scrCours">
 <style>
 
@@ -1037,12 +1038,12 @@
 
 
 
-<div class="fgm1"><div class="toeval"><h2 class="t">Prêt pour l'évaluation ?</h2><p>8 situations du terrain, comme au code de la route : une situation à la fois, puis votre score et la correction.</p><button type="button" class="nx" id="goEval">Passer à l'évaluation</button></div></div>
+<div class="fgm1"><div class="toeval"><h2 class="t">Prêt pour l'évaluation ?</h2><p>6 questions, comme au code de la route : une question à la fois, puis votre score et la correction.</p><button type="button" class="nx" id="goEval">Passer à l'évaluation</button></div></div>
 
 </div>
 
 <div class="fgm1 scr" id="scrEval" hidden>
-<section class="sec" id="e5" style="margin-top:40px">
+<section class="sec" id="e5">
   <iframe id="evFrame" src="evaluation-decouverte.html" title="Évaluation de la Découverte" style="width:100%;height:900px;border:0;display:block;background:#fff" loading="lazy"></iframe>
   <div style="margin-top:24px"><button type="button" class="pv" id="backCours">Revoir le cours</button></div>
 </section>
@@ -1115,9 +1116,10 @@ function resultat(){
   document.getElementById('evA').onclick=function(){demarrer(QS.map(function(_,i){return i}))};
   window.scrollTo(0,0);
 }
-(function(){var f=document.getElementById('evFrame');function h(){try{var d=f.contentDocument;if(d&&d.body){var n=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight);if(n>300&&Math.abs(n-f.offsetHeight)>4)f.style.height=n+'px'}}catch(x){}}setInterval(h,400);f.addEventListener('load',h)})();
+(function(){var f=document.getElementById('evFrame');function h(){try{if(innerWidth>640)return;var d=f.contentDocument;if(d&&d.body){var n=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight);if(n>300&&Math.abs(n-f.offsetHeight)>4)f.style.height=n+'px'}}catch(x){}}setInterval(h,400);f.addEventListener('load',h)})();
 var c=document.getElementById('scrCours'),e=document.getElementById('scrEval');
-document.getElementById('goEval').onclick=function(){c.querySelectorAll('audio,video').forEach(function(m){try{m.pause()}catch(x){}});c.hidden=true;e.hidden=false;window.scrollTo(0,0)};
+addEventListener('message',function(m){if(m.data==='fgcours')document.getElementById('backCours').click();if(m.data==='fgsuite'){e.classList.add('suite');window.scrollTo(0,0)}});
+document.getElementById('goEval').onclick=function(){e.classList.remove('suite');c.querySelectorAll('audio,video').forEach(function(m){try{m.pause()}catch(x){}});c.hidden=true;e.hidden=false;window.scrollTo(0,0)};
 document.getElementById('backCours').onclick=function(){e.hidden=true;c.hidden=false;window.scrollTo(0,0)};
 (function(){try{var H=new URLSearchParams(location.hash.replace(/^#/,''));var B=H.get('billet'),N=H.get('prenom');if(B){localStorage.setItem('fgbillet',B);if(N)localStorage.setItem('fgprenom',N);history.replaceState(null,'',location.pathname+location.search)}}catch(x){}})();
 })();
