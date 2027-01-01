@@ -1,0 +1,42 @@
+/* Réseaux FORMA-GARD en bas de tous les mails : icônes en images, les couleurs ne changent pas en mode sombre. */
+function reseaux_() {
+  var i = function (nom, fichier, lien) {
+    return '<a href="' + lien + '" style="text-decoration:none"><img src="https://forma-gard.com/images/mail-' + fichier + '.png" width="36" height="36" alt="' + nom + '" style="border:0;margin:0 9px;vertical-align:middle"></a>';
+  };
+  return '<div style="text-align:center;margin:0 0 12px">' +
+    i('TikTok', 'tiktok', 'https://www.tiktok.com/@forma.gard') +
+    i('Instagram', 'instagram', 'https://www.instagram.com/formagard.mpe/') +
+    i('Facebook', 'facebook', 'https://www.facebook.com/profile.php?id=61597000239787') + '</div>';
+}
+
+/* 1er janv. 2027 : style validé par Sandy sur Outlook en mode sombre. Le bandeau bleu est une image et tout le reste est sur fond blanc :
+   ne pas remettre de fond bleu ni de fond sombre en code, Outlook et Gmail en changent la couleur. */
+function cadreMail_(titre, contenu, o) {
+  o = o || {};
+  var pastille = function (txt, etat) {
+    if (etat === 'fait') return '<td style="background:' + TURQ + ';color:' + BLEU + ';padding:6px 10px;border-radius:20px;white-space:nowrap">&#10003; ' + txt + '</td>';
+    if (etat === 'encours') return '<td style="border:2px solid ' + TURQ + ';color:' + BLEU + ';padding:4px 9px;border-radius:20px;white-space:nowrap">&#9679; ' + txt + '</td>';
+    return '<td style="border:1px solid #C3CEDB;color:#6B7A90;padding:5px 9px;border-radius:20px;white-space:nowrap">' + txt + '</td>';
+  };
+  var trait = '<td style="color:#9AA8BA;padding:0 3px">&mdash;</td>';
+  var parcours = '';
+  if (o.etape) {
+    parcours = '<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:12px auto 0;font-size:12px;font-weight:bold;border-collapse:separate"><tr>' +
+      pastille('Inscription', 'fait') + trait +
+      pastille('Contrat', o.etape === 1 ? 'encours' : 'fait') + trait +
+      pastille('Formation', o.etape === 2 ? 'encours' : 'avenir') + '</tr></table>';
+  }
+  return '<div style="background:#ffffff;padding:8px 6px;font-family:Arial,Helvetica,sans-serif">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;max-width:920px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden">' +
+    '<tr><td style="padding:0;font-size:0;line-height:0"><img src="https://forma-gard.com/images/mail-entete.png" width="920" alt="FORMA-GARD" style="display:block;width:100%;height:auto;border:0;border-radius:18px 18px 0 0"></td></tr>' +
+    '<tr><td style="padding:18px 14px 6px;text-align:center;color:' + BLEU + '">' + anim_(o.icone || '2728', 48) +
+    '<div style="font-size:23px;font-weight:bold;color:' + BLEU + ';line-height:1.25;margin-top:8px">' + titre + '</div>' +
+    (o.sousTitre ? '<div style="font-size:14px;color:' + GRIS + ';margin-top:5px">' + o.sousTitre + '</div>' : '') +
+    parcours + '</td></tr>' +
+    '<tr><td style="padding:12px 16px 14px;font-size:15px;line-height:1.5;color:#1B2B42">' + contenu + '</td></tr>' +
+    '<tr><td style="padding:14px 14px 12px;font-size:12px;line-height:1.5;color:#6B7280;text-align:center">' +
+    reseaux_() +
+    'Message automatique. Une question : <a href="mailto:' + CFG.CONTACT + '" style="color:' + BLEU + ';white-space:nowrap">' + CFG.CONTACT + '</a><br>' +
+    'FORMA-GARD · 173 rue de Courcelles, 75017 Paris' + (o.pied ? '<br>' + o.pied : '') +
+    '<br><span style="font-size:10px;color:#8A8F98">Émojis animés : Noto Emoji de Google, licence CC BY 4.0</span></td></tr></table></div>';
+}
