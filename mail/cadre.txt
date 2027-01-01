@@ -27,8 +27,8 @@ function cadreMail_(titre, contenu, o) {
       pastille('Formation', o.etape === 2 ? 'encours' : 'avenir') + '</tr></table>';
   }
   return '<div style="background:#ffffff;padding:8px 6px;font-family:Arial,Helvetica,sans-serif">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;max-width:920px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden">' +
-    '<tr><td style="padding:0;font-size:0;line-height:0"><img src="https://forma-gard.com/images/mail-entete.png" width="920" alt="FORMA-GARD" style="display:block;width:100%;height:auto;border:0;border-radius:18px 18px 0 0"></td></tr>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;max-width:700px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden">' +
+    '<tr><td style="padding:0;font-size:0;line-height:0"><img src="https://forma-gard.com/images/mail-entete.png" width="700" alt="FORMA-GARD" style="display:block;width:100%;height:auto;border:0;border-radius:18px 18px 0 0"></td></tr>' +
     '<tr><td style="padding:18px 14px 6px;text-align:center;color:' + BLEU + '">' + anim_(o.icone || '2728', 48) +
     '<div style="font-size:23px;font-weight:bold;color:' + BLEU + ';line-height:1.25;margin-top:8px">' + titre + '</div>' +
     (o.sousTitre ? '<div style="font-size:14px;color:' + GRIS + ';margin-top:5px">' + o.sousTitre + '</div>' : '') +
